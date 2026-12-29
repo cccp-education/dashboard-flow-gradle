@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Brooklin Flow static knowledge-graph explorer (graph.json + dashboard-data.json, read-only)",
   "scripts": {
-    "check": "node --check src/core/graph-model.js && node --check src/core/overlay-model.js && node --check src/core/filters.js && node --check src/core/summary.js && node --check app.js",
+    "check": "node --check src/core/graph-model.js && node --check src/core/overlay-model.js && node --check src/core/filters.js && node --check src/core/summary.js && node --check src/core/graph-diff.js && node --check app.js && node --check diff.js",
     "test": "node --test test/*.test.mjs"
   }
 }

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brooklin Flow — Structural graph diff</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Brooklin Flow <span class="tag">structural diff</span></div>
+  <span class="hint"><a href="index.html">graph explorer</a> · read-only · graph.json before/after</span>
+</header>
+
+<section class="controls" aria-label="Diff inputs">
+  <label>Before (graph-before.json)
+    <input id="before-file" type="file" accept="application/json,.json">
+  </label>
+  <label>After (graph-after.json)
+    <input id="after-file" type="file" accept="application/json,.json">
+  </label>
+  <span id="status-line" class="status-line"></span>
+</section>
+
+<main class="diff-layout">
+  <section class="diff-shell">
+    <header>
+      <h2>Structural diff</h2>
+      <span class="hint">sources:
+        <a id="before-link" href="#">before</a> ·
+        <a id="after-link" href="#">after</a> ·
+        <a href="diff.html?before=fixtures/graph-before.sample.json&amp;after=fixtures/graph-after.sample.json">sample fixtures</a>
+      </span>
+    </header>
+    <div id="diff-summary" class="diff-summary"></div>
+    <div id="diff-body" class="diff-body">
+      <div class="empty-state">Loading…</div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">Brooklin Flow — static, server-less, read-only.</footer>
+<script type="module" src="diff.js"></script>
+</body>
+</html>

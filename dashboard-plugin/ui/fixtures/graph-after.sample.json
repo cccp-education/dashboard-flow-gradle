@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "communities": [
+    { "id": "foundry", "label": "Foundry", "size": 2 },
+    { "id": "office", "label": "Office", "size": 1 },
+    { "id": "tools", "label": "Tools", "size": 1 }
+  ],
+  "nodes": [
+    {
+      "id": "foundry/public/dashboard-flow-gradle/dashboard-plugin/ui/app.js",
+      "label": "app.js",
+      "type": "file",
+      "community": "foundry",
+      "metadata": { "lines": 140 }
+    },
+    {
+      "id": "foundry/public/graphify-gradle/graphify-plugin/src/main/kotlin/GraphifyPlugin.kt",
+      "label": "GraphifyPlugin.kt",
+      "type": "file",
+      "community": "foundry",
+      "metadata": { "lines": 80 }
+    },
+    {
+      "id": "office/sites/talaria.school/index.html",
+      "label": "index.html",
+      "type": "file",
+      "community": "office",
+      "metadata": {}
+    },
+    {
+      "id": "foundry/public/dashboard-flow-gradle/dashboard-plugin/ui/diff.js",
+      "label": "diff.js",
+      "type": "file",
+      "community": "tools",
+      "metadata": {}
+    }
+  ],
+  "edges": [
+    {
+      "source": "foundry/public/dashboard-flow-gradle/dashboard-plugin/ui/app.js",
+      "target": "foundry/public/graphify-gradle/graphify-plugin/src/main/kotlin/GraphifyPlugin.kt",
+      "type": "references"
+    },
+    {
+      "source": "foundry/public/dashboard-flow-gradle/dashboard-plugin/ui/diff.js",
+      "target": "foundry/public/dashboard-flow-gradle/dashboard-plugin/ui/app.js",
+      "type": "references"
+    }
+  ]
+}

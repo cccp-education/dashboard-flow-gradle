@@ -1,0 +1,42 @@
+name: CI
+
+# Minimal manual validation gate for Brooklin Flow (dashboard-flow-gradle).
+# CI governance (S-430): validation is MANUAL, never a side effect of a
+# commit; documentation commits trigger nothing. The step exit codes ARE the
+# gate: no `continue-on-error`, no pipe to `head`/`grep`.
+#   gh workflow run ci.yml --repo cccp-education/dashboard-flow-gradle
+
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: "Why this validation run (visible in the run)"
+        required: false
+        default: "manual validation"
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ui:
+    name: UI checks (node --check + node --test)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: dashboard-plugin/ui
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      - name: Syntax check
+        run: npm run check
+
+      - name: Unit tests
+        run: npm test

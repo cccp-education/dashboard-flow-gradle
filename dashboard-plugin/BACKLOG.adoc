@@ -1,6 +1,6 @@
 = BACKLOG — dashboard-flow-gradle
 
-_Dernière mise à jour : 2026-12-29 (S-003 — DSH-BOUNDARY-5a ✅ : socle de données pur + coquille graphe statique zéro dépendance sous `ui/`, 17 tests `node:test` PASS, vérification données réelles.)_
+_Dernière mise à jour : 2026-12-29 (S-004 — DSH-BOUNDARY-6 ✅ diff structurel `graph.json` + CI minimale `workflow_dispatch` verts, 23 tests `node:test`.)_
 
 == P0 — Termine
 
@@ -20,6 +20,16 @@ _Cadrage : `.agents/CADRAGE_DSH_BOUNDARY_5A_SOCLE_GRAPHE.adoc` (2026-12-29)._
 | DSH-BOUNDARY-5a | Domaine pur ES modules (`ui/src/core/` : normalisation `graph.json`, overlay/index `dashboard-data.json`, jointure nœud→borough, filtres couche/borough/statut/recherche, résumé panneau) + coquille statique zéro dépendance (`ui/index.html`, `app.js`, `styles.css`) + tests statiques `node --test` + doc | ✅ TERMINÉ (S-003) | 3 |
 |===
 
+== Session 004 — CI minimale + DSH-BOUNDARY-6 (diff structurel `graph.json`)
+
+_Cadrage : `.agents/CADRAGE_DSH_BOUNDARY_6_DIFF_STRUCTUREL.adoc` (2026-12-29)._
+
+|===
+| Item | Description | Statut | Pts
+| CI minimale | `.github/workflows/ci.yml` — `workflow_dispatch` uniquement (input `note`), Node 22 (`actions/setup-node@v6`), `working-directory: dashboard-plugin/ui`, gates `npm run check` + `npm test` sans `continue-on-error` ni pipe | ✅ TERMINÉ (S-004) | 1 |
+| DSH-BOUNDARY-6 | Diff structurel pur `ui/src/core/graph-diff.js` (nœuds/arêtes/communautés ajoutés, supprimés, modifiés ; clé d'arête stable, multiplicités ; tolérant champs manquants/versions) + vue statique `ui/diff.html`/`diff.js` zéro dépendance (fichiers/query/fixtures, états vide/erreur, cap `maxItems`) + fixtures before/after + 6 tests `node:test` | ✅ TERMINÉ (S-004) | 3 |
+|===
+
 == EPIC DSH-BOUNDARY — territoire Brooklin Flow (cadré S-216)
 
 _Cadrage : `.agents/CADRAGE_EPIC_DSH_BOUNDARY.adoc`. Brooklin Flow =
@@ -33,7 +43,7 @@ implementation React Flow. Gate bloquant.
 |===
 | US | Description | Statut | Pts
 | DSH-BOUNDARY-5 | Graphe React Flow + filtres (couche N / borough / statut) + overlay `dashboard-data.json` + panneau recapitulatif au clic (absorbe DFL-1) | 🟡 EN COURS — 5a ✅ S-003 (socle données + coquille statique) ; reste 5b React Flow/Vite/TS + 5c plugin Gradle/PUB | 5 |
-| DSH-BOUNDARY-6 | Diff structurel entre deux `graph.json` (nœuds/arêtes ajoutés/supprimés) — vue diff (absorbe DFL-3) | 🟡 À FAIRE | 5
+| DSH-BOUNDARY-6 | Diff structurel entre deux `graph.json` (nœuds/arêtes ajoutés/supprimés) — vue diff (absorbe DFL-3) | ✅ TERMINÉ (S-004) | 5
 | DSH-BOUNDARY-7 | Publication gh-pages des 2 sites (ALGER + Brooklin Flow) via runner-gradle (absorbe DFL-7) | 🟡 À FAIRE | 1
 |===
 
@@ -76,4 +86,5 @@ implementation React Flow. Gate bloquant.
 | 2026-09-17 | DFL-2 ✅ TERMINÉ côté graphify (S-025, EPIC GF-SCHEMA 4/5 US) — schéma explicite + alias, `graph.json` inchangé. DFL-5 (fingerprinting) reste à faire.
 | 2026-09-17 | DFL-5 ✅ TERMINÉ côté graphify (S-026, EPIC GF-FINGERPRINT 6/6 US) — scan incrémental opt-in (fast check size/mtime → SHA-256 → parse), sortie byte-identique, cache JSON versionné sous `build/`. Les deux items laissés à graphify sont soldés.
 | 2026-12-29 | S-003 — DSH-BOUNDARY-5a ✅ : `ui/src/core/` (4 modules purs), coquille statique zéro dépendance, fixtures, 17 tests `node:test` 17/17, doc ; vérification données réelles (21 174 nœuds, 42 boroughs, 3 729 nœuds rattachés). Reste 5b (React Flow) / 5c (Gradle/PUB).
+| 2026-12-29 | S-004 — CI minimale ✅ (`.github/workflows/ci.yml` `workflow_dispatch`) + DSH-BOUNDARY-6 ✅ (diff structurel pur + vue statique `diff.html`/`diff.js`, fixtures, 23 tests `node:test` 23/23, vérification lecture seule `office/graph.json` identique ⇒ diff vide). Reste 5b (React Flow) / 5c (Gradle/PUB) / 7 (gh-pages).
 |===

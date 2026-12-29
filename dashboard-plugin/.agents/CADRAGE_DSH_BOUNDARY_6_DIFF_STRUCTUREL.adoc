@@ -1,0 +1,89 @@
+= CADRAGE — DSH-BOUNDARY-6 : diff structurel `graph.json` + CI minimale
+:toc: left
+:toclevels: 2
+:date: 2026-12-29
+:session: 004
+:borough: Brooklin Flow — dashboard-flow-gradle (N3)
+
+== Contexte
+
+La session 003 a livré le socle de données pur (`ui/src/core/`) et la
+coquille statique zéro dépendance (`ui/index.html`, `app.js`,
+`styles.css`). Le dépôt n'a toujours pas de CI : aucune preuve distante des
+gates `npm run check` / `npm test` n'existe.
+
+Les propositions priorisées de `PROMPT_REPRISE.adoc` (S-003) placent :
+
+. la **CI minimale** (1 pt) — prouver les gates en CI GitHub Actions ;
+. le **diff structurel** `DSH-BOUNDARY-6` (3-5 pts) — indépendant du rendu
+  React Flow (gate prototype 0P toujours ouverte) et du plugin Gradle
+  (`5c`/`PUB`, en attente de décision pilote).
+
+Ces deux items n'empiètent ni sur `DSH-BOUNDARY-5b` (React Flow/Vite/TS),
+ni sur `DSH-BOUNDARY-5c` (plugin Gradle/JitPack), ni sur le prototype 0P.
+
+== Périmètre de la session 004
+
+=== 1. CI minimale (`.github/workflows/ci.yml`)
+
+* Déclenchement **uniquement manuel** `workflow_dispatch` avec un input
+  `note` optionnel (gouvernance CI S-430 — la documentation et les commits
+  ne déclenchent rien).
+* `actions/checkout@v7`, `actions/setup-node@v6` (Node 22), pas de CDN, pas
+  de dépendance npm à installer.
+* `working-directory: dashboard-plugin/ui` ; deux steps sans
+  `continue-on-error` : `npm run check` puis `npm test` (code de sortie =
+  gate, aucune pipe vers `head`/`grep`).
+
+=== 2. DSH-BOUNDARY-6 — diff structurel `graph.json`
+
+* Noyau pur `ui/src/core/graph-diff.js` (zéro DOM, zéro réseau) comparant
+  deux documents `graph.json` normalisés via `graph-model.js` :
+  * nœuds ajoutés / supprimés (clé = `id`) ;
+  * arêtes ajoutées / supprimées (clé stable `type|source|target`, multiplicités
+    préservées) ;
+  * changements de propriétés de nœud (`label`, `type`, `community`,
+    `metadata`) et de communautés (`communities` ajoutées/supprimées/modifiées) ;
+  * tolérance aux champs manquants, aux tableaux absents et aux versions de
+    schéma différentes ; sortie triée déterministe.
+* Vue statique `ui/diff.html` + `ui/diff.js` zéro dépendance/CDN :
+  chargement de deux graphes (query string `before`/`after`, fichiers locaux
+  via `<input type="file">`, fixtures d'exemple), rendu des sections
+  ajouté/supprimé/modifié, états vide (« aucun changement ») et erreur,
+  plafond d'affichage (`maxItems`, défaut 200) avec compteurs totaux.
+* Fixtures `fixtures/graph-before.sample.json` + `graph-after.sample.json`.
+* Tests `node:test` `ui/test/graph-diff.test.mjs` : aucun changement, ajouts,
+  suppressions, arêtes, changements de propriétés/communautés, robustesse
+  (champs manquants, schéma différent), déterminisme/non-mutation.
+
+== Frontière (inchangée)
+
+Brooklin Flow *lit* `graph.json` (structure) et `dashboard-data.json`
+(overlay ALGER, read-only) ; zéro parsing `.adoc`, zéro calcul de métrique,
+zéro serveur, zéro CDN, zéro dépendance runtime.
+
+== Hors périmètre
+
+* `DSH-BOUNDARY-5b` (React Flow/Vite/TS/Vitest) — gate validation pilote 0P.
+* `DSH-BOUNDARY-5c` / `PUB` (plugin Gradle Kotlin, packaging, publication
+  JitPack) — décisions pilote attendues.
+* `DSH-BOUNDARY-7` (déploiement gh-pages via runner-gradle).
+* Toute modification des dépôts amont (`graphify-gradle`, `dashboard-gradle`)
+  ou des données réelles (`office/graph.json` reste en lecture seule).
+
+== Décisions
+
+. *Diff pur et réutilisable* : le futur rendu React Flow consomme
+  `computeGraphDiff(before, after)` sans réimplémenter la sémantique.
+. *Clé d'arête stable sans identifiant* : `graph-model.js` ne porte pas
+  d'`id` d'arête ; la clé `type|source|target` (multiplicités préservées)
+  reste déterministe et tolérante aux champs manquants.
+. *Changements de propriétés par champ* : seuls les champs réellement
+  différents sont rapportés (`before`/`after`), métadonnées comparées par
+  JSON canonique (clés triées).
+. *Vue diff statique* : même contrat que la coquille 5a — zéro build, zéro
+  framework, zéro CDN, plafond d'affichage pour les gros graphes (21k
+  nœuds).
+. *CI `workflow_dispatch` uniquement* : aucune CI déclenchée par un commit ;
+  la preuve de session est un run manuel vert consigné au rapport.
+. *Gouvernance en français, code/commentaires/commits en anglais.*

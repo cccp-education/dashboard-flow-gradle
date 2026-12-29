@@ -1,6 +1,7 @@
 = UI — Brooklin Flow (socle graphe statique, zéro dépendance)
 
-_Cadrage : `.agents/CADRAGE_DSH_BOUNDARY_5A_SOCLE_GRAPHE.adoc` (session 003)._
+_Cadrages : `.agents/CADRAGE_DSH_BOUNDARY_5A_SOCLE_GRAPHE.adoc` (session 003),
+`.agents/CADRAGE_DSH_BOUNDARY_6_DIFF_STRUCTUREL.adoc` (session 004)._
 
 == Objet
 
@@ -23,9 +24,11 @@ recopiés tels quels), *aucun parsing `.adoc`*, *aucun serveur*, *aucun CDN*.
 | `src/core/overlay-model.js` | normalisation/index du pivot ALGER + jointure nœud → borough (segment de chemin / communauté)
 | `src/core/filters.js` | filtres purs couche N / borough / statut / recherche
 | `src/core/summary.js` | modèle du panneau récap + voisins structurels
+| `src/core/graph-diff.js` | diff structurel pur entre deux snapshots `graph.json` (nœuds/arêtes/communautés ajoutés, supprimés, modifiés ; déterministe, tolérant)
 | `index.html`, `styles.css`, `app.js` | coquille statique (colonnes par couche, filtres, panneau, états vide/erreur, plafond de rendu `maxNodes`)
+| `diff.html`, `diff.js` | vue diff statique (deux fichiers before/after, file picker local ou query string, états vide/erreur, plafond `maxItems`)
 | `fixtures/*.json` | jeu d'exemple conforme aux contrats (non publié, pas une source de métriques)
-| `test/core.test.mjs` | tests unitaires purs `node:test`
+| `test/core.test.mjs`, `test/graph-diff.test.mjs` | tests unitaires purs `node:test`
 | `serve.js` | serveur statique local minimal (Node, zéro dépendance)
 |===
 
@@ -34,8 +37,16 @@ recopiés tels quels), *aucun parsing `.adoc`*, *aucun serveur*, *aucun CDN*.
 [source,bash]
 ----
 cd dashboard-plugin/ui
-npm run check        # node --check sur tous les modules ES
-npm test             # node --test test/*.test.mjs (17 tests purs, sans réseau)
+npm run check        # node --check sur tous les modules ES (core + app + diff)
+npm test             # node --test test/*.test.mjs (23 tests purs, sans réseau)
+----
+
+La CI GitHub Actions (`.github/workflows/ci.yml`) rejoue ces deux gates en
+validation **manuelle uniquement** :
+
+[source,bash]
+----
+gh workflow run ci.yml --repo cccp-education/dashboard-flow-gradle -f note="manual validation"
 ----
 
 == Visualiser localement
@@ -45,12 +56,20 @@ npm test             # node --test test/*.test.mjs (17 tests purs, sans réseau)
 cd dashboard-plugin/ui
 node serve.js 8830
 # http://127.0.0.1:8830/?graph=fixtures/graph.sample.json&overlay=fixtures/dashboard-data.sample.json
+# http://127.0.0.1:8830/diff.html?before=fixtures/graph-before.sample.json&after=fixtures/graph-after.sample.json
 ----
 
 Sans paramètres, l'application attend `./data/graph.json` et
 `./data/dashboard-data.json` (placez-y les artefacts réels de graphify et
 d'ALGER, ou passez leurs chemins en query string). Le paramètre `maxNodes`
 (défaut 400) plafonne le rendu DOM des gros graphes.
+
+La vue diff (`diff.html`) attend par défaut `./data/graph-before.json` et
+`./data/graph-after.json` (query string `before`/`after`, ou sélection de
+deux fichiers JSON locaux via les champs `<input type="file">`). Le
+paramètre `maxItems` (défaut 200) plafonne chaque section ; les compteurs
+totaux restent affichés. Un diff sur deux snapshots identiques rend l'état
+vide « No structural change ».
 
 == Reste à faire (DSH-BOUNDARY-5)
 
