@@ -6,5 +6,6 @@
 - [x] Vérifier que graph.json est lisible depuis le nouveau plugin (UI core + vérification données réelles S-003)
 - [ ] Choisir palette couleurs React Flow (dark luxury ou CCCP)
 - [ ] Benchmark taille graph.json pour perf React Flow
-- [ ] Ajouter une CI minimale `.github/workflows/ci.yml` (workflow_dispatch, node --check + node --test)
+- [x] Ajouter une CI minimale `.github/workflows/ci.yml` (workflow_dispatch, node --check + node --test) — S-004
+- [x] DSH-BOUNDARY-6 : diff structurel `graph.json` (noyau pur + vue `diff.html` + fixtures + tests) — S-004
 - [ ] Scaffold Vite/React/TypeScript/React Flow (5b) + plugin Gradle/JitPack (5c)

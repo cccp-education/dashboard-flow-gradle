@@ -1,0 +1,86 @@
+= Session 004 — CI minimale + DSH-BOUNDARY-6 : diff structurel `graph.json`
+:session: 004
+:date: 2026-12-29
+:borough: Brooklin Flow — dashboard-flow-gradle (N3)
+:epic: DSH-BOUNDARY-6 (diff structurel) + CI minimale
+:commit: 7595d80
+
+== Mission
+
+Enchaîner selon la recommandation priorisée de la session 003 : (1) mettre en
+place la CI minimale `workflow_dispatch`, puis (2) livrer `DSH-BOUNDARY-6`
+(diff structurel entre deux `graph.json`) sans préempter React Flow (5b), le
+plugin Gradle (5c) ni la publication (PUB), en attente de décisions pilote.
+
+Cadrage préalable :
+`.agents/CADRAGE_DSH_BOUNDARY_6_DIFF_STRUCTUREL.adoc`.
+
+== Livré
+
+=== 1. CI minimale (`.github/workflows/ci.yml`)
+
+* Déclenchement **uniquement manuel** `workflow_dispatch` avec input `note`
+  optionnel (gouvernance CI S-430 — aucun `push`/`pull_request`).
+* `actions/checkout@v7`, `actions/setup-node@v6` (Node 22),
+  `defaults.run.working-directory: dashboard-plugin/ui`.
+* Deux steps sans `continue-on-error` ni pipe : `npm run check` puis
+  `npm test` (le code de sortie est le gate).
+* `concurrency` par ref + `timeout-minutes: 10`, zéro CDN, zéro
+  dépendance à installer.
+
+=== 2. DSH-BOUNDARY-6 — diff structurel `graph.json`
+
+[cols="2,3", options="header"]
+|===
+| Fichier | Rôle
+| `ui/src/core/graph-diff.js` | noyau pur `computeGraphDiff(before, after)` : nœuds ajoutés/supprimés (clé `id`), arêtes ajoutées/supprimées (clé stable `type|source|target`, multiplicités préservées), nœuds modifiés par champ (`label`/`type`/`community`/`metadata` en JSON canonique), communautés ajoutées/supprimées/modifiées ; tri déterministe, non-mutation, tolérant champs manquants/versions différentes
+| `ui/diff.html`, `ui/diff.js` | vue statique zéro dépendance/CDN : sources par query string (`before`/`after`, défaut `./data/graph-before.json` + `./data/graph-after.json`), file picker local (`<input type="file">`), lien fixtures d'exemple, compteurs par section, états vide « No structural change » et erreur, plafond `maxItems` (défaut 200) avec totaux réels
+| `ui/fixtures/graph-before.sample.json`, `graph-after.sample.json` | fixtures diff comparables (ajout nœud/arête/communauté, suppression nœud/arête, modification métadonnée/taille communauté)
+| `ui/test/graph-diff.test.mjs` | 6 tests `node:test` (identique, fixtures, champs manquants/versions, changements par champ + ordre des clés metadata, multiplicités d'arêtes, déterminisme/non-mutation)
+| `ui/package.json` | script `check` étendu à `src/core/graph-diff.js` et `diff.js` ; `test` inchangé (`test/*.test.mjs`)
+| `ui/index.html`, `ui/styles.css` | lien `structural diff` dans l'en-tête + styles de la vue diff
+| `ui/README.adoc` | documentation FR (contenu, commandes, CI manuelle, usage `diff.html`)
+|===
+
+=== Frontière respectée
+
+Lecture seule de `graph.json` (structure), zéro parsing `.adoc`, zéro calcul
+de métrique, zéro serveur/action, zéro CDN, zéro dépendance runtime.
+
+== Gates locales (Local = Build)
+
+[source,bash]
+----
+cd dashboard-plugin/ui
+npm run check   # node --check (core + graph-diff + app + diff) -> OK
+npm test        # node --test test/*.test.mjs -> 23 pass / 0 fail (96 ms)
+----
+
+* Vérification lecture seule sur données réelles : `office/graph.json`
+  (21 174 nœuds / 22 286 arêtes) comparé à lui-même ⇒ `identical true`,
+  tous compteurs à 0, aucune écriture.
+* Fixtures before/after : 1 nœud ajouté, 1 supprimé, 1 modifié, 1 arête
+  ajoutée, 1 supprimée, 1 communauté ajoutée, 1 modifiée.
+
+== CI GitHub Actions (validation manuelle)
+
+Run déclenché :
+`gh workflow run ci.yml --repo cccp-education/dashboard-flow-gradle -f note="session 004 — CI + DSH-BOUNDARY-6 graph diff"`.
+
+* Run id : à compléter après exécution.
+* Conclusion : à compléter après exécution.
+
+== Auteur / version
+
+* Nouveau code non publié, aucun bump, aucune release.
+* **Surface consommateur modifiée ? non** (aucune publication, dépôt sans
+  build Gradle).
+
+== Reste / suite
+
+* `DSH-BOUNDARY-5b` : portage React Flow + Vite + TypeScript + Vitest
+  (réutilise `src/core/` y compris `graph-diff.js`), conditionné à la
+  validation pilote du prototype 0P côté ALGER.
+* `DSH-BOUNDARY-5c` / `PUB` : plugin Gradle Kotlin + packaging + publication
+  JitPack (décisions pilote attendues).
+* `DSH-BOUNDARY-7` : déploiement gh-pages des 2 sites via runner-gradle.

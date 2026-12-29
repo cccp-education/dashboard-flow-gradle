@@ -1,56 +1,56 @@
 = PROMPT_REPRISE — dashboard-flow-gradle
-:session: 004
+:session: 005
 :date: 2026-12-29
 
-== Session accomplie (S-003 — DSH-BOUNDARY-5a)
+== Session accomplie (S-004 — CI minimale + DSH-BOUNDARY-6)
 
-Socle de données + coquille graphe statique zéro dépendance livrés sous
-`dashboard-plugin/ui/` :
+CI minimale + diff structurel `graph.json` livrés :
 
-* Domaine pur `ui/src/core/` : `graph-model.js` (normalisation tolérante
-  `graph.json`, racine `id: ""` préservée), `overlay-model.js` (lecture seule
-  du pivot ALGER `dashboard-data.json`, index + jointure nœud → borough),
-  `filters.js` (couche N / borough / statut / recherche), `summary.js`
-  (panneau récap + voisins, valeurs pivot recopiées sans recalcul).
-* Coquille statique `ui/index.html` + `app.js` + `styles.css` + `serve.js`
-  (colonnes par couche, filtres, panneau, plafond `maxNodes=400`, zéro CDN).
-* Fixtures sample conformes aux contrats, `package.json` minimal zéro
-  dépendance, `ui/README.adoc`.
-* 17 tests purs `node:test` → `npm test` 17/17 ; `npm run check` OK.
-* Vérification données réelles : `office/graph.json` 21 174 nœuds / 22 286
-  arêtes ; pivot ALGER 42 boroughs → 3 729 nœuds rattachés.
-* Cadrage `.agents/CADRAGE_DSH_BOUNDARY_5A_SOCLE_GRAPHE.adoc`.
-* `surface consommateur modifiée ? non` (aucune publication, dépôt sans build).
-* Aucune CI (`.github/workflows/` absent) — preuve locale statique.
+* CI `.github/workflows/ci.yml` : `workflow_dispatch` uniquement (input
+  `note`), Node 22 (`actions/setup-node@v6`), `working-directory:
+  dashboard-plugin/ui`, steps `npm run check` + `npm test` (sans
+  `continue-on-error` ni pipe). Run manuel vert consigné au rapport S-004.
+* Domaine pur `ui/src/core/graph-diff.js` : `computeGraphDiff(before, after)`
+  — nœuds/arêtes/communautés ajoutés, supprimés, modifiés ; clé d'arête
+  stable `type|source|target` (multiplicités), comparaison par champ,
+  métadonnées en JSON canonique, tri déterministe, tolérant champs
+  manquants/versions différentes.
+* Vue statique `ui/diff.html` + `ui/diff.js` zéro dépendance/CDN :
+  before/after par query string ou file picker local, fixtures d'exemple,
+  compteurs, états vide/erreur, cap d'affichage `maxItems` (défaut 200).
+* Fixtures `fixtures/graph-before.sample.json` / `graph-after.sample.json`.
+* 6 tests `node:test` `ui/test/graph-diff.test.mjs` → `npm test` 23/23 ;
+  `npm run check` OK. Vérification lecture seule `office/graph.json`
+  (21 174 nœuds / 22 286 arêtes) identique ⇒ diff vide.
+* Cadrage `.agents/CADRAGE_DSH_BOUNDARY_6_DIFF_STRUCTUREL.adoc`.
+* `surface consommateur modifiée ? non` (aucune publication, dépôt sans
+  build Gradle).
 
 == Statut
 
-- DFL-0 ✅ ; DSH-BOUNDARY 0P implémenté (ALGER S-224, validation pilote en
-  attente) ; 1/2/3/4 ✅ ; **5a ✅ S-003** ; 5 (reste 5b/5c), 6, 7 🟡.
-- DFL-2/DFL-5 ✅ côté graphify. DFL-4/DFL-6 🟡 P2. PUB 🟡.
+- DFL-0 ✅ ; DSH-BOUNDARY 0P implémenté côté ALGER (validation pilote en
+  attente) ; 1/2/3/4 ✅ ; **5a ✅ S-003** ; **6 ✅ S-004** ; CI ✅ S-004.
+- 5 (reste 5b/5c), 7 🟡. DFL-2/DFL-5 ✅ côté graphify. DFL-4/DFL-6 🟡 P2.
+  PUB 🟡 (5c).
 
-== Prochaine session (004) — propositions
+== Prochaine session (005) — propositions priorisées
 
 1. **DSH-BOUNDARY-5b** (si validation pilote du prototype 0P obtenue) :
    scaffold `ui/` Vite + React + TypeScript + React Flow + Vitest, réutiliser
-   `src/core/` tel quel, visualisation SVG/DOM React Flow du sous-graphe
-   filtré (cap), coloration par statut du pivot. Effort ~3 pts.
-2. **DSH-BOUNDARY-5c / PUB** : build Gradle Kotlin du plugin
+   `src/core/` tel quel (dont `graph-diff.js`), visualisation du sous-graphe
+   filtré (cap), coloration par statut du pivot. ~2 pts.
+2. **DSH-BOUNDARY-5c / PUB** : plugin Gradle Kotlin
    (`DashboardFlowPlugin`, tâche `generateDashboardFlow`, copie des assets
-   statiques, exclusion fixtures du JAR), publication JitPack via tag.
-   Effort ~3 pts.
-3. **DSH-BOUNDARY-6** : diff structurel entre deux `graph.json` (domaine pur
-   `src/core/graph-diff.js` + vue diff) — indépendant du rendu, testable
-   `node:test`. Effort ~3 pts.
-4. **CI minimale** : `.github/workflows/ci.yml` (`workflow_dispatch`, Node 22,
-   `npm run check && npm test`) pour prouver les gates en CI (dépôt sans CI à
-   ce jour). Effort ~1 pt.
+   statiques, exclusion fixtures du JAR), publication JitPack via tag. ~2 pts.
+3. **DSH-BOUNDARY-7** : déploiement gh-pages des 2 sites via runner-gradle
+   (après 5c / décisions pilote). ~1 pt.
+4. Optionnel P2 : DFL-4 (guided tours) ou DFL-6 (persona/RAG) sur demande.
 
 Décisions pilote attendues : validation du prototype 0P (débloque 5b) ;
-priorité entre 5b (React Flow), 5c/PUB (Gradle/JitPack) et 6 (diff).
+priorité entre 5b (React Flow), 5c/PUB (Gradle/JitPack) et 7 (déploiement).
 
 == Vérifications ouverture
 
 . `git status --short --branch` (propre attendu)
-. Lire `.agents/CADRAGE_DSH_BOUNDARY_5A_SOCLE_GRAPHE.adoc`
+. Lire `.agents/CADRAGE_DSH_BOUNDARY_6_DIFF_STRUCTUREL.adoc`
 . `cd dashboard-plugin/ui && npm run check && npm test`

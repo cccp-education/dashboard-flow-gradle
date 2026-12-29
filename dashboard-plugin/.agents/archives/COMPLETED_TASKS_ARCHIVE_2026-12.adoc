@@ -5,12 +5,12 @@
 |===
 | # | Date | Sujet | Livrables clés
 | 003 | 2026-12-29 | DSH-BOUNDARY-5a — socle de données + coquille graphe statique | `ui/src/core/` (4 modules purs), `ui/index.html`/`app.js`/`styles.css`/`serve.js`, fixtures sample, `ui/test/core.test.mjs` (17 tests), `ui/README.adoc`, cadrage `.agents/CADRAGE_DSH_BOUNDARY_5A_SOCLE_GRAPHE.adoc`
+| 004 | 2026-12-29 | CI minimale + DSH-BOUNDARY-6 — diff structurel `graph.json` | `.github/workflows/ci.yml`, `ui/src/core/graph-diff.js`, `ui/diff.html`/`diff.js`, fixtures before/after, `ui/test/graph-diff.test.mjs` (6 tests), `ui/README.adoc`, cadrage `.agents/CADRAGE_DSH_BOUNDARY_6_DIFF_STRUCTUREL.adoc`
 |===
 
 == Points ouverts à reporter
 
 - DSH-BOUNDARY-5b (React Flow/Vite/TS) — gate prototype 0P
 - DSH-BOUNDARY-5c (plugin Gradle + packaging + PUB)
-- DSH-BOUNDARY-6 (diff structurel `graph.json`)
 - DSH-BOUNDARY-7 (publication gh-pages via runner)
 - DFL-4 / DFL-6 (P2)

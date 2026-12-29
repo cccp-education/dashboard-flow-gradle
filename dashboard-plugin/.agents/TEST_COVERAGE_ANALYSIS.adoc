@@ -1,6 +1,6 @@
 = TEST_COVERAGE_ANALYSIS — dashboard-flow-gradle
 
-_Dernière mise à jour : 2026-12-29 — session 003 (DSH-BOUNDARY-5a)._
+_Dernière mise à jour : 2026-12-29 — session 004 (CI minimale + DSH-BOUNDARY-6)._
 
 == Périmètre testé
 
@@ -29,21 +29,34 @@ automatiquement (prévu avec Vitest/React Flow en 5b).
 | 3 tests
 | résumé nœud rattaché (valeurs pivot verbatim), nœud non rattaché, voisins entrants/sortants dédoublonnés
 
-| `app.js` / `serve.js`
+| `graph-diff.js`
+| 6 tests (`ui/test/graph-diff.test.mjs`)
+| diff identique (compteurs à 0), fixtures before/after (ajout/suppression/modification nœuds, arêtes, communautés), tolérance champs manquants/schéma différent, changements par champ + ordre des clés metadata, multiplicités d'arêtes, déterminisme/non-mutation
+
+| `app.js` / `diff.js` / `serve.js`
 | `node --check`
 | syntaxe ES modules uniquement
 |===
 
 == Total
 
-* **17 tests unitaires purs, 0 fail** (`npm test`, `node --test test/*.test.mjs`).
+* **23 tests unitaires purs, 0 fail** (`npm test`, `node --test test/*.test.mjs`).
 * Vérification données réelles (hors suite) : `office/graph.json`
   (21 174 nœuds / 22 286 arêtes) + pivot ALGER `dashboard-data.json`
-  (42 boroughs) — normalisation et jointure sans erreur, 3 729 nœuds rattachés.
+  (42 boroughs) — normalisation et jointure sans erreur, 3 729 nœuds rattachés ;
+  diff de `office/graph.json` contre lui-même ⇒ `identical true` (0 changement).
+
+== CI
+
+* `.github/workflows/ci.yml` (S-004) rejoue `npm run check` + `npm test` sous
+  Node 22 en `workflow_dispatch` manuel uniquement (aucun déclenchement par
+  commit). Preuve = run manuel consigné au rapport S-004.
 
 == Risques / dette
 
-* Couverture DOM/visuelle non automatisée (coquille `app.js`) — à couvrir en
+* Couverture DOM/visuelle non automatisée (`app.js`, `diff.js`) — rendu
+  vérifié seulement par syntaxe + états simulés en test pur ; à couvrir en
   5b (Vitest/Playwright ou tests de rendu).
-* Aucune CI dans le dépôt à ce jour ; ajouter un workflow `workflow_dispatch`
-  minimal (`node --check` + `node --test`) lors du scaffold 5b/Gradle.
+* Diff : les arêtes sans `id` sont clées par `type|source|target` (multiplicités
+  préservées) ; un futur `id` d'arête dans `graph.json` devra être intégré au
+  modèle normalisé si graphify l'introduit.
