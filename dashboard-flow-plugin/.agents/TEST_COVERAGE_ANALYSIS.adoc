@@ -1,10 +1,28 @@
 = TEST_COVERAGE_ANALYSIS — dashboard-flow-gradle
 
-_Dernière mise à jour : 2026-12-29 — session 004 (CI minimale + DSH-BOUNDARY-6)._
+_Dernière mise à jour : 2026-12-29 — session 005 (DSH-BOUNDARY-5c build Gradle + tâche)._
 
 == Périmètre testé
 
-Les tests portent sur le **domaine pur** de l'UI (`dashboard-plugin/ui/src/core/`),
+=== Plugin Gradle (Kotlin, `dashboard-flow-plugin/src/test/kotlin/dashboardflow/`)
+
+|===
+| Classe | Tests | Couverture fonctionnelle
+
+| `DashboardFlowAssetsTest`
+| 3 tests (9 assertions)
+| sélection pure des assets publiés : `src/core/graph-model.js`, `index.html`, `diff.html` inclus ; `fixtures/`, `test/`, `package.json`, `serve.js` exclus ; séparateurs Windows `\` normalisés
+|===
+
+La tâche `GenerateDashboardFlowTask` (copie récursive + arborescence
+`src/core/...` préservée + échec si source absente) est vérifiée en build
+local par le consommateur racine dogfood (`./gradlew generateDashboardFlow` :
+11 fichiers publiés, fixtures/tests/package.json/serve.js absents). Aucun
+TestKit dédié en 0.0.1 (candidat US ultérieure).
+
+=== UI (Node, zéro dépendance)
+
+Les tests portent sur le **domaine pur** de l'UI (`dashboard-flow-plugin/ui/src/core/`),
 exécutés par `node:test` (zéro dépendance, zéro réseau, ~76 ms — gate de build
 local, pas une suite lourde). La coquille DOM (`app.js`) est vérifiée
 syntaxiquement (`node --check`) ; son rendu visuel n'est pas testé
@@ -48,10 +66,13 @@ automatiquement (prévu avec Vitest/React Flow en 5b).
 
 == CI
 
-* `.github/workflows/ci.yml` (S-004) rejoue `npm run check` + `npm test` sous
-  Node 22 en `workflow_dispatch` manuel uniquement (aucun déclenchement par
-  commit). Preuve : run `52564032723` **success** (job « UI checks » 14 s),
-  consigné au rapport S-004.
+* `.github/workflows/ci.yml` (S-004, mis à jour S-005) rejoue `npm run check` +
+  `npm test` sous Node 22 (chemin `dashboard-flow-plugin/ui`) et ajoute le job
+  `gradle` (JDK 25 temurin, `bash ci/run.sh test` = `./gradlew check` du
+  sous-build, timeout 20 min) en `workflow_dispatch` manuel uniquement.
+  Preuve UI historique : run `52564032723` **success** (job « UI checks »
+  14 s), consigné au rapport S-004. Le job `gradle` de S-005 est vérifié par
+  les gates locales (aucun run CI déclenché en S-005).
 
 == Risques / dette
 

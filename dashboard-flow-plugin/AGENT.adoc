@@ -15,14 +15,15 @@
 
 == Avertissement — Racine de Travail
 
-**Ce fichier est dans `dashboard-plugin/`**, la racine de travail du projet.
+**Ce fichier est dans `dashboard-flow-plugin/`**, la racine de travail du projet.
 
-La racine du depot git (`dashboard-flow-gradle/`) ne contient QUE le repo git et les fichiers
-de build Gradle. TOUT le reste (code, tests, gouvernance, documentation agent) vit ici.
+La racine du depot git (`dashboard-flow-gradle/`) contient le repo git, les fichiers de build
+Gradle et la racine consommatrice (dogfood natif). TOUT le reste (code, tests, UI, gouvernance,
+documentation agent) vit ici.
 
-* Les chemins dans ce fichier sont relatifs a **`dashboard-plugin/`**
-* L'agent travaille depuis **`dashboard-plugin/`**
-* Les commandes Gradle s'executent depuis **`dashboard-plugin/`** ou avec `-p dashboard-plugin`
+* Les chemins dans ce fichier sont relatifs a **`dashboard-flow-plugin/`**
+* L'agent travaille depuis **`dashboard-flow-plugin/`**
+* Les commandes Gradle s'executent depuis **`dashboard-flow-plugin/`** ou avec `-p dashboard-flow-plugin`
 
 == Projet
 
@@ -101,12 +102,12 @@ dashboard-flow-plugin/              # RACINE DE TRAVAIL (ce repertoire)
 
 [source,bash]
 ----
-# Depuis la racine de travail (dashboard-plugin/)
+# Depuis la racine de travail (dashboard-flow-plugin/)
 ./gradlew compileKotlin
-./gradlew test
 ./gradlew check
-# UI React Flow
-cd ui && pnpm install && pnpm test && pnpm build
+./gradlew publishToMavenLocal
+# UI (coquille statique zéro dépendance)
+cd ui && npm run check && npm test
 ----
 
 == EPICs Planifiees
@@ -121,7 +122,7 @@ cd ui && pnpm install && pnpm test && pnpm build
 | DFL-5 | Fingerprinting incremental | P2 | PLANIFIE
 | DFL-6 | RAG + persona UI + wiki | P2 | PLANIFIE
 | DFL-7 | Deploiement gh-pages via runner | P1 | PLANIFIE
-| PUB | Publication JitPack | P1 | PLANIFIE
+| PUB | Publication Central + Portal (canal dual) | P1 | EN ATTENTE (build/tache ✅ S-005 ; publication 0.0.1 + train MEMPHIS a faire)
 |===
 
 == Gestion du Contexte
@@ -130,7 +131,7 @@ cd ui && pnpm install && pnpm test && pnpm build
 * **`TODO.adoc`** -> pense-bete informel
 * **`PROMPT_REPRISE.adoc`** -> mission de la session en cours
 
-== Fichiers EAGER — chemins relatifs a dashboard-plugin/
+== Fichiers EAGER — chemins relatifs a dashboard-flow-plugin/
 
 |===
 | Fichier | Role

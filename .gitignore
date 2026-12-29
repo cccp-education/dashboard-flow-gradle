@@ -1,0 +1,10 @@
+.gradle/
+build/
+dashboard-flow-plugin/build/
+!gradle/wrapper/gradle-wrapper.jar
+!dashboard-flow-plugin/gradle/wrapper/gradle-wrapper.jar
+.idea/
+*.iml
+.kotlin/
+local.properties
+*.bak

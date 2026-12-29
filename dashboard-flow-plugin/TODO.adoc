@@ -8,4 +8,7 @@
 - [ ] Benchmark taille graph.json pour perf React Flow
 - [x] Ajouter une CI minimale `.github/workflows/ci.yml` (workflow_dispatch, node --check + node --test) — S-004
 - [x] DSH-BOUNDARY-6 : diff structurel `graph.json` (noyau pur + vue `diff.html` + fixtures + tests) — S-004
-- [ ] Scaffold Vite/React/TypeScript/React Flow (5b) + plugin Gradle/JitPack (5c)
+- [x] Scaffold Gradle du borough (racine 0124 + `dashboard-flow-plugin/`, conventions 0.0.59, tâche `generateDashboardFlow`, test `DashboardFlowAssetsTest`, CI job `gradle`) — S-005 (5c build+tâche)
+- [ ] Publication Central + Portal `dashboard-flow-plugin 0.0.1` + entrée catalogue/BOM MEMPHIS (train)
+- [ ] Scaffold Vite/React/TypeScript/React Flow (5b)
+- [ ] Déploiement gh-pages via runner (7)

@@ -1,0 +1,69 @@
+= PROMPT_REPRISE — dashboard-flow-gradle
+:session: 006
+:date: 2026-12-29
+
+== Session accomplie (S-005 — DSH-BOUNDARY-5c build Gradle + tâche)
+
+* Renommage `dashboard-plugin/` → `dashboard-flow-plugin/` (architecture 0124,
+  `git mv`), chemins des docs courantes alignés.
+* Racine conteneur `dashboard-flow-gradle/` : wrapper Gradle 9.9.4,
+  `gradle.properties` (configuration cache + isolated projects),
+  `gradle/libs.versions.toml` (`dashboard-flow = "0.0.1"`), `settings.gradle.kts`
+  (pluginManagement mavenLocal/mavenCentral/gradlePluginPortal + canal
+  conditionnel `-Pchannel` central/jitpack), `build.gradle.kts` consommateur
+  dogfood (`dashboardFlow { uiSourceDir; outputDir }`), `.gitignore`,
+  `.editorconfig`, `ci/run.sh` (`fast` | `test`, `set -euo pipefail`).
+* Sous-build `dashboard-flow-plugin/` : wrapper 9.9.4, settings avec
+  `education.cccp.build.workspace` **0.0.59** (catalogue **0.0.272**, fallback
+  JitPack 0.0.136 / conventions 0.0.19), `gradle/libs.versions.toml`,
+  `build.gradle.kts` (conventions `gradle-plugin`, `publishing`, `lint`,
+  `quality` + plugin-publish ; publication Central + Portal, pas JitPack).
+* Code Kotlin (`dashboardflow`) : `DashboardFlowConstants`,
+  `DashboardFlowExtension` (`uiSourceDir`/`outputDir`), `DashboardFlowAssets`
+  (`isPublishedAsset` pur : exclut `fixtures/`, `test/`, `package.json`,
+  `serve.js` ; normalise `\`), `GenerateDashboardFlowTask` (`@CacheableTask`,
+  copie récursive en préservant `src/core/...`, échec si source absente),
+  `DashboardFlowPlugin` (extension `dashboardFlow` + tâche
+  `generateDashboardFlow` groupe `dashboard`, défauts
+  `dashboard-flow-plugin/ui` → `build/dashboard-flow`).
+* Test unitaire `DashboardFlowAssetsTest` (kotlin.test + junit5, 3 tests,
+  9 assertions).
+* CI `.github/workflows/ci.yml` (`workflow_dispatch` uniquement) : job UI
+  conservé (`working-directory: dashboard-flow-plugin/ui`) + nouveau job
+  `gradle` (JDK 25 temurin `actions/setup-java@v6`, `bash ci/run.sh test`,
+  timeout 20 min).
+* Gates locales : `./gradlew dependencies --write-locks` OK (locks +
+  `settings-gradle.lockfile`) ; `compileKotlin compileTestKotlin ktlintCheck
+  validatePlugins updateKotlinAbi` VERT ; `... checkKotlinAbi` VERT ;
+  `publishToMavenLocal` OK (consommateur racine) ; racine `./gradlew tasks`,
+  `generateDashboardFlow --dry-run` et exécution réelle VERTS (11 fichiers
+  copiés, fixtures/test/package.json/serve.js exclus) ; Node `npm run check`
+  + `npm test` 23/23.
+
+== Statut
+
+- DFL-0 ✅ ; DSH-BOUNDARY 5a ✅ S-003 ; 6 ✅ S-004 ; **5c build/tâche ✅ S-005** ;
+  CI ✅ S-004 mise à jour S-005 ; **PUB 🟡 en attente de publication 0.0.1 +
+  entrée catalogue MEMPHIS (train)** ; 5b React Flow 🟡 ; 7 gh-pages 🟡.
+- **surface consommateur modifiée ? oui (nouveau plugin 0.0.1) → candidat
+  release/train MEMPHIS** (aucune publication/tag/bump effectué en S-005).
+
+== Prochaine session (006) — propositions priorisées
+
+1. **Publication Central + Portal `dashboard-flow-plugin 0.0.1`** + entrée
+   catalogue/BOM `dashboard-flow-plugin` 0.0.1 dans MEMPHIS (train, session
+   principale) ; propagation repo1 HTTP 200 + marker Portal ; puis re-gate
+   `verifyChannel` / `CodebasePluginPublication` équivalent local.
+2. **DSH-BOUNDARY-7** : déploiement gh-pages des 2 sites via runner-gradle
+   (après publication).
+3. **DSH-BOUNDARY-5b** : portage React Flow/Vite/TS/Vitest (gate prototype 0P).
+4. Optionnel P2 : DFL-4 (guided tours), DFL-6 (persona/RAG).
+5. Ajouter un test TestKit de la tâche `generateDashboardFlow` (copie +
+   exclusions + échec source absente) si demandé.
+
+== Vérifications ouverture
+
+. `git status --short --branch` (propre attendu)
+. Lire `AGENT.adoc`, `.agents/INDEX.adoc`, `BACKLOG.adoc`
+. `cd dashboard-flow-plugin/ui && npm run check && npm test`
+. `cd dashboard-flow-plugin && ./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins checkKotlinAbi`

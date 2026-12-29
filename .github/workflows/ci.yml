@@ -1,6 +1,6 @@
 name: CI
 
-# Minimal manual validation gate for Brooklin Flow (dashboard-flow-gradle).
+# Manual validation gate for Brooklin Flow (dashboard-flow-gradle).
 # CI governance (S-430): validation is MANUAL, never a side effect of a
 # commit; documentation commits trigger nothing. The step exit codes ARE the
 # gate: no `continue-on-error`, no pipe to `head`/`grep`.
@@ -25,7 +25,7 @@ jobs:
     timeout-minutes: 10
     defaults:
       run:
-        working-directory: dashboard-plugin/ui
+        working-directory: dashboard-flow-plugin/ui
 
     steps:
       - uses: actions/checkout@v7
@@ -40,3 +40,23 @@ jobs:
 
       - name: Unit tests
         run: npm test
+
+  gradle:
+    name: Gradle build & test (plugin + ktlint + ABI)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Build and test
+        run: bash ci/run.sh test

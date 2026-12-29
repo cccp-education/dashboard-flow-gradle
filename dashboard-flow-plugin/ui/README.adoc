@@ -36,7 +36,7 @@ recopiés tels quels), *aucun parsing `.adoc`*, *aucun serveur*, *aucun CDN*.
 
 [source,bash]
 ----
-cd dashboard-plugin/ui
+cd dashboard-flow-plugin/ui
 npm run check        # node --check sur tous les modules ES (core + app + diff)
 npm test             # node --test test/*.test.mjs (23 tests purs, sans réseau)
 ----
@@ -53,7 +53,7 @@ gh workflow run ci.yml --repo cccp-education/dashboard-flow-gradle -f note="manu
 
 [source,bash]
 ----
-cd dashboard-plugin/ui
+cd dashboard-flow-plugin/ui
 node serve.js 8830
 # http://127.0.0.1:8830/?graph=fixtures/graph.sample.json&overlay=fixtures/dashboard-data.sample.json
 # http://127.0.0.1:8830/diff.html?before=fixtures/graph-before.sample.json&after=fixtures/graph-after.sample.json
@@ -76,5 +76,7 @@ vide « No structural change ».
 * Portage React Flow / Vite / TypeScript / Vitest (conditionné à la
   validation pilote du prototype 0P côté ALGER), en réutilisant
   `src/core/` tel quel.
-* Packaging Gradle (`DashboardFlowPlugin`, tâche `generateDashboardFlow`,
-  exclusion des fixtures du JAR, publication JitPack).
+* Packaging Gradle livré (S-005) : `DashboardFlowPlugin` + tâche
+  `generateDashboardFlow` copiant les assets publiés (hors `fixtures/`,
+  `test/`, `package.json`, `serve.js`) vers `build/dashboard-flow` ; reste la
+  publication Central + Portal 0.0.1 et l'entrée catalogue MEMPHIS (train).

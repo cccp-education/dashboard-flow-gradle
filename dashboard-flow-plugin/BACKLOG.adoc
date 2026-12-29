@@ -1,6 +1,6 @@
 = BACKLOG — dashboard-flow-gradle
 
-_Dernière mise à jour : 2026-12-29 (S-004 — DSH-BOUNDARY-6 ✅ diff structurel `graph.json` + CI minimale `workflow_dispatch` verts, 23 tests `node:test`.)_
+_Dernière mise à jour : 2026-12-29 (S-005 — DSH-BOUNDARY-5c ✅ build Gradle + tâche `generateDashboardFlow` + renommage `dashboard-flow-plugin/` ; publication 0.0.1 en attente train MEMPHIS.)_
 
 == P0 — Termine
 
@@ -26,8 +26,17 @@ _Cadrage : `.agents/CADRAGE_DSH_BOUNDARY_6_DIFF_STRUCTUREL.adoc` (2026-12-29)._
 
 |===
 | Item | Description | Statut | Pts
-| CI minimale | `.github/workflows/ci.yml` — `workflow_dispatch` uniquement (input `note`), Node 22 (`actions/setup-node@v6`), `working-directory: dashboard-plugin/ui`, gates `npm run check` + `npm test` sans `continue-on-error` ni pipe | ✅ TERMINÉ (S-004) | 1 |
+| CI minimale | `.github/workflows/ci.yml` — `workflow_dispatch` uniquement (input `note`), Node 22 (`actions/setup-node@v6`), `working-directory: dashboard-flow-plugin/ui`, gates `npm run check` + `npm test` sans `continue-on-error` ni pipe | ✅ TERMINÉ (S-004) | 1 |
 | DSH-BOUNDARY-6 | Diff structurel pur `ui/src/core/graph-diff.js` (nœuds/arêtes/communautés ajoutés, supprimés, modifiés ; clé d'arête stable, multiplicités ; tolérant champs manquants/versions) + vue statique `ui/diff.html`/`diff.js` zéro dépendance (fichiers/query/fixtures, états vide/erreur, cap `maxItems`) + fixtures before/after + 6 tests `node:test` | ✅ TERMINÉ (S-004) | 3 |
+|===
+
+== Session 005 — DSH-BOUNDARY-5c (build Gradle + tâche `generateDashboardFlow`)
+
+|===
+| Item | Description | Statut | Pts
+| DSH-BOUNDARY-5c (build+tâche) | Renommage `dashboard-plugin/` → `dashboard-flow-plugin/` + racine conteneur 0124 (wrapper 9.9.4, `settings.gradle.kts` canal `-Pchannel`, `build.gradle.kts` consommateur dogfood, `ci/run.sh`) + sous-build conventions 0.0.59 (catalogue 0.0.272, fallback JitPack 0.0.136/0.0.19), conventions `gradle-plugin`/`publishing`/`lint`/`quality`, publication Central + Portal ; Kotlin `dashboardflow.*` (`DashboardFlowConstants`, `DashboardFlowExtension`, `DashboardFlowAssets`, `GenerateDashboardFlowTask`, `DashboardFlowPlugin`) ; test `DashboardFlowAssetsTest` (3 tests, 9 assertions) ; locks + ABI | ✅ TERMINÉ (S-005) | 2 |
+| CI job Gradle | `.github/workflows/ci.yml` — job `gradle` (JDK 25 temurin, `bash ci/run.sh test`, timeout 20 min) + job UI chemin corrigé `dashboard-flow-plugin/ui` | ✅ TERMINÉ (S-005) | 1 |
+| PUB (publication) | Publication Central + Portal `dashboard-flow-plugin 0.0.1` + entrée catalogue/BOM MEMPHIS (train) + propagation vérifiée | 🟡 EN ATTENTE (S-005 : build/tâche prêts, aucune publication/tag/bump effectué) | 5 |
 |===
 
 == EPIC DSH-BOUNDARY — territoire Brooklin Flow (cadré S-216)
@@ -42,7 +51,7 @@ implementation React Flow. Gate bloquant.
 
 |===
 | US | Description | Statut | Pts
-| DSH-BOUNDARY-5 | Graphe React Flow + filtres (couche N / borough / statut) + overlay `dashboard-data.json` + panneau recapitulatif au clic (absorbe DFL-1) | 🟡 EN COURS — 5a ✅ S-003 (socle données + coquille statique) ; reste 5b React Flow/Vite/TS + 5c plugin Gradle/PUB | 5 |
+| DSH-BOUNDARY-5 | Graphe React Flow + filtres (couche N / borough / statut) + overlay `dashboard-data.json` + panneau recapitulatif au clic (absorbe DFL-1) | 🟡 EN COURS — 5a ✅ S-003 (socle données + coquille statique) ; 5c build/tâche ✅ S-005 ; reste 5b React Flow/Vite/TS + publication 0.0.1 (PUB) | 5 |
 | DSH-BOUNDARY-6 | Diff structurel entre deux `graph.json` (nœuds/arêtes ajoutés/supprimés) — vue diff (absorbe DFL-3) | ✅ TERMINÉ (S-004) | 5
 | DSH-BOUNDARY-7 | Publication gh-pages des 2 sites (ALGER + Brooklin Flow) via runner-gradle (absorbe DFL-7) | 🟡 À FAIRE | 1
 |===
@@ -53,7 +62,7 @@ implementation React Flow. Gate bloquant.
 | Item | EPIC | Pts | Statut
 | Enrichissement schema GraphModel (types + alias) — EPIC graphify (N0) | DFL-2 | 5 | ✅ TERMINÉ (graphify S-025 — domaine `graphify.schema`, alias + canonicalisation, `graph.json` inchangé/byte-identique ; reste GF-SCHEMA-5 `schemaVersion` différé)
 | Fingerprinting incremental dans graphify — EPIC graphify (N0) | DFL-5 | 5 | ✅ TERMINÉ (graphify S-026 — EPIC GF-FINGERPRINT 6/6 US, domaine `graphify.fingerprint`, scan incrémental opt-in `incremental=true`, sortie byte-identique, cache sous `build/`)
-| Publication JitPack du plugin Gradle + UI (canal unique) | PUB | 5 | 🟡 À FAIRE (5c)
+| Publication Central + Portal du plugin Gradle + UI (canal dual) | PUB | 5 | 🟡 EN ATTENTE — build/tâche 5c ✅ S-005 ; publication 0.0.1 + entrée catalogue MEMPHIS (train) à faire
 |===
 
 == P2 — Planifie
@@ -87,4 +96,5 @@ implementation React Flow. Gate bloquant.
 | 2026-09-17 | DFL-5 ✅ TERMINÉ côté graphify (S-026, EPIC GF-FINGERPRINT 6/6 US) — scan incrémental opt-in (fast check size/mtime → SHA-256 → parse), sortie byte-identique, cache JSON versionné sous `build/`. Les deux items laissés à graphify sont soldés.
 | 2026-12-29 | S-003 — DSH-BOUNDARY-5a ✅ : `ui/src/core/` (4 modules purs), coquille statique zéro dépendance, fixtures, 17 tests `node:test` 17/17, doc ; vérification données réelles (21 174 nœuds, 42 boroughs, 3 729 nœuds rattachés). Reste 5b (React Flow) / 5c (Gradle/PUB).
 | 2026-12-29 | S-004 — CI minimale ✅ (`.github/workflows/ci.yml` `workflow_dispatch`) + DSH-BOUNDARY-6 ✅ (diff structurel pur + vue statique `diff.html`/`diff.js`, fixtures, 23 tests `node:test` 23/23, vérification lecture seule `office/graph.json` identique ⇒ diff vide). Reste 5b (React Flow) / 5c (Gradle/PUB) / 7 (gh-pages).
+| 2026-12-29 | S-005 — Renommage `dashboard-plugin/` → `dashboard-flow-plugin/` ✅ + DSH-BOUNDARY-5c build/tâche ✅ (`GenerateDashboardFlowTask` copie les assets publiés hors fixtures/tests/package.json/serve.js, `DashboardFlowPlugin`, conventions 0.0.59 catalogue 0.0.272, publication Central + Portal préparée) + CI job `gradle` ✅. Reste publication 0.0.1 + train MEMPHIS (PUB), 5b (React Flow), 7 (gh-pages).
 |===

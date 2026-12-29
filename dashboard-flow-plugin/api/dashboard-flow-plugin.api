@@ -1,0 +1,33 @@
+public final class dashboardflow/DashboardFlowAssets {
+	public static final field INSTANCE Ldashboardflow/DashboardFlowAssets;
+	public final fun isPublishedAsset (Ljava/lang/String;)Z
+}
+
+public final class dashboardflow/DashboardFlowConstants {
+	public static final field DEFAULT_OUTPUT_DIR Ljava/lang/String;
+	public static final field DEFAULT_UI_SOURCE_DIR Ljava/lang/String;
+	public static final field EXTENSION_NAME Ljava/lang/String;
+	public static final field INSTANCE Ldashboardflow/DashboardFlowConstants;
+	public static final field TASK_GROUP Ljava/lang/String;
+	public static final field TASK_NAME Ljava/lang/String;
+}
+
+public abstract class dashboardflow/DashboardFlowExtension {
+	public fun <init> ()V
+	public abstract fun getOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getUiSourceDir ()Lorg/gradle/api/file/DirectoryProperty;
+}
+
+public final class dashboardflow/DashboardFlowPlugin : org/gradle/api/Plugin {
+	public fun <init> ()V
+	public synthetic fun apply (Ljava/lang/Object;)V
+	public fun apply (Lorg/gradle/api/Project;)V
+}
+
+public abstract class dashboardflow/GenerateDashboardFlowTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun generate ()V
+	public abstract fun getOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getUiSourceDir ()Lorg/gradle/api/file/DirectoryProperty;
+}
+

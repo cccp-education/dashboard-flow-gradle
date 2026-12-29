@@ -1,0 +1,5 @@
+[versions]
+dashboard-flow = "0.0.1"
+
+[plugins]
+dashboard-flow = { id = "education.cccp.dashboard-flow", version.ref = "dashboard-flow" }
