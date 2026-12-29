@@ -1,0 +1,96 @@
+= CADRAGE — DSH-BOUNDARY-5a : socle de données + coquille graphe statique (zéro dépendance)
+:toc: left
+:toclevels: 2
+:date: 2026-12-29
+:session: 003
+:borough: Brooklin Flow — dashboard-flow-gradle (N3)
+
+== Contexte
+
+Le borough Brooklin Flow ne contient à ce jour que sa gouvernance
+(`.agents/`, `AGENT.adoc`, `BACKLOG.adoc`), zéro code source. Le prototype
+Phase 0 (`DSH-BOUNDARY-0P`) est implémenté côté ALGER (S-224) mais sa
+validation pilote reste un gate avant la reproduction React Flow de
+`DSH-BOUNDARY-5`.
+
+Les contrats amont sont désormais disponibles :
+
+* `graphify-gradle` (N0) produit `graph.json` (`nodes`/`edges`/`communities`,
+  variante standardisée `schemaVersion`) et `graph-content.json`.
+* ALGER `dashboard-plugin 0.0.10` (GBL-033) publie le pivot
+  `dashboard-data.json` (`schemaVersion "1.0"`, `boroughs`, `progress`,
+  `epics`, `sessions`, `criticalPath`, `dagNodes`, `distribution`, `smokes`,
+  `releaseIntegrity`) + `release-integrity.json`.
+
+La frontière est inchangée (cadrage `DSH-BOUNDARY` S-216) : Brooklin Flow
+*lit* `graph.json` (structure) et `dashboard-data.json` (overlay), ne calcule
+jamais de métrique, ne parse jamais les `.adoc`, reste statique et read-only.
+
+== Étape choisie — DSH-BOUNDARY-5a (slice bornée de `DSH-BOUNDARY-5`)
+
+Implémenter le **socle de données et la coquille graphe statique zéro
+dépendance** sous `dashboard-plugin/ui/` :
+
+. *Domaine pur ES modules* (`ui/src/core/`) réutilisable tel quel par le
+   futur portage React Flow :
+   * `graph-model.js` — normalisation tolérante de `graph.json`
+     (`nodes`/`edges`/`communities`, `schemaVersion` optionnel) ;
+   * `overlay-model.js` — normalisation/indexation du pivot ALGER
+     (`boroughs` par nom + projet, `progress.byBorough`, `epics`, `sessions`)
+     et **jointure nœud → borough** par segment de chemin (navigation, sans
+     calcul de métrique) ;
+   * `filters.js` — filtres `layer` (couche N depuis `dagLevel`), `borough`,
+     `status` (statut borough du pivot), `query` (recherche texte) ;
+   * `summary.js` — modèle de panneau récap au clic (champs du nœud +
+     borough/projet/statut + `progress.percent` **recopié** du pivot, jamais
+     recalculé).
+. *Coquille statique* (`ui/index.html`, `ui/styles.css`, `ui/app.js`) :
+   chargement `fetch` des deux JSON (chemins paramétrables), colonnes par
+   couche DAG, filtres, recherche, panneau récap, états vide / chargé /
+   erreur, plafond de rendu pour les gros graphes, zéro CDN, zéro action
+   serveur.
+. *Vérifications statiques* (`node --check`, `node --test` sur un jeu de
+   tests unitaires pur et léger — gate de build local, pas une suite lourde).
+. *Documentation* (`ui/README.adoc` en français + `PROMPT_REPRISE.adoc`).
+
+== Hors périmètre de cette session
+
+* Portage React Flow / Vite / TypeScript / Vitest (reste dans
+  `DSH-BOUNDARY-5`, conditionné à la validation pilote du prototype 0P).
+* Plugin Gradle Kotlin (`DashboardFlowPlugin`, tâche de packaging, publication
+  JitPack) — aucune build Gradle n'existe encore dans ce dépôt.
+* `DSH-BOUNDARY-6` (diff structurel) et `DSH-BOUNDARY-7` (déploiement
+  gh-pages via runner).
+* Toute modification des dépôts amont (`graphify-gradle`, `dashboard-gradle`).
+
+== Décisions
+
+. *Zéro dépendance runtime* : la coquille statique fonctionne sans `npm
+   install` ; ES modules natifs. Un `package.json` minimal (`type: module`,
+   scripts `check`/`test`) prépare le terrain sans imposer un bundler.
+. *Domaine pur réutilisable* : les 4 modules `src/core/` ne touchent ni au
+   DOM ni au réseau ; le portage React Flow les consommera directement.
+. *Overlay = lecture seule* : `progress.percent` et les statuts sont
+   affichés tels que fournis par ALGER ; Brooklin Flow ne calcule aucun
+   pourcentage ni agrégat.
+. *Jointure structurelle tolérante* : un nœud est rattaché à un borough
+   lorsque l'identifiant du nœud contient le nom normalisé du projet ou du
+   borough (segment de chemin) ; sinon le nœud reste « non rattaché »
+   (affiché, jamais masqué par défaut).
+. *Plafond de rendu* (`DEFAULT_MAX_NODES = 400`) pour protéger le navigateur
+   sur les graphes réels (21 174 nœuds) ; le graphe complet reste filtrable
+   par recherche / borough / couche.
+. *English only* dans le code, commentaires et tests ; gouvernance en
+   français.
+
+== Risques
+
+* `graph.json` est massif (~21k nœuds / ~22k arêtes) : le rendu DOM/SVG est
+   plafonné et filtré ; le chargement JSON reste en mémoire (acceptable en
+   local/gh-pages, piste worker/WebGL dans le portage React Flow).
+* Absence de CI dans le dépôt à ce jour : la preuve est locale statique
+  (`node --check`, `node --test`) ; la CI manuelle sera ajoutée avec le
+  scaffold Vite/Gradle.
+* Le gate de validation pilote du prototype 0P reste ouvert ; cette slice
+  ne fige pas l'UX finale (elle implémente la coquille du prototype comme
+  référence de travail).

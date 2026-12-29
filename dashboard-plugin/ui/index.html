@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brooklin Flow — Knowledge graph</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Brooklin Flow <span class="tag">graph explorer</span></div>
+  <span class="hint">read-only · graph.json + dashboard-data.json</span>
+</header>
+
+<section class="controls" aria-label="Filters">
+  <label>Layer
+    <select id="filter-layer"></select>
+  </label>
+  <label>Borough
+    <select id="filter-borough"></select>
+  </label>
+  <label>Status
+    <select id="filter-status"></select>
+  </label>
+  <label>Search
+    <input id="filter-query" type="search" placeholder="id, label, borough…" autocomplete="off">
+  </label>
+  <span id="status-line" class="status-line"></span>
+</section>
+
+<main class="graph-layout">
+  <section class="graph-shell">
+    <header>
+      <h2>Structure graph</h2>
+      <span class="hint">overlay: ALGER dashboard-data.json (metrics displayed verbatim)</span>
+    </header>
+    <div id="graph-columns" class="graph-columns"></div>
+  </section>
+  <aside id="graph-panel" class="graph-panel">
+    <h3>Node summary</h3>
+    <p class="muted">Loading…</p>
+  </aside>
+</main>
+
+<footer class="footer">Brooklin Flow — static, server-less, read-only.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

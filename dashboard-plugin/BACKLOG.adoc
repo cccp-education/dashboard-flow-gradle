@@ -11,6 +11,15 @@ _Dernière mise à jour : 2026-09-17 (cross-borough — DFL-5 livré par graphif
 | Scaffold Gradle plugin minimal | DFL-0 | 2 | S000 ✅
 |===
 
+== Session 003 — DSH-BOUNDARY-5a (socle de données + coquille graphe statique)
+
+_Cadrage : `.agents/CADRAGE_DSH_BOUNDARY_5A_SOCLE_GRAPHE.adoc` (2026-12-29)._
+
+|===
+| Item | Description | Statut | Pts
+| DSH-BOUNDARY-5a | Domaine pur ES modules (`ui/src/core/` : normalisation `graph.json`, overlay/index `dashboard-data.json`, jointure nœud→borough, filtres couche/borough/statut/recherche, résumé panneau) + coquille statique zéro dépendance (`ui/index.html`, `app.js`, `styles.css`) + tests statiques `node --test` + doc | 🟡 EN COURS (S-003) | 3
+|===
+
 == EPIC DSH-BOUNDARY — territoire Brooklin Flow (cadré S-216)
 
 _Cadrage : `.agents/CADRAGE_EPIC_DSH_BOUNDARY.adoc`. Brooklin Flow =

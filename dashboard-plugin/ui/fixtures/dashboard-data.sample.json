@@ -1,0 +1,48 @@
+{
+  "_comment": "SAMPLE only — contracts mirror ALGER dashboard-data.json schemaVersion 1.0.",
+  "schemaVersion": "1.0",
+  "timestamp": "2026-12-29T00:00:00Z",
+  "boroughs": [
+    {
+      "name": "Brooklin Flow",
+      "project": "dashboard-flow-gradle",
+      "dagLevel": "N3",
+      "role": "Dashboard React Flow interactif du graphe de connaissance",
+      "session": "S003",
+      "status": "ACTIVE"
+    },
+    {
+      "name": "Grand Central",
+      "project": "graphify-gradle",
+      "dagLevel": "N0",
+      "role": "Graphe de connaissance",
+      "session": "S029",
+      "status": "ACTIVE"
+    },
+    {
+      "name": "Bushwick",
+      "project": "bakery-gradle",
+      "dagLevel": "N2",
+      "role": "Site statique",
+      "session": "S349",
+      "status": "DORMANT"
+    }
+  ],
+  "progress": {
+    "donePoints": 16,
+    "totalPoints": 48,
+    "percent": 33,
+    "doneEpics": 5,
+    "totalEpics": 7,
+    "byBorough": [
+      { "borough": "Brooklin Flow", "project": "dashboard-flow-gradle", "donePoints": 16, "totalPoints": 48, "percent": 33, "doneEpics": 5, "totalEpics": 7 },
+      { "borough": "Grand Central", "project": "graphify-gradle", "donePoints": 24, "totalPoints": 30, "percent": 80, "doneEpics": 4, "totalEpics": 5 },
+      { "borough": "Bushwick", "project": "bakery-gradle", "donePoints": 58, "totalPoints": 72, "percent": 81, "doneEpics": 9, "totalEpics": 11 }
+    ]
+  },
+  "epics": [],
+  "sessions": [],
+  "criticalPath": [],
+  "dagNodes": [],
+  "releaseIntegrity": null
+}
