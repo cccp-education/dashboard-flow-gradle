@@ -67,8 +67,10 @@ npm test        # node --test test/*.test.mjs -> 23 pass / 0 fail (96 ms)
 Run déclenché :
 `gh workflow run ci.yml --repo cccp-education/dashboard-flow-gradle -f note="session 004 — CI + DSH-BOUNDARY-6 graph diff"`.
 
-* Run id : à compléter après exécution.
-* Conclusion : à compléter après exécution.
+* Run id : **52564032723** (`https://github.com/cccp-education/dashboard-flow-gradle/actions/runs/52564032723`).
+* Commit : `8fbd74a` (HEAD doc avant ajout du résultat CI).
+* Conclusion : **success** — job « UI checks (node --check + node --test) » vert en 14 s
+  (setup Node 22, `npm run check`, `npm test`).
 
 == Auteur / version
 

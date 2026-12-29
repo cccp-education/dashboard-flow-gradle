@@ -9,7 +9,8 @@ CI minimale + diff structurel `graph.json` livrés :
 * CI `.github/workflows/ci.yml` : `workflow_dispatch` uniquement (input
   `note`), Node 22 (`actions/setup-node@v6`), `working-directory:
   dashboard-plugin/ui`, steps `npm run check` + `npm test` (sans
-  `continue-on-error` ni pipe). Run manuel vert consigné au rapport S-004.
+  `continue-on-error` ni pipe). Run manuel `52564032723` **success** (job
+  « UI checks » 14 s) consigné au rapport S-004.
 * Domaine pur `ui/src/core/graph-diff.js` : `computeGraphDiff(before, after)`
   — nœuds/arêtes/communautés ajoutés, supprimés, modifiés ; clé d'arête
   stable `type|source|target` (multiplicités), comparaison par champ,

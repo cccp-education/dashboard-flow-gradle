@@ -50,7 +50,8 @@ automatiquement (prévu avec Vitest/React Flow en 5b).
 
 * `.github/workflows/ci.yml` (S-004) rejoue `npm run check` + `npm test` sous
   Node 22 en `workflow_dispatch` manuel uniquement (aucun déclenchement par
-  commit). Preuve = run manuel consigné au rapport S-004.
+  commit). Preuve : run `52564032723` **success** (job « UI checks » 14 s),
+  consigné au rapport S-004.
 
 == Risques / dette
 
