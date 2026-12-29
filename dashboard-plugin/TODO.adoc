@@ -1,8 +1,10 @@
 = TODO — dashboard-flow-gradle
 
-- [ ] Finaliser gouvernance DFL-0 (INDEX, SESSIONS_HISTORY, PROMPT_REPRISE)
-- [ ] Initialiser repo git `dashboard-flow-gradle`
-- [ ] Configurer remote GitHub (github.com/cccp-education/dashboard-flow-gradle)
-- [ ] Vérifier que graph.json est lisible depuis le nouveau plugin
+- [x] Finaliser gouvernance DFL-0 (INDEX, SESSIONS_HISTORY, PROMPT_REPRISE)
+- [x] Initialiser repo git `dashboard-flow-gradle`
+- [x] Configurer remote GitHub (github.com/cccp-education/dashboard-flow-gradle)
+- [x] Vérifier que graph.json est lisible depuis le nouveau plugin (UI core + vérification données réelles S-003)
 - [ ] Choisir palette couleurs React Flow (dark luxury ou CCCP)
 - [ ] Benchmark taille graph.json pour perf React Flow
+- [ ] Ajouter une CI minimale `.github/workflows/ci.yml` (workflow_dispatch, node --check + node --test)
+- [ ] Scaffold Vite/React/TypeScript/React Flow (5b) + plugin Gradle/JitPack (5c)

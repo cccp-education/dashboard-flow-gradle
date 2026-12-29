@@ -1,8 +1,8 @@
 = Index des Sessions — Dashboard-Flow Gradle Plugin
 
-_Derniere mise a jour_ : 2026-09-14 — Session 001 (cadrage, gouvernance pure)
-_Session terminee_ : 001 ✅ — Cadrage EPIC DSH-BOUNDARY cross-borough (frontière ALGER / Brooklin Flow / Edster). Absorption DFL-1/DFL-3/DFL-7. Zéro code modifié.
-_Prochaine session_ : 002 — en attente Phase 0 (prototype HTML/CSS/JS/mock côté ALGER, gate bloquant) puis DSH-BOUNDARY-5 (graphe React Flow + overlay).
+_Derniere mise a jour_ : 2026-12-29 — Session 003 (DSH-BOUNDARY-5a, socle données + coquille graphe statique)
+_Session terminee_ : 003 ✅ — **DSH-BOUNDARY-5a** : domaine pur ES modules (`ui/src/core/` : normalisation `graph.json`, overlay/index `dashboard-data.json`, jointure nœud→borough, filtres couche/borough/statut/recherche, résumé + voisins) + coquille statique zéro dépendance (`ui/index.html`, `app.js`, `styles.css`, `serve.js`) + 17 tests `node:test` PASS + vérification données réelles (21 174 nœuds, 42 boroughs, 3 729 nœuds rattachés). Aucune CI dans le dépôt. Rapport `.agents/sessions/003-dsh-boundary-5a-socle-graphe.adoc`.
+_Prochaine session_ : 004 — proposition : DSH-BOUNDARY-5b (React Flow/Vite/TS, gate prototype 0P), 5c/PUB (plugin Gradle/JitPack), DSH-BOUNDARY-6 (diff structurel), CI minimale.
 
 '''
 
@@ -42,6 +42,8 @@ _Toute modification du code source du plugin DOIT etre suivie de `./gradlew -q p
 | # | Date | Type | Sujet | Score
 | 000 | 2026-06-23 | gouvernance | **Bootstrap Dashboard-Flow** — AGENT.adoc, INDEX.adoc, PROMPT_REPRISE, BACKLOG, TODO, SESSIONS_HISTORY, structure repertoire, integration portefeuille global. ZERO code source. | 10/10
 | 001 | 2026-09-14 | gouvernance | **Cadrage EPIC DSH-BOUNDARY (cross-borough)** — frontière ALGER (pilotage/chiffres) / Brooklin Flow (navigation/structure) / Edster (interactif privé). 6 constats, 13 décisions. Brooklin Flow consomme `graph.json` + `dashboard-data.json` (ne calcule jamais de métrique, ne parse jamais les `.adoc`). Absorption DFL-1/DFL-3/DFL-7 → DSH-BOUNDARY-5/6/7 ; DFL-2/DFL-5 restent EPICs graphify (N0) ; DFL-4/DFL-6 en P2. Doc `CADRAGE_EPIC_DSH_BOUNDARY.adoc`. Zéro code modifié — pattern S-057/S-063. | 10/10
+| 002 | 2026-11-14 | gouvernance | **EAGER publication JitPack canal unique** — AGENT/PROMPT_REPRISE alignés, Central/Portal retirés. Zéro code. | 10/10
+| 003 | 2026-12-29 | feature | **DSH-BOUNDARY-5a ✅** — socle de données + coquille graphe statique zéro dépendance (`ui/src/core/` 4 modules purs, `ui/index.html`/`app.js`/`styles.css`/`serve.js`, fixtures, 17 tests `node:test` 17/17, données réelles 21 174 nœuds / 42 boroughs / 3 729 nœuds rattachés). Cadrage `CADRAGE_DSH_BOUNDARY_5A_SOCLE_GRAPHE.adoc`. Aucune CI (workflow absent). | 10/10
 |===
 
 '''
@@ -59,6 +61,9 @@ _Toute modification du code source du plugin DOIT etre suivie de `./gradlew -q p
 | DFL-6 | RAG + persona UI + wiki | 8 | P2 | 🟡 À FAIRE | Brooklin Flow + codebase
 | DFL-7 | Deploiement gh-pages via runner | 3 | P1 | ✅ Absorbé DSH-BOUNDARY-7 (cadré S-001) | Brooklin Flow
 | DSH-BOUNDARY | Frontière Dashboard (territoire navigation) | 11 | P1 | ✅ Cadré S-001 (US-5/6/7) | Brooklin Flow
+| DSH-BOUNDARY-5a | Socle de données pur + coquille graphe statique zéro dépendance (adaptateurs, filtres, overlay, panneau, tests) | 3 | P1 | ✅ TERMINÉ (S-003) | Brooklin Flow |
+| DSH-BOUNDARY-5b | Portage React Flow / Vite / TypeScript / Vitest (réutilise `ui/src/core/`) | 2 | P1 | 🔲 À FAIRE (gate prototype 0P) | Brooklin Flow |
+| DSH-BOUNDARY-5c | Plugin Gradle Kotlin + packaging + publication JitPack (PUB) | 2 | P1 | 🔲 À FAIRE | Brooklin Flow |
 | DSH-BOUNDARY-0P | Phase 0 — prototype navigation HTML/CSS/JS/mock (coquille graphe) | 3 | P1 | Gate bloquant (côté ALGER) | Brooklin Flow + dashboard-gradle
 | PUB | Publication Maven Central nmcp | 5 | P1 | 🟡 À FAIRE | Brooklin Flow
 |===

@@ -1,0 +1,87 @@
+= Session 003 — DSH-BOUNDARY-5a : socle de données + coquille graphe statique (zéro dépendance)
+:session: 003
+:date: 2026-12-29
+:borough: Brooklin Flow — dashboard-flow-gradle (N3)
+:epic: DSH-BOUNDARY-5 (slice 5a)
+:commit: 78f85ad
+
+== Mission
+
+Faire avancer concrètement Brooklin Flow, dépôt jusqu'ici limité à sa
+gouvernance. Étape bornée retenue : **DSH-BOUNDARY-5a** — socle de données pur
+et coquille graphe statique zéro dépendance, consommant `graph.json`
+(graphify N0) et `dashboard-data.json` (ALGER, read-only), sans préempter le
+portage React Flow (gate prototype 0P).
+
+Cadrage préalable : `.agents/CADRAGE_DSH_BOUNDARY_5A_SOCLE_GRAPHE.adoc`.
+
+== Livré
+
+=== Domaine pur (`dashboard-plugin/ui/src/core/`)
+
+[cols="2,3", options="header"]
+|===
+| Module | Rôle
+| `graph-model.js` | normalisation tolérante de `graph.json` — `nodes` (`id`/`label`/`type`/`community`/`metadata`), `edges` (`source`/`target`/`type`/`label`), `communities`, `schemaVersion` optionnel ; préserve le nœud racine `id: ""` (workspace) et ses arêtes
+| `overlay-model.js` | normalisation du pivot ALGER `dashboard-data.json` (`schemaVersion`, `boroughs`, `progress.byBorough`, `epics`, `sessions`, `criticalPath`, `releaseIntegrity`), index par nom/projet normalisés (`-gradle`/`-plugin` retirés en alias), jointure nœud → borough par segment de chemin ou communauté
+| `filters.js` | filtres purs `layer` (couche DAG depuis `dagLevel`, `unknown`/`unmatched`), `borough`, `status`, `query` (id/label/type/community + borough/projet) ; zéro mutation
+| `summary.js` | modèle du panneau récap (champs nœud + borough/statut/rôle + `progress.*` **recopiés tels quels** du pivot) + `neighborsOf` (voisins entrants/sortants dédoublonnés, plafonné)
+|===
+
+=== Coquille statique (`dashboard-plugin/ui/`)
+
+* `index.html`, `styles.css`, `app.js` — colonnes par couche DAG, filtres
+  (couche/borough/statut/recherche), sélection nœud → panneau récap +
+  relations, états vide/erreur, plafond de rendu `maxNodes` (défaut 400),
+  zéro CDN, zéro serveur, zéro framework.
+* `serve.js` — serveur statique Node minimal (zéro dépendance) pour
+  inspection locale.
+* `fixtures/graph.sample.json` + `fixtures/dashboard-data.sample.json` —
+  jeu d'exemple conforme aux contrats réels (signalé SAMPLE).
+* `package.json` — minimal (`type: module`, scripts `check`/`test`), zéro
+  dépendance runtime.
+* `test/core.test.mjs` — 17 tests purs `node:test` (normalisation tolérante,
+  racine workspace préservée, index/alias, jointure, progression recopiée
+  verbatim, filtres, non-mutation, groupes/couches, voisins).
+* `README.adoc` — documentation FR (usage, commandes, frontière).
+
+=== Preuves locales (Local = Build)
+
+[source,bash]
+----
+cd dashboard-plugin/ui
+npm run check   # node --check sur les 4 modules core + app.js -> OK
+npm test        # node --test test/*.test.mjs -> 17 pass / 0 fail (76 ms)
+----
+
+* Vérification sur données réelles (lecture seule, sans écriture) :
+  * `office/graph.json` → **21 174 nœuds / 22 286 arêtes**, racine
+    `id: ""` (workspace) préservée (correction d'un premier filtre qui
+    l'écartait — bug attrapé par la vérification données réelles) ;
+  * `dashboard-gradle/build/dashboard-data/dashboard-data.json`
+    (`schemaVersion "1.0"`, 42 boroughs) → **3 729 nœuds rattachés** à un
+    borough par segment de chemin ; couches détectées
+    `N0, N1, N2, N4, unknown, unmatched`.
+* Frontière vérifiée : aucun `.adoc` lu par l'UI, aucune agrégation de
+  métriques (pourcentages/points du pivot affichés tels quels), aucun appel
+  réseau hors `fetch` des deux JSON, aucune action serveur.
+
+== Auteur / version
+
+* Nouveau code non publié, aucun bump, aucune release (le dépôt n'a pas
+  encore de build Gradle ni de CI ; `surface consommateur modifiée ? non`).
+
+== CI
+
+* Aucun `.github/workflows/` dans le dépôt → pas de CI à déclencher.
+  Preuve locale statique : `npm run check` + `npm test` (17/17) + vérification
+  lecture seule sur les artefacts réels ci-dessus.
+
+== Reste / suite
+
+* `DSH-BOUNDARY-5b` : portage React Flow + Vite + TypeScript + Vitest
+  (réutiliser `src/core/` tel quel), conditionné à la validation pilote du
+  prototype 0P côté ALGER.
+* `DSH-BOUNDARY-5c` : plugin Gradle Kotlin + tâche de packaging + exclusion
+  fixtures + publication JitPack (`PUB`).
+* `DSH-BOUNDARY-6` (diff structurel) et `DSH-BOUNDARY-7` (déploiement).

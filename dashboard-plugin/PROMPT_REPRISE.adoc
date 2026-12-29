@@ -1,43 +1,56 @@
 = PROMPT_REPRISE — dashboard-flow-gradle
-:session: 002
-:date: 2026-09-14
+:session: 004
+:date: 2026-12-29
 
-== Session accomplie (S-001, gouvernance pure, cross-borough)
+== Session accomplie (S-003 — DSH-BOUNDARY-5a)
 
-*Cadrage EPIC DSH-BOUNDARY — frontière Dashboard* (miroir côté ALGER S-216) :
+Socle de données + coquille graphe statique zéro dépendance livrés sous
+`dashboard-plugin/ui/` :
 
-1. Frontière actée : ALGER = pilotage (chiffres, `.adoc`) / Brooklin Flow
-   = navigation (structure, `graph.json`) / Edster = interactif privé.
-2. Brooklin Flow *consomme* `graph.json` + `dashboard-data.json` ; ne
-   calcule jamais de métrique, ne parse jamais les `.adoc`.
-3. Absorption DFL-1/DFL-3/DFL-7 → DSH-BOUNDARY-5/6/7. DFL-2/DFL-5 restent
-   EPICs graphify (N0). DFL-4/DFL-6 en P2.
-4. Doc : `.agents/CADRAGE_EPIC_DSH_BOUNDARY.adoc`.
-5. Zéro code modifié.
+* Domaine pur `ui/src/core/` : `graph-model.js` (normalisation tolérante
+  `graph.json`, racine `id: ""` préservée), `overlay-model.js` (lecture seule
+  du pivot ALGER `dashboard-data.json`, index + jointure nœud → borough),
+  `filters.js` (couche N / borough / statut / recherche), `summary.js`
+  (panneau récap + voisins, valeurs pivot recopiées sans recalcul).
+* Coquille statique `ui/index.html` + `app.js` + `styles.css` + `serve.js`
+  (colonnes par couche, filtres, panneau, plafond `maxNodes=400`, zéro CDN).
+* Fixtures sample conformes aux contrats, `package.json` minimal zéro
+  dépendance, `ui/README.adoc`.
+* 17 tests purs `node:test` → `npm test` 17/17 ; `npm run check` OK.
+* Vérification données réelles : `office/graph.json` 21 174 nœuds / 22 286
+  arêtes ; pivot ALGER 42 boroughs → 3 729 nœuds rattachés.
+* Cadrage `.agents/CADRAGE_DSH_BOUNDARY_5A_SOCLE_GRAPHE.adoc`.
+* `surface consommateur modifiée ? non` (aucune publication, dépôt sans build).
+* Aucune CI (`.github/workflows/` absent) — preuve locale statique.
 
 == Statut
 
-- DFL-0 : ✅ TERMINÉ
-- DSH-BOUNDARY (territoire navigation, 3 US ~11 pts) : ✅ CADRÉ
-- DFL-4/DFL-6/PUB : 🟡 P2 à planifier
+- DFL-0 ✅ ; DSH-BOUNDARY 0P implémenté (ALGER S-224, validation pilote en
+  attente) ; 1/2/3/4 ✅ ; **5a ✅ S-003** ; 5 (reste 5b/5c), 6, 7 🟡.
+- DFL-2/DFL-5 ✅ côté graphify. DFL-4/DFL-6 🟡 P2. PUB 🟡.
 
-== Prochaine session (002) — en attente de la Phase 0
+== Prochaine session (004) — propositions
 
-*Gate bloquant* : la coquille du graphe (layout, filtres, panneau) est
-fixée par le prototype HTML/CSS/JS/mock (DSH-BOUNDARY-0P, côté ALGER)
-avant toute implémentation React Flow. Ne pas démarrer DSH-BOUNDARY-5
-avant validation pilote du prototype.
+1. **DSH-BOUNDARY-5b** (si validation pilote du prototype 0P obtenue) :
+   scaffold `ui/` Vite + React + TypeScript + React Flow + Vitest, réutiliser
+   `src/core/` tel quel, visualisation SVG/DOM React Flow du sous-graphe
+   filtré (cap), coloration par statut du pivot. Effort ~3 pts.
+2. **DSH-BOUNDARY-5c / PUB** : build Gradle Kotlin du plugin
+   (`DashboardFlowPlugin`, tâche `generateDashboardFlow`, copie des assets
+   statiques, exclusion fixtures du JAR), publication JitPack via tag.
+   Effort ~3 pts.
+3. **DSH-BOUNDARY-6** : diff structurel entre deux `graph.json` (domaine pur
+   `src/core/graph-diff.js` + vue diff) — indépendant du rendu, testable
+   `node:test`. Effort ~3 pts.
+4. **CI minimale** : `.github/workflows/ci.yml` (`workflow_dispatch`, Node 22,
+   `npm run check && npm test`) pour prouver les gates en CI (dépôt sans CI à
+   ce jour). Effort ~1 pt.
 
-*Ensuite* : DSH-BOUNDARY-5 — graphe React Flow (scaffold Vite + React +
-TypeScript), chargement de `graph.json`, filtres (couche N / borough /
-statut), coloration des nœuds par `dashboard-data.json`, panneau
-récapitulatif au clic. Baby-step DDD/TDD/BDD strict RED → GREEN → REFACTOR.
-
-*Prérequis* : DSH-BOUNDARY-2 (contrat `dashboard-data.json` versionné,
-côté ALGER) doit être livré avant l'overlay.
+Décisions pilote attendues : validation du prototype 0P (débloque 5b) ;
+priorité entre 5b (React Flow), 5c/PUB (Gradle/JitPack) et 6 (diff).
 
 == Vérifications ouverture
 
-. `git status` — dashboard-flow-gradle committé/poussé ?
-. Lire `.agents/CADRAGE_EPIC_DSH_BOUNDARY.adoc` § Ordre d'exécution
-. Vérifier que `graph.json` est disponible (office/ ou graphify)
+. `git status --short --branch` (propre attendu)
+. Lire `.agents/CADRAGE_DSH_BOUNDARY_5A_SOCLE_GRAPHE.adoc`
+. `cd dashboard-plugin/ui && npm run check && npm test`

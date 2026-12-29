@@ -1,0 +1,49 @@
+= TEST_COVERAGE_ANALYSIS — dashboard-flow-gradle
+
+_Dernière mise à jour : 2026-12-29 — session 003 (DSH-BOUNDARY-5a)._
+
+== Périmètre testé
+
+Les tests portent sur le **domaine pur** de l'UI (`dashboard-plugin/ui/src/core/`),
+exécutés par `node:test` (zéro dépendance, zéro réseau, ~76 ms — gate de build
+local, pas une suite lourde). La coquille DOM (`app.js`) est vérifiée
+syntaxiquement (`node --check`) ; son rendu visuel n'est pas testé
+automatiquement (prévu avec Vitest/React Flow en 5b).
+
+|===
+| Module | Tests (`ui/test/core.test.mjs`) | Couverture fonctionnelle
+
+| `graph-model.js`
+| 3 tests
+| normalisation tolérante (champs manquants/nuls), `schemaVersion` optionnel, préservation nœud racine `id: ""` et de ses arêtes
+
+| `overlay-model.js`
+| 5 tests
+| normalisation sans `progress` détaillé, `normalizeKey` (accents/séparateurs), index nom/projet/alias, jointure par segment de chemin, nœud non rattaché, `progressFor` recopié verbatim
+
+| `filters.js`
+| 5 tests
+| filtre couche DAG, filtre borough, filtre statut (dont `UNMATCHED`), recherche texte (nœud + overlay), non-mutation des entrées, couches disponibles + regroupement
+
+| `summary.js`
+| 3 tests
+| résumé nœud rattaché (valeurs pivot verbatim), nœud non rattaché, voisins entrants/sortants dédoublonnés
+
+| `app.js` / `serve.js`
+| `node --check`
+| syntaxe ES modules uniquement
+|===
+
+== Total
+
+* **17 tests unitaires purs, 0 fail** (`npm test`, `node --test test/*.test.mjs`).
+* Vérification données réelles (hors suite) : `office/graph.json`
+  (21 174 nœuds / 22 286 arêtes) + pivot ALGER `dashboard-data.json`
+  (42 boroughs) — normalisation et jointure sans erreur, 3 729 nœuds rattachés.
+
+== Risques / dette
+
+* Couverture DOM/visuelle non automatisée (coquille `app.js`) — à couvrir en
+  5b (Vitest/Playwright ou tests de rendu).
+* Aucune CI dans le dépôt à ce jour ; ajouter un workflow `workflow_dispatch`
+  minimal (`node --check` + `node --test`) lors du scaffold 5b/Gradle.
