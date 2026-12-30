@@ -92,3 +92,7 @@ automatiquement (prévu avec Vitest/React Flow en 5b).
 * Diff : les arêtes sans `id` sont clées par `type|source|target` (multiplicités
   préservées) ; un futur `id` d'arête dans `graph.json` devra être intégré au
   modèle normalisé si graphify l'introduit.
+
+== Session 007 (2026-12-30) — Branche `dashboard`
+
+Aucun test modifié. Gates Node 23/23 et TestKit 3/3 inchangés ; génération locale + publication branche statique `dashboard` ; Pages en attente admin.

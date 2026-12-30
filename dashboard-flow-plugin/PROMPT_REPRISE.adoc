@@ -1,8 +1,27 @@
 = PROMPT_REPRISE — dashboard-flow-gradle
-:session: 007
+:session: 008
 :date: 2026-12-30
 
-== Session accomplie (S-006 — couverture TestKit de `generateDashboardFlow`)
+== Session accomplie (S-007 — publication branche `dashboard`)
+
+* Site Brooklin Flow généré depuis le code local (`dashboard-flow-plugin` HEAD
+  publié en `mavenLocal`, `generateDashboardFlow --refresh-dependencies`) :
+  `build/dashboard-flow/` (11 assets) + données réelles `data/graph.json`
+  (`office/graph.json`, 11 Mo) et `data/dashboard-data.json` (42 boroughs).
+* Branche orphan **`dashboard`** poussée sur `cccp-education/dashboard-flow-gradle`
+  (commit `bac055b`) : `index.html`, `app.js`, `diff.html`, `diff.js`,
+  `styles.css`, `src/core/**`, `data/**`, `README.adoc`. Raw HTTP 200.
+* Exécution locale vérifiée : `serve.js` sur `http://127.0.0.1:8830/` (HTTP 200,
+  graph/overlay 200).
+* **Politique local-first confirmée** : pas de Sonatype/Central comme passage
+  obligé ; PUB `dashboard-flow-plugin 0.0.1` requalifié en intégration
+  locale/source (`mavenLocal` + `sources.yml` + profil `ci`/`workspaceAssemble`),
+  publication distante réservée au train.
+* GitHub Pages à activer manuellement (token sans admin) : Settings → Pages →
+  branch `dashboard` / root.
+* Rapport `.agents/sessions/007-publication-branche-dashboard.adoc`.
+
+== Session 006 — couverture TestKit de `generateDashboardFlow` (acquis)
 
 * Convention `education.cccp.build.functional-test` ajoutée au sous-build
   (`build.gradle.kts`) : source set `functionalTest`, `gradleTestKit()`,

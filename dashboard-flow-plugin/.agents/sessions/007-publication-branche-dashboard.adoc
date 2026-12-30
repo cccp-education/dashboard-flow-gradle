@@ -1,0 +1,42 @@
+= Session 007 — Publication de Brooklin Flow sur branche `dashboard` (GitHub Pages)
+:session: 007
+:date: 2026-12-30
+:borough: BROOKLIN FLOW — dashboard-flow-gradle (N3)
+:type: déploiement / pages / politique local-first
+
+== Livré
+
+* Plugin local HEAD publié en `mavenLocal` (`dashboard-flow-plugin 0.0.1`),
+  puis `generateDashboardFlow --refresh-dependencies` → `build/dashboard-flow/`
+  (11 assets, fixtures/tests/package.json/serve.js exclus).
+* Données réelles injectées localement : `office/graph.json` (11 Mo) +
+  `dashboard-data.json` (42 boroughs) dans `data/`.
+* Branche orphan **`dashboard`** créée et poussée sur
+  `cccp-education/dashboard-flow-gradle` (commit `bac055b`) : `index.html`,
+  `app.js`, `diff.html`, `diff.js`, `styles.css`, `src/core/**`, `data/**`,
+  `README.adoc`. Raw HTTP 200.
+* Exécution locale vérifiée : `serve.js` sur `http://127.0.0.1:8830/` (HTTP 200,
+  graph/overlay 200).
+
+== Politique de publication (rappel pilote)
+
+* **Pas de Sonatype / Central / Portal comme passage obligé du dev** : la
+  politique est local-first (`publishToMavenLocal`) + profil CI source
+  (`workspace.profile=ci`, matérialisation `sources.yml` + composite strict +
+  `workspaceAssemble`), la publication distante restant réservée au train.
+* En conséquence, l'item PUB `dashboard-flow-plugin 0.0.1` est requalifié :
+  **intégration locale/source** (`mavenLocal` + entrée `sources.yml` +
+  `workspaceAssemble` en profil `ci`) — pas de tag Central/Portal sans décision
+  de train.
+
+== Blocage / suite
+
+* Activation GitHub Pages (`source.branch=dashboard`) refusée par l'API (token
+  sans droit admin : `permissions.admin=false`) → Settings → Pages → Deploy
+  from a branch → `dashboard` → `/ (root)`.
+* URL cible : `https://cccp.education/dashboard-flow-gradle/` (ou
+  `https://cccp-education.github.io/dashboard-flow-gradle/`).
+
+== Rapport
+
+* `.agents/sessions/007-publication-branche-dashboard.adoc`.

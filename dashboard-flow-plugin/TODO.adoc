@@ -10,6 +10,8 @@
 - [x] DSH-BOUNDARY-6 : diff structurel `graph.json` (noyau pur + vue `diff.html` + fixtures + tests) — S-004
 - [x] Scaffold Gradle du borough (racine 0124 + `dashboard-flow-plugin/`, conventions 0.0.59, tâche `generateDashboardFlow`, test `DashboardFlowAssetsTest`, CI job `gradle`) — S-005 (5c build+tâche)
 - [x] TestKit dédié `generateDashboardFlow` (copie + exclusions + échec source absente + UP-TO-DATE) — S-006
-- [ ] Publication Central + Portal `dashboard-flow-plugin 0.0.1` + entrée catalogue/BOM MEMPHIS (train)
+- [x] Publication locale `publishToMavenLocal` `dashboard-flow-plugin 0.0.1` + branche `dashboard` (UI + data) — S-007
+- [ ] Intégration source : entrée `sources.yml` + profil `ci` (`workspaceAssemble`) — pas de Sonatype/Central sans train
+- [ ] Activer GitHub Pages sur la branche `dashboard` (Settings → Pages, admin requis)
 - [ ] Scaffold Vite/React/TypeScript/React Flow (5b)
 - [ ] Déploiement gh-pages via runner (7)

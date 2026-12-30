@@ -1,6 +1,6 @@
 = BACKLOG — dashboard-flow-gradle
 
-_Dernière mise à jour : 2026-12-30 (S-006 — DSH-BOUNDARY-5c hardening ✅ TestKit `generateDashboardFlow` ; publication 0.0.1 en attente train MEMPHIS.)_
+_Dernière mise à jour : 2026-12-30 (S-007 — **branche `dashboard` publiée** (`bac055b`) : UI Brooklin Flow + données réelles `graph.json`/`dashboard-data.json` ; Pages à activer manuellement (admin) ; **PUB requalifié local-first** : `mavenLocal` + `sources.yml`/profil `ci` + `workspaceAssemble`, pas de Sonatype/Central sans train.)_
 
 == P0 — Termine
 
@@ -36,7 +36,7 @@ _Cadrage : `.agents/CADRAGE_DSH_BOUNDARY_6_DIFF_STRUCTUREL.adoc` (2026-12-29)._
 | Item | Description | Statut | Pts
 | DSH-BOUNDARY-5c (build+tâche) | Renommage `dashboard-plugin/` → `dashboard-flow-plugin/` + racine conteneur 0124 (wrapper 9.9.4, `settings.gradle.kts` canal `-Pchannel`, `build.gradle.kts` consommateur dogfood, `ci/run.sh`) + sous-build conventions 0.0.59 (catalogue 0.0.272, fallback JitPack 0.0.136/0.0.19), conventions `gradle-plugin`/`publishing`/`lint`/`quality`, publication Central + Portal ; Kotlin `dashboardflow.*` (`DashboardFlowConstants`, `DashboardFlowExtension`, `DashboardFlowAssets`, `GenerateDashboardFlowTask`, `DashboardFlowPlugin`) ; test `DashboardFlowAssetsTest` (3 tests, 9 assertions) ; locks + ABI | ✅ TERMINÉ (S-005) | 2 |
 | CI job Gradle | `.github/workflows/ci.yml` — job `gradle` (JDK 25 temurin, `bash ci/run.sh test`, timeout 20 min) + job UI chemin corrigé `dashboard-flow-plugin/ui` | ✅ TERMINÉ (S-005) | 1 |
-| PUB (publication) | Publication Central + Portal `dashboard-flow-plugin 0.0.1` + entrée catalogue/BOM MEMPHIS (train) + propagation vérifiée | 🟡 EN ATTENTE (S-005 : build/tâche prêts, aucune publication/tag/bump effectué — après le train MEMPHIS en cours) | 5 |
+| PUB (intégration local-first) | Publication **locale** `publishToMavenLocal` (`dashboard-flow-plugin 0.0.1`, ✅ S-007) + entrée `sources.yml`/profil `ci` (`workspaceAssemble`, source composite) ; **pas de Central/Portal/Sonatype** sans décision de train | 🟡 partiel — local ✅ S-007 ; `sources.yml` + profil `ci` à faire | 5 |
 |===
 
 == Session 006 — DSH-BOUNDARY-5c hardening (couverture TestKit `generateDashboardFlow`)
@@ -60,7 +60,7 @@ implementation React Flow. Gate bloquant.
 | US | Description | Statut | Pts
 | DSH-BOUNDARY-5 | Graphe React Flow + filtres (couche N / borough / statut) + overlay `dashboard-data.json` + panneau recapitulatif au clic (absorbe DFL-1) | 🟡 EN COURS — 5a ✅ S-003 (socle données + coquille statique) ; 5c build/tâche ✅ S-005 ; 5c hardening TestKit ✅ S-006 ; reste 5b React Flow/Vite/TS (gate 0P) + publication 0.0.1 (PUB) | 5 |
 | DSH-BOUNDARY-6 | Diff structurel entre deux `graph.json` (nœuds/arêtes ajoutés/supprimés) — vue diff (absorbe DFL-3) | ✅ TERMINÉ (S-004) | 5
-| DSH-BOUNDARY-7 | Publication gh-pages des 2 sites (ALGER + Brooklin Flow) via runner-gradle (absorbe DFL-7) | 🟡 À FAIRE | 1
+| DSH-BOUNDARY-7 | Publication gh-pages des 2 sites (ALGER + Brooklin Flow) via runner-gradle (absorbe DFL-7) | 🟡 partiel — branches `dashboard` poussées (`bac055b` + ALGER `e25c2dc`), Pages admin à activer ; automatisation runner/profil à décider | 1
 |===
 
 == P1 — Planifie (hors frontiere core, EPICs amont)
@@ -69,7 +69,7 @@ implementation React Flow. Gate bloquant.
 | Item | EPIC | Pts | Statut
 | Enrichissement schema GraphModel (types + alias) — EPIC graphify (N0) | DFL-2 | 5 | ✅ TERMINÉ (graphify S-025 — domaine `graphify.schema`, alias + canonicalisation, `graph.json` inchangé/byte-identique ; reste GF-SCHEMA-5 `schemaVersion` différé)
 | Fingerprinting incremental dans graphify — EPIC graphify (N0) | DFL-5 | 5 | ✅ TERMINÉ (graphify S-026 — EPIC GF-FINGERPRINT 6/6 US, domaine `graphify.fingerprint`, scan incrémental opt-in `incremental=true`, sortie byte-identique, cache sous `build/`)
-| Publication Central + Portal du plugin Gradle + UI (canal dual) | PUB | 5 | 🟡 EN ATTENTE — build/tâche 5c ✅ S-005 ; publication 0.0.1 + entrée catalogue MEMPHIS (train) à faire
+| Intégration locale/source du plugin Gradle + UI (pas Sonatype) | PUB | 5 | 🟡 partiel — local `mavenLocal` ✅ S-007 ; `sources.yml` + profil `ci` (`workspaceAssemble`) à faire
 |===
 
 == P2 — Planifie

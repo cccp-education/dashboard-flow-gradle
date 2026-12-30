@@ -16,3 +16,10 @@
 - DSH-BOUNDARY-5b (React Flow/Vite/TS) — sous gate pilote 0P
 - DSH-BOUNDARY-7 (publication gh-pages via runner)
 - DFL-4 / DFL-6 (P2)
+
+== Session 007 (2026-12-30) — Publication branche `dashboard` (Brooklin Flow)
+
+* Branche orphan `dashboard` (`bac055b`) : UI (index/app/diff/styles/src/core) + `data/graph.json` + `data/dashboard-data.json`.
+* PUB requalifié local-first : `mavenLocal` + `sources.yml`/profil `ci`, pas de Sonatype/Central sans train.
+* GitHub Pages à activer manuellement (admin).
+* Rapport `.agents/sessions/007-publication-branche-dashboard.adoc`.
