@@ -19,7 +19,8 @@
     → **BUILD SUCCESSFUL in 31s** —
     `CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`, 0 finding.
 * Surface consommateur modifiée ? **non** (settings/build hygiene, API et
-  version `0.0.1` inchangées) ; aucun bump, aucun commit/push/tag/publication.
+  version `0.0.1` inchangées) ; aucun bump.
+* CI manuelle `ci.yml` run **`52744803148`** **success** (commit `7305c46`).
 * Rapport `.agents/sessions/010-nmcp-centralized-pilot.adoc`.
 
 == Acquis antérieurs (ne pas refaire)

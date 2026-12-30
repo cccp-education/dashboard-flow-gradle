@@ -50,6 +50,12 @@ et `workspace-bom`). Aucun commit, push, tag, ni publication.
 * Diff : 1 fichier (`dashboard-flow-plugin/settings.gradle.kts`), +3/-18.
 * Zéro secret, zéro Python, aucun fichier gitignoré lu.
 
+== CI manuelle (preuve finale)
+
+* `gh workflow run ci.yml --repo cccp-education/dashboard-flow-gradle -f note="S-010 nmcp centralized pilot"`
+  → run **`52744803148`** **success** (commit `7305c46`, jobs `UI checks` et
+  `Gradle build & test (plugin + ktlint + ABI)` VERT).
+
 == Suite
 
 * Rollout des autres consommateurs sur la convention 0.0.61 (retrait des blocs
