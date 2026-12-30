@@ -29,16 +29,15 @@ projet temporaire (`@TempDir`, `withPluginClasspath()`, zéro réseau), en plus 
 consommateur racine dogfood. La convention `education.cccp.build.functional-test`
 câble `functionalTest` à `check` (CI run `52679326045` : 3/3 PASSED).
 
-=== UI (Node, zéro dépendance)
+=== UI (Vitest + React Flow — DSH-BOUNDARY-5b, S-012)
 
-Les tests portent sur le **domaine pur** de l'UI (`dashboard-flow-plugin/ui/src/core/`),
-exécutés par `node:test` (zéro dépendance, zéro réseau, ~76 ms — gate de build
-local, pas une suite lourde). La coquille DOM (`app.js`) est vérifiée
-syntaxiquement (`node --check`) ; son rendu visuel n'est pas testé
-automatiquement (prévu avec Vitest/React Flow en 5b).
+Les tests portent sur le **domaine pur** (`ui/src/core/*.js`, réutilisé) + la
+vue pure du canevas (`ui/src/app/layout.ts`) + les coquilles React
+(`App`, `DiffApp`), exécutés par **Vitest 5** (jsdom + @testing-library/react) :
+**31 tests, 0 fail**. Le bundle Vite est produit par `npm run build` (CI).
 
 |===
-| Module | Tests (`ui/test/core.test.mjs`) | Couverture fonctionnelle
+| Module | Tests (`ui/test/*.test.ts(x)`) | Couverture fonctionnelle
 
 | `graph-model.js`
 | 3 tests
@@ -57,17 +56,21 @@ automatiquement (prévu avec Vitest/React Flow en 5b).
 | résumé nœud rattaché (valeurs pivot verbatim), nœud non rattaché, voisins entrants/sortants dédoublonnés
 
 | `graph-diff.js`
-| 6 tests (`ui/test/graph-diff.test.mjs`)
+| 6 tests (`graph-diff.test.ts`)
 | diff identique (compteurs à 0), fixtures before/after (ajout/suppression/modification nœuds, arêtes, communautés), tolérance champs manquants/schéma différent, changements par champ + ordre des clés metadata, multiplicités d'arêtes, déterminisme/non-mutation
 
-| `app.js` / `diff.js` / `serve.js`
-| `node --check`
-| syntaxe ES modules uniquement
+| `src/app/layout.ts`
+| 4 tests (`layout.test.ts`)
+| cap nœuds/arêtes + troncature, colonnes déterministes par couche + nœud racine `__workspace_root__`, filtre core avant cap, **21 000 nœuds** sous budget (< 5 s)
+
+| `App` / `DiffApp`
+| 4 tests (`app.test.tsx`, `diff.test.tsx`)
+| rendu des filtres/canevas plafonné, recherche, état d'erreur, diff compteurs/sections + état identique
 |===
 
 == Total
 
-* **23 tests unitaires purs, 0 fail** (`npm test`, `node --test test/*.test.mjs`).
+* **31 tests Vitest, 0 fail** (`npm test`, `vitest run`).
 * Vérification données réelles (hors suite) : `office/graph.json`
   (21 174 nœuds / 22 286 arêtes) + pivot ALGER `dashboard-data.json`
   (42 boroughs) — normalisation et jointure sans erreur, 3 729 nœuds rattachés ;
@@ -82,13 +85,15 @@ automatiquement (prévu avec Vitest/React Flow en 5b).
   Preuve UI historique : run `52564032723` **success** (job « UI checks »
   14 s), consigné au rapport S-004. Preuve Gradle + functionalTest :
   run **`52679326045`** **success** (S-006, `:functionalTest` 3/3 PASSED,
-  job Gradle 1m7s).
+  job Gradle 1m7s). Preuve S-012 (5b) : run **`52849353543`** **success**
+  (UI `tsc + vitest 31 tests + vite build`, Gradle check).
 
 == Risques / dette
 
-* Couverture DOM/visuelle non automatisée (`app.js`, `diff.js`) — rendu
-  vérifié seulement par syntaxe + états simulés en test pur ; à couvrir en
-  5b (Vitest/Playwright ou tests de rendu).
+* Couverture DOM/visuelle : les coquilles React (`App`, `DiffApp`) sont
+  testées sous Vitest/jsdom avec `@xyflow/react` mocké (31 tests) ; le rendu
+  visuel réel du canevas n'est pas automatisé (vérification manuelle `npm run
+  dev`/Pages). Un test E2E Playwright reste un candidat ultérieur.
 * Diff : les arêtes sans `id` sont clées par `type|source|target` (multiplicités
   préservées) ; un futur `id` d'arête dans `graph.json` devra être intégré au
   modèle normalisé si graphify l'introduit.

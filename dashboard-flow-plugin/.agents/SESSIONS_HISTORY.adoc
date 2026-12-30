@@ -27,3 +27,9 @@ publication. Rapport `.agents/sessions/002-eager-publication-jitpack-only.adoc`.
 Titre:: adoption `verifyWorkspaceBomPin` + re-pin catalogue/BOM `0.0.279` + locks rafraîchis
 Preuves:: `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS
 Rapport:: `.agents/sessions/011-pins-bom-5-rollout.adoc`
+
+== Session 012 — 2026-12-30 — DSH-BOUNDARY-5b + Pages automatisées
+Titre:: portage React Flow/Vite/TS/Vitest (31 tests) + `ci/publish-pages.sh` + `.github/workflows/publish-pages.yml`
+Preuves:: `npm run build` VERT ; gates Gradle VERTS ; CI `52849353543` **success** (UI + Gradle) ; `publish-pages.yml` `52848885437` success + Pages `52848972073` success ; HTTP 200
+Surface:: **oui (défaut `uiSourceDir` = `ui/dist`)** → candidat release `0.0.2` ; aucun bump/publication/tag
+Rapport:: `.agents/sessions/012-dsh-boundary-5b-react-flow-pages.adoc`

@@ -50,3 +50,10 @@
 
 * `catalogVersion` → `0.0.279` ; plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)` ; locks rafraîchis ; Plateforme ajoutée `compileOnly`/`testImplementation` + re-pin `0.0.278 → 0.0.279` (build déjà vert).
 * `verifyWorkspaceBomPin` → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; compiles VERTS ; aucun bump/publication/tag, aucun test local.
+
+== Session 012 (2026-12-30) — DSH-BOUNDARY-5b + republication Pages automatisée
+
+* Portage UI React Flow/Vite/TS/Vitest (Vite 8.4.6, React 19.3.1, @xyflow/react 13.1.0, TS 7.1.2, Vitest 5.1.2, 31 tests dont perf 21k nœuds), palette 0P, `src/core/*.js` réutilisé, `ui/dist` par défaut.
+* `ci/publish-pages.sh` + `.github/workflows/publish-pages.yml` (push filtré par paths + dispatch) : branche orphan `dashboard` site-seul, données conservées, overlay rafraîchi depuis ALGER.
+* CI `52849353543` success (UI + Gradle) ; `publish-pages.yml` `52848885437` + Pages `52848972073` success ; HTTP 200 ; surface **oui (défaut ui/dist)** → candidat release `0.0.2`.
+* Rapport `.agents/sessions/012-dsh-boundary-5b-react-flow-pages.adoc`.

@@ -1,6 +1,7 @@
 = BACKLOG — dashboard-flow-gradle
 
-_Dernière mise à jour : 2026-12-30 (S-010 — **pilote nmcp centralisé (CNV-25)** : `settings.gradle.kts` sans plugin local nmcp settings, sans `globalProps` ni `nmcpSettings { ... }` ; centralisation portée par `education.cccp.build.workspace` 0.0.61 ; gates locales compile/ktlint/validatePlugins/ABI VERTES + `verifyCentralPortalCentralized` VERT 0 finding ; surface consommateur modifiée ? non ; aucun bump/publication.)_
+_Dernière mise à jour : 2026-12-30 (S-012 — **DSH-BOUNDARY-5b React Flow/Vite/TS/Vitest + republication Pages automatisée** : UI portée (31 tests, perf 21k nœuds, palette 0P, `src/core/*.js` réutilisé), `DEFAULT_UI_SOURCE_DIR = ui/dist`, `ci/publish-pages.sh` + `.github/workflows/publish-pages.yml` (push filtré par paths + dispatch) ; CI `52849353543` verte ; Pages HTTP 200 ; surface consommateur **oui (défaut ui/dist)** → candidat release `0.0.2` ; aucun bump/publication.)_
+_Dernière mise à jour (antérieure) : 2026-12-30 (S-010 — **pilote nmcp centralisé (CNV-25)** : `settings.gradle.kts` sans plugin local nmcp settings, sans `globalProps` ni `nmcpSettings { ... }` ; centralisation portée par `education.cccp.build.workspace` 0.0.61 ; gates locales compile/ktlint/validatePlugins/ABI VERTES + `verifyCentralPortalCentralized` VERT 0 finding ; surface consommateur modifiée ? non ; aucun bump/publication.)_
 _Dernière mise à jour (antérieure) : 2026-12-30 (S-009 — **release `dashboard-flow-plugin 0.0.1` + train MEMPHIS `0.0.279`** : conventions `0.0.61` + lock `workspace-bom 0.0.278` (`1bae421`), CI `52740380581` verte, Central `1c99a209-46df-4814-9283-9efc9c884fdf` + Portal, propagation 200, tag `v0.0.1` ; train `0.0.279` catalogue/BOM + lock 30 artefacts, gardes vertes ; GO pilote.)_
 _Dernière mise à jour (antérieure) : 2026-12-30 (S-008 — **intégration source local-first + Pages actif** : `sources.yml` N3 `dashboard-flow-plugin` `mode: source` + lock `3a9ef71` ; catalogue JitPack/Central `dashboard-flow-plugin 0.0.1` + alias `dashboard-flow` + module ; settings conventions `0.0.60` catalogue `0.0.278` ; gardes provenance 30 OK ; profil `ci` → composite strict 16 builds / 5 plugins → `workspaceAssemble` **VERT 2m21s** ; Pages `status=built` + **HTTP 200** ; zéro publication.)_
 _Dernière mise à jour (antérieure) : 2026-12-30 (S-007 — **branche `dashboard` publiée** (`bac055b`) : UI Brooklin Flow + données réelles `graph.json`/`dashboard-data.json` ; Pages à activer manuellement (admin) ; **PUB requalifié local-first** : `mavenLocal` + `sources.yml`/profil `ci` + `workspaceAssemble`, pas de Sonatype/Central sans train.)_
@@ -61,9 +62,9 @@ implementation React Flow. Gate bloquant.
 
 |===
 | US | Description | Statut | Pts
-| DSH-BOUNDARY-5 | Graphe React Flow + filtres (couche N / borough / statut) + overlay `dashboard-data.json` + panneau recapitulatif au clic (absorbe DFL-1) | 🟡 EN COURS — 5a ✅ S-003 (socle données + coquille statique) ; 5c build/tâche ✅ S-005 ; 5c hardening TestKit ✅ S-006 ; PUB local-first ✅ S-007/S-008 ; reste 5b React Flow/Vite/TS (gate 0P) | 5 |
+| DSH-BOUNDARY-5 | Graphe React Flow + filtres (couche N / borough / statut) + overlay `dashboard-data.json` + panneau recapitulatif au clic (absorbe DFL-1) | ✅ TERMINÉ — 5a ✅ S-003 ; 5b React Flow/Vite/TS ✅ S-012 (gate 0P levée GO pilote) ; 5c build/tâche ✅ S-005 ; 5c hardening TestKit ✅ S-006 ; PUB local-first ✅ S-007/S-008 | 5 |
 | DSH-BOUNDARY-6 | Diff structurel entre deux `graph.json` (nœuds/arêtes ajoutés/supprimés) — vue diff (absorbe DFL-3) | ✅ TERMINÉ (S-004) | 5
-| DSH-BOUNDARY-7 | Publication gh-pages des 2 sites (ALGER + Brooklin Flow) via runner-gradle (absorbe DFL-7) | ✅ TERMINÉ (S-007 + S-008) — branches `dashboard` poussées, Pages `status=built`, HTTP 200 sur les 2 URLs ; automatisation de republication = option pilote | 1
+| DSH-BOUNDARY-7 | Publication gh-pages des 2 sites (ALGER + Brooklin Flow) via runner-gradle (absorbe DFL-7) | ✅ TERMINÉ (S-007 + S-008) — branches `dashboard` poussées, Pages `status=built`, HTTP 200 sur les 2 URLs ; **automatisation ✅ S-012** (`publish-pages.yml` push filtré par paths + dispatch) | 1
 |===
 
 == P1 — Planifie (hors frontiere core, EPICs amont)
@@ -125,6 +126,7 @@ Portal, tag `v0.0.61`) : elle applique et configure nmcp settings
 | 2026-12-30 | S-008 — Intégration source local-first ✅ (sources.yml N3 + lock, catalogue JitPack/Central, settings conventions 0.0.60/catalogue 0.0.278, profil ci `workspaceAssemble` VERT) + GitHub Pages `status=built` HTTP 200 ✅. Reste 5b (gate 0P) + automatisation Pages (option).
 | 2026-12-30 | S-009 — Release `dashboard-flow-plugin 0.0.1` ✅ (Central `1c99a209` + Portal, propagation 200, tag `v0.0.1`, conventions 0.0.61) + train MEMPHIS `0.0.279` ✅ (catalogue/BOM + lock 30 artefacts). Reste 5b (gate 0P) + automatisation Pages (option).
 | 2026-12-30 | S-010 — Pilote nmcp centralisé (CNV-25) ✅ : retrait du plugin local nmcp settings, de `globalProps` et de `nmcpSettings { ... }` ; `verifyCentralPortalCentralized` VERT 0 finding ; reliquat = rollout des autres consommateurs (hors dépôt). Reste 5b (gate 0P) + automatisation Pages (option).
+| 2026-12-30 | S-012 — **DSH-BOUNDARY-5b ✅ + Pages automatisées ✅** : UI React Flow/Vite/TS/Vitest (31 tests, palette 0P, perf 21k nœuds, `src/core/*.js` réutilisé), `DEFAULT_UI_SOURCE_DIR = ui/dist`, `ci/publish-pages.sh` + `publish-pages.yml` (push paths + dispatch) ; CI `52849353543` verte, Pages HTTP 200 ; candidat release `0.0.2` (surface oui : défaut ui/dist).
 |===
 
 == PINS-BOM-5 (S-011, 2026-12-30) — adoption `verifyWorkspaceBomPin` + re-pin 0.0.279
@@ -132,3 +134,25 @@ Portal, tag `v0.0.61`) : elle applique et configure nmcp settings
 * `catalogVersion` → `0.0.279`, plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)`, locks rafraîchis.
 * Plateforme ajoutée `compileOnly`/`testImplementation` + re-pin `0.0.278 → 0.0.279` (build déjà vert).
 * `verifyWorkspaceBomPin` → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS ; aucun bump/publication/tag.
+
+== ✅ DSH-BOUNDARY-5b + Pages automatisées (TERMINÉ S-012 — 2026-12-30)
+
+* **GO pilote 0P** : prototype validé (ALGER S-241 / S-224) → gate levée.
+* **UI React Flow** (`ui/`) : Vite 8.4.6 + React 19.3.1 + `@xyflow/react` 13.1.0 +
+  TypeScript 7.1.2 + Vitest 5.1.2 (jsdom 29, RTL) ; domaine pur `src/core/*.js`
+  réutilisé ; `src/app/layout.ts` (filtre, cap 400/2 000, colonnes par couche O(n)) ;
+  palette 0P ; multi-page `index.html` + `diff.html` → `dist/`.
+* **Packaging** : `DEFAULT_UI_SOURCE_DIR = dashboard-flow-plugin/ui/dist` ;
+  consommateur racine aligné ; ABI/surface.txt inchangées.
+* **Pages automatisées** : `ci/publish-pages.sh` + `.github/workflows/publish-pages.yml`
+  (push filtré par `paths` + `workflow_dispatch`, `contents: write`, snapshot
+  orphan `dashboard` site-seul, `data/graph.json` conservé, overlay rafraîchi
+  depuis ALGER publié).
+* Preuves : `npm run build` VERT ; gates Gradle VERTS ; CI `52849353543`
+  **success** (31 tests UI + Gradle check) ; `publish-pages.yml` `52848885437`
+  + Pages `52848972073` success ; `https://cccp.education/dashboard-flow-gradle/`
+  HTTP 200.
+* Aucun bump/publication/tag ; surface consommateur **oui (défaut ui/dist)** →
+  candidat release `dashboard-flow-plugin 0.0.2`.
+* Cadrage `.agents/CADRAGE_DSH_BOUNDARY_5B_REACT_FLOW.adoc` ; rapport
+  `.agents/sessions/012-dsh-boundary-5b-react-flow-pages.adoc`.

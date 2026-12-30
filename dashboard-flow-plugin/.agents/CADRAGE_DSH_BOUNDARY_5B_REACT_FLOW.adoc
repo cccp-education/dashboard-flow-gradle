@@ -1,0 +1,48 @@
+= CADRAGE — DSH-BOUNDARY-5b : portage React Flow / Vite / TypeScript / Vitest
+
+:date: 2026-12-30
+:session: 012
+:statut: ✅ LIVRÉ (GO pilote 0P + 5b)
+
+== Contexte
+
+Le prototype 0P (DSH-BOUNDARY-0P, `dashboard-gradle/src/main/resources/prototype/`)
+a été validé par le pilote (GO du 2026-12-30). La gate bloquante est levée :
+DSH-BOUNDARY-5b porte la coquille statique `ui/` (5a) vers React Flow / Vite /
+TypeScript / Vitest, en réutilisant le domaine pur `ui/src/core/*.js`.
+
+== Décisions
+
+|===
+| # | Décision
+
+| D5B-1 | **Vite 8.4.6 + React 19.3.1 + TypeScript 7.1.2** (build multi-page
+  `index.html` + `diff.html`, `base: './'` pour GitHub Pages sous-chemin).
+| D5B-2 | **@xyflow/react 13.1.0** pour le canevas de graphe (remplace les
+  colonnes HTML statiques).
+| D5B-3 | **Vitest 5.1.2 + jsdom 29 + @testing-library/react 16** ; les 23 tests
+  purs `node:test` migrent vers Vitest (`core` 17 + `graph-diff` 6), + tests
+  layout/perf (4), App (2), DiffApp (2) = **31 tests**.
+| D5B-4 | **Domaine pur réutilisé tel quel** : `src/core/*.js` importé via
+  `allowJs` (aucun calcul de métrique, aucun parsing `.adoc`).
+| D5B-5 | **Palette du prototype 0P** : tokens `--bg #0f1115`, `--panel #171a21`,
+  `--panel-2 #1d2230`, `--line #2a3040`, `--accent #6ea8fe`, `--done #2fbf71`,
+  `--doing #f0a92c`, `--blocked #e5534b`, `--planned #6c7a91`.
+| D5B-6 | **Perf 21k nœuds** : vue pure `src/app/layout.ts` (filtre core → cap
+  `maxNodes` 400 / `maxEdges` 2 000 → positions déterministes colonnes par
+  couche en O(n)) ; `onlyRenderVisibleElements` ; nœud racine `id: ""` mappé
+  `__workspace_root__` (React Flow exige un id non vide).
+| D5B-7 | **Packaging** : Vite écrit `ui/dist/` ; défaut
+  `DashboardFlowConstants.DEFAULT_UI_SOURCE_DIR = dashboard-flow-plugin/ui/dist`
+  et consommateur racine aligné ; exclusions fixtures/tests/package/serve
+  conservées.
+| D5B-8 | **Diff** : vue React `DiffApp.tsx` (same rules que `diff.js`, plus de
+  `innerHTML`), multi-page Vite `diff.html`.
+| D5B-9 | **Pages automatisées** : `ci/publish-pages.sh` +
+  `.github/workflows/publish-pages.yml` (push filtré par `paths` + dispatch) ;
+  snapshot orphan `dashboard` (site seul, `.nojekyll`), données `data/graph.json`
+  conservées depuis la branche, overlay rafraîchi depuis la branche publiée
+  d'ALGER.
+| D5B-10 | Aucun bump/publication/tag en session ; surface par défaut
+  `uiSourceDir` modifiée → candidat release `dashboard-flow-plugin 0.0.2`.
+|===

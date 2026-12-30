@@ -1,0 +1,48 @@
+= Session 012 — DSH-BOUNDARY-5b (React Flow/Vite/TS/Vitest) + republication Pages automatisée
+
+:date: 2026-12-30
+:statut: ✅ TERMINÉE
+
+== Mission
+
+GO pilote : valider le prototype 0P et livrer DSH-BOUNDARY-5b (portage React
+Flow/Vite/TypeScript/Vitest réutilisant `ui/src/core/`) + automatiser la
+republication de la branche `dashboard` (GitHub Pages).
+
+== Livré
+
+* **UI React Flow** (`dashboard-flow-plugin/ui/`) : Vite 8.4.6, React 19.3.1,
+  `@xyflow/react` 13.1.0, TypeScript 7.1.2, Vitest 5.1.2, jsdom 29,
+  `@testing-library/react` 16.3.3 ; build multi-page `index.html` + `diff.html`
+  (`dist/`, `base: './'`).
+* **Domaine pur réutilisé** (`src/core/*.js`) ; nouveau `src/app/layout.ts`
+  (filtre → cap 400 nœuds / 2 000 arêtes → positions déterministes par couche),
+  palette du prototype 0P, nœud racine `id: ""` mappé `__workspace_root__`.
+* **Vue diff React** (`DiffApp.tsx`) sans `innerHTML` ; `serve.js` sert `dist/`.
+* **Packaging** : `DEFAULT_UI_SOURCE_DIR` → `dashboard-flow-plugin/ui/dist`,
+  consommateur racine aligné ; exclusions fixtures/tests/package/serve conservées.
+* **Tests Vitest 31/31** : core 17 + graph-diff 6 + layout/perf 4 (dont 21k
+  nœuds < 5 s) + App 2 + DiffApp 2.
+* **CI** : `ci.yml` job UI passe à `npm ci` + `tsc --noEmit` + `vitest run` +
+  `vite build` ; job Gradle inchangé (`./gradlew check`).
+* **Pages automatisées** : `ci/publish-pages.sh` + `.github/workflows/publish-pages.yml`
+  (`push` filtré par `paths` + `workflow_dispatch`) ; snapshot orphan `dashboard`
+  site-seul ; `data/graph.json` préservé depuis la branche, overlay
+  `dashboard-data.json` rafraîchi depuis la branche publiée d'ALGER.
+* Fix ktlint préexistant `build.gradle.kts` (S-011 `chain-method-continuation`).
+
+== Preuves
+
+* Locales (Local = Build) : `npm run build` VERT ; `compileKotlin compileTestKotlin
+  compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi` VERTS ;
+  `generateDashboardFlow` copie `ui/dist` (5 assets + 2 pages) ; script dry-run
+  (`PAGES_PUSH=0`) OK.
+* CI manuelle `ci.yml` run **`52849353543`** **success** (UI 31 tests + Vite
+  build, Gradle check).
+* `publish-pages.yml` run **`52848885437`** **success** + Pages build
+  **`52848972073`** **success** ; `https://cccp.education/dashboard-flow-gradle/`
+  **HTTP 200** (assets `main-qJ3SDzvY.js`, `data/dashboard-data.json` 200,
+  `diff.html` 200).
+* Aucun bump, aucune publication distante, aucun tag.
+* Surface consommateur modifiée ? **oui (défaut `uiSourceDir` = ui/dist, UI
+  React Flow)** → candidat release `dashboard-flow-plugin 0.0.2`.
