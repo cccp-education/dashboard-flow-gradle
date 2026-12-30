@@ -13,7 +13,7 @@ plugins {
     id("com.gradleup.nmcp.settings").version("1.5.0")
     // CNV-20.6 / CNV-21-4 — channel, repositories, workspace catalogue `ws` and
     // JitPack shim are supplied by the shared settings plugin (data below).
-    id("education.cccp.build.workspace") version "0.0.60"
+    id("education.cccp.build.workspace") version "0.0.61"
 }
 
 val globalProps =
