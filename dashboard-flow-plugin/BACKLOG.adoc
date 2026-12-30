@@ -1,6 +1,7 @@
 = BACKLOG — dashboard-flow-gradle
 
-_Dernière mise à jour : 2026-12-30 (S-012 — **DSH-BOUNDARY-5b React Flow/Vite/TS/Vitest + republication Pages automatisée** : UI portée (31 tests, perf 21k nœuds, palette 0P, `src/core/*.js` réutilisé), `DEFAULT_UI_SOURCE_DIR = ui/dist`, `ci/publish-pages.sh` + `.github/workflows/publish-pages.yml` (push filtré par paths + dispatch) ; CI `52849353543` verte ; Pages HTTP 200 ; surface consommateur **oui (défaut ui/dist)** → candidat release `0.0.2` ; aucun bump/publication.)_
+_Dernière mise à jour : 2026-12-30 (S-013 — **release/train LOCAL `dashboard-flow-plugin 0.0.2`** : alignement local catalogues/locks `0.0.280` + `dashboard-flow = "0.0.2"` non poussé ; version dérivée de `ws.versions.dashboard.flow.plugin` (pas de numéro en dur) ; gates `compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi verifyWorkspaceBomPin` VERTS (`expected '0.0.280'`) ; `publishToMavenLocal` `CI=true` `0.0.2` OK (marker `education.cccp.dashboard-flow:0.0.2`, 0 `.asc`) ; train local MEMPHIS `0.0.280` `0 published, 3 already local` ; édits revertis après preuve ; aucune publication distante/tag/test local ; surface oui (défaut `ui/dist`) → candidat prêt localement.)_
+_Dernière mise à jour (antérieure) : 2026-12-30 (S-012 — **DSH-BOUNDARY-5b React Flow/Vite/TS/Vitest + republication Pages automatisée** : UI portée (31 tests, perf 21k nœuds, palette 0P, `src/core/*.js` réutilisé), `DEFAULT_UI_SOURCE_DIR = ui/dist`, `ci/publish-pages.sh` + `.github/workflows/publish-pages.yml` (push filtré par paths + dispatch) ; CI `52849353543` verte ; Pages HTTP 200 ; surface consommateur **oui (défaut ui/dist)** → candidat release `0.0.2` ; aucun bump/publication.)_
 _Dernière mise à jour (antérieure) : 2026-12-30 (S-010 — **pilote nmcp centralisé (CNV-25)** : `settings.gradle.kts` sans plugin local nmcp settings, sans `globalProps` ni `nmcpSettings { ... }` ; centralisation portée par `education.cccp.build.workspace` 0.0.61 ; gates locales compile/ktlint/validatePlugins/ABI VERTES + `verifyCentralPortalCentralized` VERT 0 finding ; surface consommateur modifiée ? non ; aucun bump/publication.)_
 _Dernière mise à jour (antérieure) : 2026-12-30 (S-009 — **release `dashboard-flow-plugin 0.0.1` + train MEMPHIS `0.0.279`** : conventions `0.0.61` + lock `workspace-bom 0.0.278` (`1bae421`), CI `52740380581` verte, Central `1c99a209-46df-4814-9283-9efc9c884fdf` + Portal, propagation 200, tag `v0.0.1` ; train `0.0.279` catalogue/BOM + lock 30 artefacts, gardes vertes ; GO pilote.)_
 _Dernière mise à jour (antérieure) : 2026-12-30 (S-008 — **intégration source local-first + Pages actif** : `sources.yml` N3 `dashboard-flow-plugin` `mode: source` + lock `3a9ef71` ; catalogue JitPack/Central `dashboard-flow-plugin 0.0.1` + alias `dashboard-flow` + module ; settings conventions `0.0.60` catalogue `0.0.278` ; gardes provenance 30 OK ; profil `ci` → composite strict 16 builds / 5 plugins → `workspaceAssemble` **VERT 2m21s** ; Pages `status=built` + **HTTP 200** ; zéro publication.)_
@@ -127,6 +128,7 @@ Portal, tag `v0.0.61`) : elle applique et configure nmcp settings
 | 2026-12-30 | S-009 — Release `dashboard-flow-plugin 0.0.1` ✅ (Central `1c99a209` + Portal, propagation 200, tag `v0.0.1`, conventions 0.0.61) + train MEMPHIS `0.0.279` ✅ (catalogue/BOM + lock 30 artefacts). Reste 5b (gate 0P) + automatisation Pages (option).
 | 2026-12-30 | S-010 — Pilote nmcp centralisé (CNV-25) ✅ : retrait du plugin local nmcp settings, de `globalProps` et de `nmcpSettings { ... }` ; `verifyCentralPortalCentralized` VERT 0 finding ; reliquat = rollout des autres consommateurs (hors dépôt). Reste 5b (gate 0P) + automatisation Pages (option).
 | 2026-12-30 | S-012 — **DSH-BOUNDARY-5b ✅ + Pages automatisées ✅** : UI React Flow/Vite/TS/Vitest (31 tests, palette 0P, perf 21k nœuds, `src/core/*.js` réutilisé), `DEFAULT_UI_SOURCE_DIR = ui/dist`, `ci/publish-pages.sh` + `publish-pages.yml` (push paths + dispatch) ; CI `52849353543` verte, Pages HTTP 200 ; candidat release `0.0.2` (surface oui : défaut ui/dist).
+| 2026-12-30 | S-013 — **Release/train LOCAL `0.0.2`** ✅ : alignement local catalogues/locks `0.0.280` + `dashboard-flow 0.0.2` (non poussé), version dérivée de `ws.versions.dashboard.flow.plugin` (anti-pattern version en dur refusé), gates vertes (`verifyWorkspaceBomPin` `expected '0.0.280'`), `publishToMavenLocal` `CI=true` OK (0 `.asc`), train local `0 published, 3 already local` ; édits revertis après preuve ; aucune publication distante/tag/test local.
 |===
 
 == PINS-BOM-5 (S-011, 2026-12-30) — adoption `verifyWorkspaceBomPin` + re-pin 0.0.279
@@ -156,3 +158,37 @@ Portal, tag `v0.0.61`) : elle applique et configure nmcp settings
   candidat release `dashboard-flow-plugin 0.0.2`.
 * Cadrage `.agents/CADRAGE_DSH_BOUNDARY_5B_REACT_FLOW.adoc` ; rapport
   `.agents/sessions/012-dsh-boundary-5b-react-flow-pages.adoc`.
+
+== ✅ Release/train LOCAL `dashboard-flow-plugin 0.0.2` — TERMINÉ (S-013, 2026-12-30)
+
+* GO pilote explicite : cycle release/train **local uniquement** (mavenLocal) via
+  l'autorité `workspace-bom` `0.0.279 → 0.0.280` ; aucune publication distante,
+  aucun tag, aucun `-Pchannel`, aucun test local.
+* Alignement local (non poussé) : `dashboard-flow-plugin/settings.gradle.kts`
+  `catalogVersion = "0.0.280"`, `gradle/libs.versions.toml` (racine)
+  `dashboard-flow = "0.0.2"`, locks rafraîchis (`workspace-bom`/`workspace-catalog`
+  `0.0.280`).
+* **Version dérivée du catalogue** : `dashboard-flow-plugin/build.gradle.kts`
+  utilise `providers.gradleProperty("version").orElse(ws.versions.dashboard.flow.plugin).get()`
+  — le fallback `orElse("0.0.2")` initialement prévu a été refusé comme
+  anti-pattern (numéro de version en dur, volatil, sans preuve fonctionnelle) ;
+  même pattern que `dashboard-plugin`. Contre le catalogue publié `0.0.279`,
+  `properties` résout `version: 0.0.1`. Correctif conservé **local, non poussé**
+  (adoption durable à promouvoir sur GO avec CI).
+* Gates (`-PuseMavenLocal=true`) : `compileKotlin compileTestKotlin
+  compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi
+  verifyWorkspaceBomPin -PverifyWorkspaceBomPin.enabled=true` VERTS
+  (`WORKSPACE BOM PIN OK: expected '0.0.280', 6 file(s) analyzed`).
+* Publication locale : `CI=true ./gradlew publishToMavenLocal -Pversion=0.0.2
+  -PuseMavenLocal=true` → BUILD SUCCESSFUL ; POM/JAR/module + marker
+  `education.cccp.dashboard-flow:0.0.2` en `mavenLocal`, 0 `.asc` ; POM sans import
+  `workspace-bom` (plateforme `compileOnly`, inchangé depuis 0.0.1).
+* Train local global (workspace-bom S-484) : `WORKSPACE TRAIN OK (target=local):
+  0 published, 3 already local` (`dashboard-flow-plugin` `already-local`,
+  idempotent).
+* Édits version/lock **revertis après preuve** (rien de poussé ne référence
+  `0.0.280`/`0.0.2`).
+* Surface consommateur modifiée ? **oui (défaut `uiSourceDir = ui/dist`)** →
+  candidat `dashboard-flow-plugin 0.0.2` prêt localement ; prochaine décision
+  pilote = GO release/train distant (tag `v0.0.2` + `workspace-bom 0.0.280`).
+* Rapport `.agents/sessions/013-release-train-local-0.0.2.adoc`.

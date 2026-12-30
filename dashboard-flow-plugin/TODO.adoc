@@ -14,8 +14,9 @@
 - [x] Intégration source : entrée `sources.yml` + profil `ci` (`workspaceAssemble`) — ✅ S-008
 - [x] Activer GitHub Pages sur la branche `dashboard` (Pages `status=built`, HTTP 200) — ✅ S-008
 - [x] Pilote nmcp centralisé : retirer plugin local nmcp settings / `globalProps` / `nmcpSettings` de `settings.gradle.kts` + garde `verifyCentralPortalCentralized` — ✅ S-010
-- [ ] Scaffold Vite/React/TypeScript/React Flow (5b)
+- [x] Scaffold Vite/React/TypeScript/React Flow (5b) — S-012
 - [ ] Déploiement gh-pages via runner (7)
+- [ ] Promouvoir le correctif `ws.versions.dashboard.flow.plugin` (version dérivée du catalogue, pas de numéro en dur) et le pousser sur GO avec CI verte — S-013 (local non poussé)
 
 == PINS-BOM-5 (S-011, 2026-12-30) — adoption `verifyWorkspaceBomPin` + re-pin 0.0.279
 

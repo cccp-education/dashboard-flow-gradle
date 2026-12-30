@@ -1,34 +1,35 @@
-= PROMPT_REPRISE — dashboard-flow-gradle (Brooklin Flow) — session 012 terminée → 013
-:session: 013
+= PROMPT_REPRISE — dashboard-flow-gradle (Brooklin Flow) — session 013 terminée → 014
+:session: 014
 :date: 2026-12-30
 :borough: Brooklin Flow
-:etat: ✅ S-012 — DSH-BOUNDARY-5b (React Flow/Vite/TS/Vitest, 31 tests) + republication Pages automatisée ; CI `52849353543` verte ; Pages HTTP 200 ; aucun bump/publication/tag.
-:epic_suivant: DSH-BOUNDARY-5 clos ; reste P2 DFL-4/DFL-6 ; candidat release `dashboard-flow-plugin 0.0.2` sur GO (défaut `uiSourceDir` = `ui/dist`).
+:etat: ✅ S-013 — Release/train LOCAL `dashboard-flow-plugin 0.0.2` (mavenLocal + train MEMPHIS local `0.0.280`) ; version dérivée du catalogue `ws` ; aucune publication distante, aucun tag.
+:epic_suivant: GO release/train distant `0.0.2` (tag `v0.0.2` + `workspace-bom 0.0.280` Central + Portal) ; P2 DFL-4/DFL-6.
 
-== Session 012 (TERMINÉE) — 2026-12-30 — DSH-BOUNDARY-5b + Pages automatisées
+== Session 013 (TERMINÉE) — 2026-12-30 — Release/train LOCAL `dashboard-flow-plugin 0.0.2`
 
-* **GO pilote 0P** (2026-12-30) : prototype validé (côté ALGER S-241), gate levée.
-* **UI 5b** (`dashboard-flow-plugin/ui/`) : Vite 8.4.6, React 19.3.1,
-  `@xyflow/react` 13.1.0, TypeScript 7.1.2, Vitest 5.1.2, jsdom 29,
-  `@testing-library/react` ; domaine pur `src/core/*.js` réutilisé ;
-  `src/app/layout.ts` (filtres + cap 400 nœuds / 2 000 arêtes + positions O(n)
-  par couche) ; palette 0P ; build multi-page `index.html` + `diff.html` → `dist/`.
-* **Packaging** : `DEFAULT_UI_SOURCE_DIR = dashboard-flow-plugin/ui/dist` ;
-  consommateur racine aligné ; ABI/surface.txt inchangées.
-* **Pages automatisées** : `ci/publish-pages.sh` +
-  `.github/workflows/publish-pages.yml` (push filtré par `paths` + dispatch) ;
-  snapshot orphan `dashboard` site-seul, `data/graph.json` conservé depuis la
-  branche, overlay rafraîchi depuis ALGER publié.
-* **Preuves** : `npm run build` VERT ; gates Gradle
-  `compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck
-  validatePlugins checkKotlinAbi` VERTS ; CI `ci.yml` **`52849353543`**
-  **success** (UI 31 tests + Gradle check) ; `publish-pages.yml` **`52848885437`**
-  **success** + Pages **`52848972073`** **success** ;
-  `https://cccp.education/dashboard-flow-gradle/` **HTTP 200**.
-* Surface consommateur modifiée ? **oui (défaut `uiSourceDir` = `ui/dist`)** →
-  candidat release `dashboard-flow-plugin 0.0.2`.
-* Cadrage `.agents/CADRAGE_DSH_BOUNDARY_5B_REACT_FLOW.adoc` ; rapport
-  `.agents/sessions/012-dsh-boundary-5b-react-flow-pages.adoc`.
+* GO pilote explicite : cycle release/train **local uniquement** (mavenLocal),
+  aucune publication distante, aucun tag, aucun `-Pchannel`, aucun test local.
+* Alignement local (non poussé) : `settings.gradle.kts` `catalogVersion =
+  "0.0.280"`, `gradle/libs.versions.toml` (racine) `dashboard-flow = "0.0.2"`,
+  locks rafraîchis (`workspace-bom`/`workspace-catalog` `0.0.280`).
+* **Version dérivée du catalogue** : pas de version en dur dans
+  `dashboard-flow-plugin/build.gradle.kts` (fallback `orElse("0.0.2")` refusé
+  comme anti-pattern) → `orElse(ws.versions.dashboard.flow.plugin)` (même pattern
+  que `dashboard-plugin`). Contre le catalogue publié `0.0.279`, `properties`
+  résout `version: 0.0.1`. Correctif conservé **local, non poussé**.
+* Gates (`-PuseMavenLocal=true`) : `compileKotlin compileTestKotlin
+  compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi
+  verifyWorkspaceBomPin -PverifyWorkspaceBomPin.enabled=true` VERTS
+  (`WORKSPACE BOM PIN OK: expected '0.0.280', 6 file(s) analyzed`).
+* `CI=true ./gradlew publishToMavenLocal -Pversion=0.0.2 -PuseMavenLocal=true`
+  → BUILD SUCCESSFUL ; artefacts + marker `dashboard-flow 0.0.2` en `mavenLocal`,
+  0 `.asc`.
+* Train local global (workspace-bom S-484) : `WORKSPACE TRAIN OK (target=local):
+  0 published, 3 already local` (`dashboard-flow-plugin` `already-local`,
+  idempotent).
+* Édits version/lock revertis après preuve ; surface consommateur **oui (défaut
+  `uiSourceDir = ui/dist`)** → candidat `0.0.2` prêt localement.
+* Rapport `.agents/sessions/013-release-train-local-0.0.2.adoc`.
 
 == Acquis antérieurs (ne pas refaire)
 
@@ -38,20 +39,22 @@
   source `sources.yml` N3 + profil `ci` ✅ S-008 ; release `0.0.1`
   (Central + Portal) + train MEMPHIS `0.0.279` ✅ S-009 ;
   pilote nmcp centralisé ✅ S-010 ; PINS-BOM-5 ✅ S-011
-  (`verifyWorkspaceBomPin` OK `0.0.279`).
+  (`verifyWorkspaceBomPin` OK `0.0.279`) ; DSH-BOUNDARY-5b + Pages automatisées
+  ✅ S-012 (UI React Flow/Vite/TS/Vitest 31 tests, CI `52849353543` verte).
 * UI : 31 tests Vitest (core 17, graph-diff 6, layout/perf 4, App 2, DiffApp 2),
   CI manuelle `ci.yml` (`workflow_dispatch`).
 
-== Prochaine session (013) — propositions
+== Prochaine session (014) — propositions
 
-1. Candidat release `dashboard-flow-plugin 0.0.2` sur GO (défaut `ui/dist`),
-   puis train MEMPHIS.
+1. Sur GO pilote : release/train **distant** `dashboard-flow-plugin 0.0.2`
+   (tag `v0.0.2` + `workspace-bom 0.0.280`, Central + Portal) ; promouvoir le
+   correctif `ws.versions.dashboard.flow.plugin` avec CI verte.
 2. P2 : DFL-4 (guided tours), DFL-6 (persona/RAG/wiki).
 3. `graph.json` refresh : ingestion périodique du graphe réel (hors CI).
 
 == Vérifications ouverture
 
-. `git status --short --branch` (propre attendu)
+. `git status --short --branch`
 . Lire `AGENT.adoc`, `.agents/INDEX.adoc`, `BACKLOG.adoc`
 . `cd dashboard-flow-plugin/ui && npm ci && npm run check && npm test && npm run build`
 . `cd dashboard-flow-plugin && ./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi`

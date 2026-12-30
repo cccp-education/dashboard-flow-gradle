@@ -33,3 +33,9 @@ Titre:: portage React Flow/Vite/TS/Vitest (31 tests) + `ci/publish-pages.sh` + `
 Preuves:: `npm run build` VERT ; gates Gradle VERTS ; CI `52849353543` **success** (UI + Gradle) ; `publish-pages.yml` `52848885437` success + Pages `52848972073` success ; HTTP 200
 Surface:: **oui (défaut `uiSourceDir` = `ui/dist`)** → candidat release `0.0.2` ; aucun bump/publication/tag
 Rapport:: `.agents/sessions/012-dsh-boundary-5b-react-flow-pages.adoc`
+
+== Session 013 — 2026-12-30 — Release/train LOCAL `dashboard-flow-plugin 0.0.2`
+Titre:: cycle release/train local uniquement (mavenLocal) via workspace-bom `0.0.280` ; alignement local catalogues/locks `0.0.280` + `dashboard-flow 0.0.2` ; version dérivée de `ws.versions.dashboard.flow.plugin` (pas de version en dur)
+Preuves:: gates VERTS (`verifyWorkspaceBomPin` `expected '0.0.280'`) ; `publishToMavenLocal` `CI=true` OK (POM/JAR/module + marker, 0 `.asc`) ; train local `WORKSPACE TRAIN OK (target=local): 0 published, 3 already local` (idempotent)
+Surface:: **oui (défaut `uiSourceDir` = `ui/dist`)** → candidat `0.0.2` prêt localement ; édits version/lock revertis, correctif `ws` conservé local non poussé ; aucune publication distante, aucun tag
+Rapport:: `.agents/sessions/013-release-train-local-0.0.2.adoc`

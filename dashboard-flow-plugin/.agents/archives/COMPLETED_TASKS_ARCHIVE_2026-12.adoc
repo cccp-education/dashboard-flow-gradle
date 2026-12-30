@@ -57,3 +57,8 @@
 * `ci/publish-pages.sh` + `.github/workflows/publish-pages.yml` (push filtré par paths + dispatch) : branche orphan `dashboard` site-seul, données conservées, overlay rafraîchi depuis ALGER.
 * CI `52849353543` success (UI + Gradle) ; `publish-pages.yml` `52848885437` + Pages `52848972073` success ; HTTP 200 ; surface **oui (défaut ui/dist)** → candidat release `0.0.2`.
 * Rapport `.agents/sessions/012-dsh-boundary-5b-react-flow-pages.adoc`.
+
+== Session 013 (2026-12-30) — Release/train LOCAL dashboard-flow-plugin 0.0.2
+
+* Cycle release/train local uniquement : alignement local catalogues/locks `0.0.280` + `dashboard-flow = "0.0.2"`, version dérivée de `ws.versions.dashboard.flow.plugin` (anti-pattern version en dur refusé), gates VERTS (`verifyWorkspaceBomPin` `expected '0.0.280'`), `publishToMavenLocal` `CI=true` OK (POM/JAR/module + marker, 0 `.asc`), train local `WORKSPACE TRAIN OK (target=local): 0 published, 3 already local` (idempotent).
+* Édits version/lock revertis après preuve, correctif `ws` conservé local non poussé ; aucune publication distante, aucun tag, aucun test local ; surface **oui (défaut ui/dist)** → candidat `0.0.2` prêt localement. Rapport `.agents/sessions/013-release-train-local-0.0.2.adoc`.

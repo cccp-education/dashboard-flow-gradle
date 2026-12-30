@@ -1,0 +1,82 @@
+= Session 013 — Release/train LOCAL `dashboard-flow-plugin 0.0.2` (aucune publication distante)
+:session: 013
+:date: 2026-12-30
+:borough: Brooklin Flow — dashboard-flow-gradle
+:etat: ✅ TERMINÉE — candidat 0.0.2 publié en mavenLocal, train local prouvé
+
+== Mission
+
+GO pilote explicite : cycle release/train **local** du candidat
+`dashboard-flow-plugin 0.0.2` via l'autorité `workspace-bom` (`0.0.279 → 0.0.280`).
+Interdit : Central/Portal/JitPack, `publishPlugins`, tags `v*`, `-Pchannel`,
+push d'état non publiable. Publication locale uniquement (`mavenLocal`).
+
+== Travaux (alignement local, non poussé)
+
+* `dashboard-flow-plugin/settings.gradle.kts` : `catalogVersion = "0.0.280"`.
+* `gradle/libs.versions.toml` (racine) : `dashboard-flow = "0.0.2"`.
+* Locks rafraîchis (`dependencies --write-locks -PuseMavenLocal=true`) :
+  `settings-gradle.lockfile` (`workspace-catalog:0.0.280`) et `gradle.lockfile`
+  (`workspace-bom:0.0.280`).
+* **Version dérivée du catalogue (pas de version en dur)** : le fallback
+  `orElse("0.0.2")` initialement prévu a été refusé (anti-pattern : numéro de
+  version codé en dur, volatil, sans preuve fonctionnelle). `build.gradle.kts`
+  dérive désormais la version de la source de vérité du catalogue workspace :
+  `providers.gradleProperty("version").orElse(ws.versions.dashboard.flow.plugin).get()`
+  (même pattern que `dashboard-plugin`). Contre le catalogue publié `0.0.279`,
+  `properties -PuseMavenLocal=true` résout `version: 0.0.1`.
+
+== Gates (Local = Build, aucune suite de tests)
+
+[source,bash]
+----
+./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck \
+  validatePlugins checkKotlinAbi verifyWorkspaceBomPin \
+  -PverifyWorkspaceBomPin.enabled=true -PuseMavenLocal=true --no-daemon --console=plain
+----
+
+**BUILD SUCCESSFUL** — `WORKSPACE BOM PIN OK: expected '0.0.280', 6 file(s) analyzed`.
+
+== Publication locale
+
+[source,bash]
+----
+CI=true ./gradlew publishToMavenLocal -Pversion=0.0.2 -PuseMavenLocal=true \
+  --no-daemon --console=plain
+----
+
+**BUILD SUCCESSFUL** — artefacts locaux
+`~/.m2/repository/education/cccp/dashboard-flow-plugin/0.0.2/` (`.pom`, `.jar`,
+`.module`, sources, javadoc) + marker
+`education.cccp.dashboard-flow:education.cccp.dashboard-flow.gradle.plugin:0.0.2` ;
+aucun `.asc` (`CI=true`). POM sans import `workspace-bom` (plateforme `compileOnly`,
+inchangé depuis 0.0.1).
+
+== Train local global (workspace-bom S-484)
+
+* Autorité `workspace-bom 0.0.280` + candidats `dashboard-plugin 0.0.12` /
+  `dashboard-flow-plugin 0.0.2` : `WORKSPACE TRAIN OK (target=local): 0 published,
+  3 already local` ; `build/workspace/train-state.json` entrée
+  `dashboard-flow-plugin` `education.cccp:dashboard-flow-plugin:0.0.2`
+  `already-local` ; reprise idempotente.
+* `build/workspace/release.lock.yml` régénéré depuis le catalogue (plan local) ;
+  `release/release.lock.yml` et `sources.lock.yml` **non** réécrits.
+
+== Périmètre Git / publication
+
+* Édits de version/lock **revertis après preuve** (rien de poussé ne référence
+  `0.0.280`/`0.0.2`).
+* Le correctif `ws.versions.dashboard.flow.plugin` est conservé **local, non
+  poussé** (résout `0.0.1` contre le catalogue publié `0.0.279`) ; adoption durable
+  à promouvoir sur le prochain GO avec CI.
+* Aucun tag, aucune publication distante, aucun test local (`npm test` non lancé),
+  zéro secret.
+
+== Verdict
+
+* **Surface consommateur modifiée ? oui (défaut `uiSourceDir = ui/dist`)** →
+  candidat `dashboard-flow-plugin 0.0.2` prêt en local.
+* Prochaine étape sur GO pilote : release/train distant (tag `v0.0.2` +
+  `workspace-bom 0.0.280`, Central + Portal).
+* Rapport MEMPHIS : `.agents/sessions/484-release-train-local-dashboard-plugin-dashboard-flow.adoc`
+  (workspace-bom).
