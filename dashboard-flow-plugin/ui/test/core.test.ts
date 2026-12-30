@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 
 import { describe, expect, test } from 'vitest';
 
@@ -13,7 +14,7 @@ import {
 } from '../src/core/overlay-model.js';
 import { buildNodeSummary, neighborsOf } from '../src/core/summary.js';
 
-const fixtureUrl = (name: string) => new URL(`../fixtures/${name}`, import.meta.url);
+const fixtureUrl = (name: string) => resolve(process.cwd(), 'fixtures', name);
 
 function sampleOverlay() {
     return normalizeOverlay(JSON.parse(readFileSync(fixtureUrl('dashboard-data.sample.json'), 'utf8')));

@@ -1,11 +1,12 @@
 import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 
 import { render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import DiffApp from '../src/app/DiffApp';
 
-const fixtureUrl = (name: string) => new URL(`../fixtures/${name}`, import.meta.url);
+const fixtureUrl = (name: string) => resolve(process.cwd(), 'fixtures', name);
 
 const before = JSON.parse(readFileSync(fixtureUrl('graph-before.sample.json'), 'utf8'));
 const after = JSON.parse(readFileSync(fixtureUrl('graph-after.sample.json'), 'utf8'));

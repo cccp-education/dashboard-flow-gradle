@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, test, vi } from 'vitest';
@@ -12,7 +13,7 @@ vi.mock('@xyflow/react', () => ({
 
 import App from '../src/app/App';
 
-const fixtureUrl = (name: string) => new URL(`../fixtures/${name}`, import.meta.url);
+const fixtureUrl = (name: string) => resolve(process.cwd(), 'fixtures', name);
 
 function loadFixtures() {
     const graph = JSON.parse(readFileSync(fixtureUrl('graph.sample.json'), 'utf8'));

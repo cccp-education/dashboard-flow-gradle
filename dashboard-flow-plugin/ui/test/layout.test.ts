@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 
 import { describe, expect, test } from 'vitest';
 
@@ -6,7 +7,7 @@ import { buildFlowView, DEFAULT_MAX_EDGES, ROOT_FLOW_ID } from '../src/app/layou
 import { normalizeGraph } from '../src/core/graph-model.js';
 import { buildOverlayIndex, normalizeOverlay } from '../src/core/overlay-model.js';
 
-const fixtureUrl = (name: string) => new URL(`../fixtures/${name}`, import.meta.url);
+const fixtureUrl = (name: string) => resolve(process.cwd(), 'fixtures', name);
 
 function fixture<T>(name: string): T {
     return JSON.parse(readFileSync(fixtureUrl(name), 'utf8')) as T;

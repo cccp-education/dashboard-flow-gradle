@@ -1,10 +1,11 @@
 import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 
 import { describe, expect, test } from 'vitest';
 
 import { computeGraphDiff, edgeKey } from '../src/core/graph-diff.js';
 
-const fixtureUrl = (name: string) => new URL(`../fixtures/${name}`, import.meta.url);
+const fixtureUrl = (name: string) => resolve(process.cwd(), 'fixtures', name);
 
 function fixture(name: string) {
     return JSON.parse(readFileSync(fixtureUrl(name), 'utf8'));
