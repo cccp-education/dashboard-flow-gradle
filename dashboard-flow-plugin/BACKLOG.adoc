@@ -126,3 +126,9 @@ Portal, tag `v0.0.61`) : elle applique et configure nmcp settings
 | 2026-12-30 | S-009 — Release `dashboard-flow-plugin 0.0.1` ✅ (Central `1c99a209` + Portal, propagation 200, tag `v0.0.1`, conventions 0.0.61) + train MEMPHIS `0.0.279` ✅ (catalogue/BOM + lock 30 artefacts). Reste 5b (gate 0P) + automatisation Pages (option).
 | 2026-12-30 | S-010 — Pilote nmcp centralisé (CNV-25) ✅ : retrait du plugin local nmcp settings, de `globalProps` et de `nmcpSettings { ... }` ; `verifyCentralPortalCentralized` VERT 0 finding ; reliquat = rollout des autres consommateurs (hors dépôt). Reste 5b (gate 0P) + automatisation Pages (option).
 |===
+
+== PINS-BOM-5 (S-011, 2026-12-30) — adoption `verifyWorkspaceBomPin` + re-pin 0.0.279
+
+* `catalogVersion` → `0.0.279`, plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)`, locks rafraîchis.
+* Plateforme ajoutée `compileOnly`/`testImplementation` + re-pin `0.0.278 → 0.0.279` (build déjà vert).
+* `verifyWorkspaceBomPin` → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS ; aucun bump/publication/tag.

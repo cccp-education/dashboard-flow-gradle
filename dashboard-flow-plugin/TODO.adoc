@@ -16,3 +16,9 @@
 - [x] Pilote nmcp centralisé : retirer plugin local nmcp settings / `globalProps` / `nmcpSettings` de `settings.gradle.kts` + garde `verifyCentralPortalCentralized` — ✅ S-010
 - [ ] Scaffold Vite/React/TypeScript/React Flow (5b)
 - [ ] Déploiement gh-pages via runner (7)
+
+== PINS-BOM-5 (S-011, 2026-12-30) — adoption `verifyWorkspaceBomPin` + re-pin 0.0.279
+
+* `catalogVersion` → `0.0.279`, plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)`, locks rafraîchis.
+* Plateforme ajoutée `compileOnly`/`testImplementation` + re-pin `0.0.278 → 0.0.279` (build déjà vert).
+* `verifyWorkspaceBomPin` → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS ; aucun bump/publication/tag.

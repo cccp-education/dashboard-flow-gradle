@@ -44,3 +44,9 @@
 * Gates locales : `compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi` VERT (1m 8s) ; `verifyCentralPortalCentralized` VERT (`CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`, 0 finding).
 * Pilote 1 consommateur ✅ ; reliquat = rollout des autres consommateurs. Aucun commit/push/tag/publication/bump.
 * Rapport `.agents/sessions/010-nmcp-centralized-pilot.adoc`.
+
+
+== Session 011 (2026-12-30) — PINS-BOM-5 : adoption verifyWorkspaceBomPin + re-pin 0.0.279
+
+* `catalogVersion` → `0.0.279` ; plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)` ; locks rafraîchis ; Plateforme ajoutée `compileOnly`/`testImplementation` + re-pin `0.0.278 → 0.0.279` (build déjà vert).
+* `verifyWorkspaceBomPin` → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; compiles VERTS ; aucun bump/publication/tag, aucun test local.
