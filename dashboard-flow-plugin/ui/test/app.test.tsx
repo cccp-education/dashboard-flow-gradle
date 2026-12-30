@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { describe, expect, test, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, describe, expect, test, vi } from 'vitest';
 
 vi.mock('@xyflow/react', () => ({
     ReactFlow: ({ nodes }: { nodes: unknown[] }) => <div data-testid="flow">{nodes.length}</div>,
@@ -12,6 +12,10 @@ vi.mock('@xyflow/react', () => ({
 }));
 
 import App from '../src/app/App';
+
+afterEach(() => {
+    cleanup();
+});
 
 const fixtureUrl = (name: string) => resolve(process.cwd(), 'fixtures', name);
 
