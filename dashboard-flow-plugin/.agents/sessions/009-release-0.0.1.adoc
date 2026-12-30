@@ -1,0 +1,40 @@
+= Session 009 — Release `dashboard-flow-plugin 0.0.1` + train MEMPHIS `0.0.279`
+:session: 009
+:date: 2026-12-30
+:borough: BROOKLIN FLOW — dashboard-flow-gradle (N3)
+:type: release (Central + Portal) / train (GO pilote)
+
+== Livré
+
+* **Adoption conventions `0.0.61`** : `settings.gradle.kts` passe du settings
+  plugin `0.0.60` à `0.0.61` ; `gradle.lockfile` réaligné
+  (`education.cccp:workspace-bom:0.0.127 → 0.0.278`) — commit `1bae421`.
+* **CI manuelle** `ci.yml` run **`52740380581`** **success** (commit `1bae421`,
+  jobs UI + Gradle build & test).
+* **Publication `dashboard-flow-plugin 0.0.1`** (GO pilote/train) :
+  * `publishToMavenLocal` VERT ;
+  * **Central** bundle nmcp **`1c99a209-46df-4814-9283-9efc9c884fdf`**
+    (AUTOMATIC) ;
+  * **Portal** `publishPlugins` VERT ;
+  * propagation repo1 **200** (POM / JAR / `.module` / marker
+    `education.cccp.dashboard-flow.gradle.plugin`) ;
+  * tag annoté **`v0.0.1`** poussé (peeled **`1bae421`**).
+* **Train MEMPHIS `0.0.279`** (workspace-bom S-475) : `dashboard-flow-plugin
+  0.0.1` inclus dans le catalogue/BOM `0.0.279` et le train lock 30 artefacts ;
+  BOM+catalogue servis 200 ; gardes vertes.
+
+== Bilan
+
+* Surface consommateur modifiée ? **oui** (publication 0.0.1 sur décision de
+  train) ; aucun test local, zéro secret, zéro Python.
+* Pages toujours actives (`https://cccp.education/dashboard-flow-gradle/` 200).
+
+== Suite
+
+* DSH-BOUNDARY-5b (React Flow/Vite/TS/Vitest) : après GO pilote du prototype
+  0P ; DSH-BOUNDARY-7 automatisation de republication (option) ; EPIC transverse
+  rollout `verifyWorkspaceBomPin` / `verifyCentralPortalCentralized` sur GO.
+
+== Rapport
+
+* `.agents/sessions/009-release-0.0.1.adoc`.

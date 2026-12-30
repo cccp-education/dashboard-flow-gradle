@@ -30,3 +30,10 @@
 * Profil `ci` : 20 repos / 30 alias matérialisés, composite strict 16 builds / 5 plugins, `workspaceAssemble` VERT 2m21s.
 * Pages `status=built` + HTTP 200 `https://cccp.education/dashboard-flow-gradle/`.
 * Rapport `.agents/sessions/008-integration-source-profil-ci-pages.adoc`.
+
+== Session 009 (2026-12-30) — Release `dashboard-flow-plugin 0.0.1` + train 0.0.279
+
+* Adoption conventions `0.0.61` + lock `workspace-bom 0.0.278` (`1bae421`), CI `52740380581` success.
+* Central bundle `1c99a209-46df-4814-9283-9efc9c884fdf` (AUTOMATIC) + Portal `publishPlugins`, propagation 200, tag `v0.0.1` (peeled `1bae421`).
+* Train MEMPHIS `0.0.279` : catalogue/BOM + lock 30 artefacts, gardes vertes. GO pilote.
+* Rapport `.agents/sessions/009-release-0.0.1.adoc`.
