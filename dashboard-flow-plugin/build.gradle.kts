@@ -3,6 +3,7 @@ plugins {
     id("education.cccp.build.gradle-plugin")
     id("education.cccp.build.publishing")
     id("education.cccp.build.lint")
+    id("education.cccp.build.functional-test")
     // CNV-21-4 — frozen quality policy (warnings-as-errors, explicit API, ABI, locking).
     id("education.cccp.build.quality")
 }
