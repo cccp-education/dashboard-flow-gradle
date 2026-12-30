@@ -1,0 +1,69 @@
+= Session 008 — Intégration source local-first (profil `ci`) + GitHub Pages actif
+:session: 008
+:date: 2026-12-30
+:borough: BROOKLIN FLOW — dashboard-flow-gradle (N3)
+:type: intégration source / profil ci / vérification Pages (aucune release, aucun bump, aucune publication)
+
+== Livré
+
+* **Provenance** (`workspace-bom`) : entrée `dashboard-flow-plugin` dans
+  `sources.yml` (groupe `education.cccp`, nom `dashboard-flow-plugin`, layer
+  `N3`, repo `https://github.com/cccp-education/dashboard-flow-gradle`, subdir
+  `dashboard-flow-plugin`, `mode: source`) ; `sources.lock.yml` épinglé au
+  commit `3a9ef718c5312aa30cf6df335291d7db30b87866`.
+* **Catalogue `workspace-bom`** (JitPack + projection Central) : alias
+  `dashboard-flow-plugin = "0.0.1"`, alias plugin `dashboard-flow`
+  (`education.cccp.dashboard-flow`), module `dashboard-flow-plugin`
+  (JitPack `com.github.cccp-education.dashboard-flow-gradle:dashboard-flow-plugin`,
+  Central `education.cccp:dashboard-flow-plugin`).
+* **Alignement sous-build** : `dashboard-flow-plugin/settings.gradle.kts` passe
+  au settings plugin `education.cccp.build.workspace` `0.0.60` et au catalogue
+  `0.0.278` ; `settings-gradle.lockfile` réaligné
+  (`workspace-catalog:0.0.278`).
+* **Preuves locales (Local = Build, aucun test local)** :
+  * `./gradlew verifySourceManifest verifySourceRefsPinned verifyCatalogueChannels verifyVersionPinned`
+    → **BUILD SUCCESSFUL** (`SOURCES OK: 30`, `SOURCES LOCK OK: 30`,
+    `CATALOGUE OK`, `VERSION PINNED OK`).
+  * `./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi`
+    → **BUILD SUCCESSFUL**.
+  * `WORKSPACE_PROFILE=ci ./gradlew workspaceMaterializeSources workspaceComposite`
+    → 20 repos / 30 alias matérialisés dans `.gradle/workspace-cache` ; composite
+    strict généré (`workspace-affecté=dashboard-flow-plugin` → 16 builds inclus /
+    5 plugins, `dashboard-flow-plugin` inclus).
+  * `WORKSPACE_PROFILE=ci ./gradlew -p build/workspace-composite -I "$PWD/build/workspace-composite/workspace-init.gradle.kts" workspaceAssemble`
+    → **BUILD SUCCESSFUL in 2m21s** (77 tâches, gardes
+    `verifyDagAcyclic`/`verifyLayerMonotonicity`/`verifyWorkspaceCheckouts`/
+    `verifyNoRemoteInternalResolution`/`verifyInternalPluginExclusion` vertes) ;
+    zéro `test`/`check`/`publish*`.
+* **GitHub Pages** : `GET /repos/cccp-education/dashboard-flow-gradle/pages` →
+  `status: built`, `source: { branch: dashboard, path: / }`, certificat
+  approuvé ; `https://cccp.education/dashboard-flow-gradle/` → **HTTP 200**.
+  La contrainte « activation admin » est levée.
+
+== Politique de publication (rappel pilote)
+
+* **Local-first** : `publishToMavenLocal` + profil CI source
+  (`workspaceMaterializeSources` → `workspaceComposite` strict →
+  `workspaceAssemble`) ; pas de Sonatype/Central/Portal dans la boucle de dev ;
+  la publication distante reste réservée au train (`workspace.profile=release`)
+  sur décision explicite.
+* Aucun tag, aucun bump, aucune publication distante en session.
+
+== Surface consommateur
+
+**Surface consommateur modifiée ? non** côté plugin (aucune API changée,
+version `0.0.1` inchangée) — entrée catalogue/source ajoutée côté
+`workspace-bom` (candidat train ultérieur, sans bump ici).
+
+== Suite
+
+* **DSH-BOUNDARY-5b** (React Flow/Vite/TS/Vitest) : uniquement après validation
+  pilote du prototype 0P — demander le GO.
+* **DSH-BOUNDARY-7** : Pages actives prouvées ; automatisation de republication
+  (workflow dispatch / runner) à décider.
+* **EPIC transverse pins BOM** : adoption `verifyWorkspaceBomPin` /
+  `workspaceRefreshLocks` après release `conventions-plugin 0.0.61` (GO).
+
+== Rapport
+
+* `.agents/sessions/008-integration-source-profil-ci-pages.adoc`.

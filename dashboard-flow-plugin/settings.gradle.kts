@@ -13,7 +13,7 @@ plugins {
     id("com.gradleup.nmcp.settings").version("1.5.0")
     // CNV-20.6 / CNV-21-4 — channel, repositories, workspace catalogue `ws` and
     // JitPack shim are supplied by the shared settings plugin (data below).
-    id("education.cccp.build.workspace") version "0.0.59"
+    id("education.cccp.build.workspace") version "0.0.60"
 }
 
 val globalProps =
@@ -32,7 +32,7 @@ nmcpSettings {
 }
 
 workspaceConventions {
-    catalogVersion = "0.0.272"
+    catalogVersion = "0.0.278"
     jitpackCatalogVersion = "0.0.136"
     jitpackConventionsVersion = "0.0.19"
     projectName = "dashboard-flow-plugin"

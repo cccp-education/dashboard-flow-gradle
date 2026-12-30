@@ -23,3 +23,10 @@
 * PUB requalifié local-first : `mavenLocal` + `sources.yml`/profil `ci`, pas de Sonatype/Central sans train.
 * GitHub Pages à activer manuellement (admin).
 * Rapport `.agents/sessions/007-publication-branche-dashboard.adoc`.
+
+== Session 008 (2026-12-30) — Intégration source local-first + Pages actif
+
+* `sources.yml` N3 `dashboard-flow-plugin` (`mode: source`) + `sources.lock.yml` `3a9ef71` ; catalogue JitPack/Central `dashboard-flow-plugin 0.0.1` ; settings conventions `0.0.60` catalogue `0.0.278`.
+* Profil `ci` : 20 repos / 30 alias matérialisés, composite strict 16 builds / 5 plugins, `workspaceAssemble` VERT 2m21s.
+* Pages `status=built` + HTTP 200 `https://cccp.education/dashboard-flow-gradle/`.
+* Rapport `.agents/sessions/008-integration-source-profil-ci-pages.adoc`.

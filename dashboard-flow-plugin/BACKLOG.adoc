@@ -1,6 +1,7 @@
 = BACKLOG — dashboard-flow-gradle
 
-_Dernière mise à jour : 2026-12-30 (S-007 — **branche `dashboard` publiée** (`bac055b`) : UI Brooklin Flow + données réelles `graph.json`/`dashboard-data.json` ; Pages à activer manuellement (admin) ; **PUB requalifié local-first** : `mavenLocal` + `sources.yml`/profil `ci` + `workspaceAssemble`, pas de Sonatype/Central sans train.)_
+_Dernière mise à jour : 2026-12-30 (S-008 — **intégration source local-first + Pages actif** : `sources.yml` N3 `dashboard-flow-plugin` `mode: source` + lock `3a9ef71` ; catalogue JitPack/Central `dashboard-flow-plugin 0.0.1` + alias `dashboard-flow` + module ; settings conventions `0.0.60` catalogue `0.0.278` ; gardes provenance 30 OK ; profil `ci` → composite strict 16 builds / 5 plugins → `workspaceAssemble` **VERT 2m21s** ; Pages `status=built` + **HTTP 200** ; zéro publication.)_
+_Dernière mise à jour (antérieure) : 2026-12-30 (S-007 — **branche `dashboard` publiée** (`bac055b`) : UI Brooklin Flow + données réelles `graph.json`/`dashboard-data.json` ; Pages à activer manuellement (admin) ; **PUB requalifié local-first** : `mavenLocal` + `sources.yml`/profil `ci` + `workspaceAssemble`, pas de Sonatype/Central sans train.)_
 
 == P0 — Termine
 
@@ -36,7 +37,7 @@ _Cadrage : `.agents/CADRAGE_DSH_BOUNDARY_6_DIFF_STRUCTUREL.adoc` (2026-12-29)._
 | Item | Description | Statut | Pts
 | DSH-BOUNDARY-5c (build+tâche) | Renommage `dashboard-plugin/` → `dashboard-flow-plugin/` + racine conteneur 0124 (wrapper 9.9.4, `settings.gradle.kts` canal `-Pchannel`, `build.gradle.kts` consommateur dogfood, `ci/run.sh`) + sous-build conventions 0.0.59 (catalogue 0.0.272, fallback JitPack 0.0.136/0.0.19), conventions `gradle-plugin`/`publishing`/`lint`/`quality`, publication Central + Portal ; Kotlin `dashboardflow.*` (`DashboardFlowConstants`, `DashboardFlowExtension`, `DashboardFlowAssets`, `GenerateDashboardFlowTask`, `DashboardFlowPlugin`) ; test `DashboardFlowAssetsTest` (3 tests, 9 assertions) ; locks + ABI | ✅ TERMINÉ (S-005) | 2 |
 | CI job Gradle | `.github/workflows/ci.yml` — job `gradle` (JDK 25 temurin, `bash ci/run.sh test`, timeout 20 min) + job UI chemin corrigé `dashboard-flow-plugin/ui` | ✅ TERMINÉ (S-005) | 1 |
-| PUB (intégration local-first) | Publication **locale** `publishToMavenLocal` (`dashboard-flow-plugin 0.0.1`, ✅ S-007) + entrée `sources.yml`/profil `ci` (`workspaceAssemble`, source composite) ; **pas de Central/Portal/Sonatype** sans décision de train | 🟡 partiel — local ✅ S-007 ; `sources.yml` + profil `ci` à faire | 5 |
+| PUB (intégration local-first) | Publication **locale** `publishToMavenLocal` (`dashboard-flow-plugin 0.0.1`, ✅ S-007) + entrée `sources.yml`/profil `ci` (`workspaceAssemble`, source composite) ; **pas de Central/Portal/Sonatype** sans décision de train | ✅ TERMINÉ (S-007 + S-008) — `sources.yml` N3 + lock, catalogue JitPack/Central, profil `ci` prouvé `workspaceAssemble` VERT ; publication distante = train sur GO | 5 |
 |===
 
 == Session 006 — DSH-BOUNDARY-5c hardening (couverture TestKit `generateDashboardFlow`)
@@ -58,9 +59,9 @@ implementation React Flow. Gate bloquant.
 
 |===
 | US | Description | Statut | Pts
-| DSH-BOUNDARY-5 | Graphe React Flow + filtres (couche N / borough / statut) + overlay `dashboard-data.json` + panneau recapitulatif au clic (absorbe DFL-1) | 🟡 EN COURS — 5a ✅ S-003 (socle données + coquille statique) ; 5c build/tâche ✅ S-005 ; 5c hardening TestKit ✅ S-006 ; reste 5b React Flow/Vite/TS (gate 0P) + publication 0.0.1 (PUB) | 5 |
+| DSH-BOUNDARY-5 | Graphe React Flow + filtres (couche N / borough / statut) + overlay `dashboard-data.json` + panneau recapitulatif au clic (absorbe DFL-1) | 🟡 EN COURS — 5a ✅ S-003 (socle données + coquille statique) ; 5c build/tâche ✅ S-005 ; 5c hardening TestKit ✅ S-006 ; PUB local-first ✅ S-007/S-008 ; reste 5b React Flow/Vite/TS (gate 0P) | 5 |
 | DSH-BOUNDARY-6 | Diff structurel entre deux `graph.json` (nœuds/arêtes ajoutés/supprimés) — vue diff (absorbe DFL-3) | ✅ TERMINÉ (S-004) | 5
-| DSH-BOUNDARY-7 | Publication gh-pages des 2 sites (ALGER + Brooklin Flow) via runner-gradle (absorbe DFL-7) | 🟡 partiel — branches `dashboard` poussées (`bac055b` + ALGER `e25c2dc`), Pages admin à activer ; automatisation runner/profil à décider | 1
+| DSH-BOUNDARY-7 | Publication gh-pages des 2 sites (ALGER + Brooklin Flow) via runner-gradle (absorbe DFL-7) | ✅ TERMINÉ (S-007 + S-008) — branches `dashboard` poussées, Pages `status=built`, HTTP 200 sur les 2 URLs ; automatisation de republication = option pilote | 1
 |===
 
 == P1 — Planifie (hors frontiere core, EPICs amont)
@@ -69,7 +70,7 @@ implementation React Flow. Gate bloquant.
 | Item | EPIC | Pts | Statut
 | Enrichissement schema GraphModel (types + alias) — EPIC graphify (N0) | DFL-2 | 5 | ✅ TERMINÉ (graphify S-025 — domaine `graphify.schema`, alias + canonicalisation, `graph.json` inchangé/byte-identique ; reste GF-SCHEMA-5 `schemaVersion` différé)
 | Fingerprinting incremental dans graphify — EPIC graphify (N0) | DFL-5 | 5 | ✅ TERMINÉ (graphify S-026 — EPIC GF-FINGERPRINT 6/6 US, domaine `graphify.fingerprint`, scan incrémental opt-in `incremental=true`, sortie byte-identique, cache sous `build/`)
-| Intégration locale/source du plugin Gradle + UI (pas Sonatype) | PUB | 5 | 🟡 partiel — local `mavenLocal` ✅ S-007 ; `sources.yml` + profil `ci` (`workspaceAssemble`) à faire
+| Intégration locale/source du plugin Gradle + UI (pas Sonatype) | PUB | 5 | ✅ TERMINÉ (S-007 + S-008) — `mavenLocal` + `sources.yml` N3 + profil `ci` `workspaceAssemble` VERT
 |===
 
 == P2 — Planifie
@@ -105,4 +106,5 @@ implementation React Flow. Gate bloquant.
 | 2026-12-29 | S-004 — CI minimale ✅ (`.github/workflows/ci.yml` `workflow_dispatch`) + DSH-BOUNDARY-6 ✅ (diff structurel pur + vue statique `diff.html`/`diff.js`, fixtures, 23 tests `node:test` 23/23, vérification lecture seule `office/graph.json` identique ⇒ diff vide). Reste 5b (React Flow) / 5c (Gradle/PUB) / 7 (gh-pages).
 | 2026-12-29 | S-005 — Renommage `dashboard-plugin/` → `dashboard-flow-plugin/` ✅ + DSH-BOUNDARY-5c build/tâche ✅ (`GenerateDashboardFlowTask` copie les assets publiés hors fixtures/tests/package.json/serve.js, `DashboardFlowPlugin`, conventions 0.0.59 catalogue 0.0.272, publication Central + Portal préparée) + CI job `gradle` ✅. Reste publication 0.0.1 + train MEMPHIS (PUB), 5b (React Flow), 7 (gh-pages).
 | 2026-12-30 | S-006 — DSH-BOUNDARY-5c hardening TestKit ✅ : convention `functional-test` + `GenerateDashboardFlowFunctionalTest` (3 tests TestKit : copie/exclusions, échec source absente, UP-TO-DATE), lockfile régénéré, CI run `52679326045` success. Reste PUB 0.0.1 + train MEMPHIS (après train en cours), 5b (gate 0P), 7 (gh-pages).
+| 2026-12-30 | S-008 — Intégration source local-first ✅ (sources.yml N3 + lock, catalogue JitPack/Central, settings conventions 0.0.60/catalogue 0.0.278, profil ci `workspaceAssemble` VERT) + GitHub Pages `status=built` HTTP 200 ✅. Reste 5b (gate 0P) + automatisation Pages (option).
 |===

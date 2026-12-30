@@ -1,64 +1,52 @@
 = PROMPT_REPRISE — dashboard-flow-gradle
-:session: 008
+:session: 009
 :date: 2026-12-30
+:etat: ✅ S-008 — intégration source local-first (`sources.yml` N3 + profil `ci` `workspaceAssemble`) + GitHub Pages actif vérifié HTTP 200
 
-== Session accomplie (S-007 — publication branche `dashboard`)
+== Session 008 accomplie — intégration source local-first + Pages
 
-* Site Brooklin Flow généré depuis le code local (`dashboard-flow-plugin` HEAD
-  publié en `mavenLocal`, `generateDashboardFlow --refresh-dependencies`) :
-  `build/dashboard-flow/` (11 assets) + données réelles `data/graph.json`
-  (`office/graph.json`, 11 Mo) et `data/dashboard-data.json` (42 boroughs).
-* Branche orphan **`dashboard`** poussée sur `cccp-education/dashboard-flow-gradle`
-  (commit `bac055b`) : `index.html`, `app.js`, `diff.html`, `diff.js`,
-  `styles.css`, `src/core/**`, `data/**`, `README.adoc`. Raw HTTP 200.
-* Exécution locale vérifiée : `serve.js` sur `http://127.0.0.1:8830/` (HTTP 200,
-  graph/overlay 200).
-* **Politique local-first confirmée** : pas de Sonatype/Central comme passage
-  obligé ; PUB `dashboard-flow-plugin 0.0.1` requalifié en intégration
-  locale/source (`mavenLocal` + `sources.yml` + profil `ci`/`workspaceAssemble`),
-  publication distante réservée au train.
-* GitHub Pages à activer manuellement (token sans admin) : Settings → Pages →
-  branch `dashboard` / root.
-* Rapport `.agents/sessions/007-publication-branche-dashboard.adoc`.
+* `workspace-bom/sources.yml` : entrée `dashboard-flow-plugin` (N3,
+  `dashboard-flow-gradle`, subdir `dashboard-flow-plugin`, `mode: source`) ;
+  `sources.lock.yml` épinglé `3a9ef71…`.
+* Catalogues `workspace-bom` (JitPack + Central) : alias
+  `dashboard-flow-plugin = "0.0.1"`, plugin `dashboard-flow`, module
+  `dashboard-flow-plugin` ; `verifySourceManifest` **30 artefacts OK**,
+  `verifySourceRefsPinned` **30 refs OK**, `verifyCatalogueChannels` OK,
+  `verifyVersionPinned` OK.
+* `dashboard-flow-plugin/settings.gradle.kts` : conventions `0.0.60`,
+  `catalogVersion 0.0.278`, `settings-gradle.lockfile` réaligné
+  (`workspace-catalog:0.0.278`).
+* Profil `ci` prouvé : `workspaceMaterializeSources` (20 repos / 30 alias) →
+  `workspaceComposite` strict (`-Pworkspace.affected=dashboard-flow-plugin`,
+  `dashboard-flow-plugin` inclus dans le composite) → `workspaceAssemble`
+  **BUILD SUCCESSFUL** (2m21s, 16 builds / 5 plugins, gardes vertes), zéro
+  publication.
+* GitHub Pages : API `status=built` (branche `dashboard`, racine) ;
+  `https://cccp.education/dashboard-flow-gradle/` **HTTP 200** ; contrainte
+  admin levée.
+* Rapport `.agents/sessions/008-integration-source-profil-ci-pages.adoc`.
+* Surface consommateur modifiée ? **non côté plugin** (settings/lockfile
+  uniquement ; entrée catalogue/source ajoutée côté `workspace-bom`, aucun
+  bump/release/tag/publication).
 
-== Session 006 — couverture TestKit de `generateDashboardFlow` (acquis)
+== Acquis antérieurs (ne pas refaire)
 
-* Convention `education.cccp.build.functional-test` ajoutée au sous-build
-  (`build.gradle.kts`) : source set `functionalTest`, `gradleTestKit()`,
-  junit-jupiter, launcher, `check` câblé sur `functionalTest`.
-* Test `GenerateDashboardFlowFunctionalTest` (3 tests, Gradle TestKit +
-  `withPluginClasspath()`, `@TempDir`) : copie + arborescence préservée +
-  exclusions (`fixtures/**`, `test/**`, `package.json`, `serve.js`) ; échec
-  explicite si `uiSourceDir` absent (`buildAndFail`, output « does not exist ») ;
-  deuxième exécution `TaskOutcome.UP_TO_DATE` + fichiers identiques.
-* Lockfile régénéré (`./gradlew dependencies --write-locks`) — seuls les scopes
-  `functionalTest*` ajoutés, aucune version changée.
-* Gates locales (Local = Build) : `compileKotlin compileTestKotlin
-  compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi` VERT ;
-  UI `npm run check` + `npm test` 23/23.
-* CI manuelle run **`52679326045`** **success** (UI 6 s, Gradle 1m7s,
-  `:functionalTest` 3/3 PASSED, `BUILD SUCCESSFUL in 51s`).
-* Aucun tag, aucune publication, aucun bump, aucun autre dépôt touché.
-  `ui/**` et `.github/workflows/ci.yml` inchangés.
+* DFL-0 ✅ S000 ; DSH-BOUNDARY-5a ✅ S-003 ; DSH-BOUNDARY-6 ✅ S-004 ;
+  5c build/tâche ✅ S-005 ; 5c hardening TestKit ✅ S-006 ; publication locale
+  `mavenLocal` + branche `dashboard` ✅ S-007.
+* UI statique `ui/` (core + graphe + diff) 23 tests node, CI manuelle
+  `ci.yml` (`workflow_dispatch`).
 
-== Statut
+== Prochaine session (009) — propositions priorisées
 
-- DFL-0 ✅ ; DSH-BOUNDARY 5a ✅ S-003 ; 6 ✅ S-004 ; 5c build/tâche ✅ S-005 ;
-  **5c hardening TestKit ✅ S-006** ; CI ✅ S-004/S-005 (run `52679326045`) ;
-  **PUB 🟡 en attente** (publication 0.0.1 + entrée catalogue MEMPHIS, après le
-  train en cours) ; 5b React Flow 🟡 (gate 0P) ; 7 gh-pages 🟡.
-- **surface consommateur modifiée ? non (test-only + build/test config)**.
-
-== Prochaine session (007) — propositions priorisées
-
-1. **PUB 0.0.1** : publication `dashboard-flow-plugin 0.0.1` (Central + Portal)
-   + entrée catalogue/BOM `dashboard-flow-plugin` 0.0.1 dans MEMPHIS (train) —
-   **à faire après le train MEMPHIS en cours** (batch 3 GBL-030) ; propagation
-   repo1 HTTP 200 + marker Portal ; re-gate locale `verifyChannel`.
-2. **DSH-BOUNDARY-7** : déploiement gh-pages des 2 sites via runner-gradle
-   (après publication).
-3. **DSH-BOUNDARY-5b** : portage React Flow/Vite/TS/Vitest — **sous gate
-   pilote 0P** (ne pas implémenter sans feu vert).
+1. **DSH-BOUNDARY-5b** : portage React Flow/Vite/TS/Vitest (réutilise
+   `ui/src/core/`) — **UNIQUEMENT après validation pilote du prototype 0P** ;
+   demander le GO. Perf 21k nœuds + palette à cadrer.
+2. **DSH-BOUNDARY-7 (suite)** : décider l'automatisation de la branche
+   `dashboard` (workflow dispatch ou runner-gradle) — Pages étant actives,
+   seule la republication automatique reste optionnelle.
+3. **EPIC transverse pins BOM** : adopter `verifyWorkspaceBomPin` /
+   `workspaceRefreshLocks` après release `conventions-plugin 0.0.61` (sur GO).
 4. Optionnel P2 : DFL-4 (guided tours), DFL-6 (persona/RAG/wiki).
 
 == Vérifications ouverture
