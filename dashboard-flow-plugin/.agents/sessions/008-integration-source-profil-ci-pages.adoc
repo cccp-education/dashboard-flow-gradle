@@ -64,6 +64,12 @@ version `0.0.1` inchangée) — entrée catalogue/source ajoutée côté
 * **EPIC transverse pins BOM** : adoption `verifyWorkspaceBomPin` /
   `workspaceRefreshLocks` après release `conventions-plugin 0.0.61` (GO).
 
+== CI manuelle (preuve finale)
+
+* `gh workflow run ci.yml --repo cccp-education/dashboard-flow-gradle`
+  → run **`52704825483`** **success** (commit `2c2ff13`) : jobs `UI checks`
+  et `Gradle build & test (plugin + ktlint + ABI)` VERT.
+
 == Rapport
 
 * `.agents/sessions/008-integration-source-profil-ci-pages.adoc`.

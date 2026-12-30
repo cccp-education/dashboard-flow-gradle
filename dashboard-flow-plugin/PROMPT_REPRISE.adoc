@@ -24,6 +24,7 @@
 * GitHub Pages : API `status=built` (branche `dashboard`, racine) ;
   `https://cccp.education/dashboard-flow-gradle/` **HTTP 200** ; contrainte
   admin levée.
+* CI manuelle `ci.yml` run **`52704825483`** **success** (commit `2c2ff13`).
 * Rapport `.agents/sessions/008-integration-source-profil-ci-pages.adoc`.
 * Surface consommateur modifiée ? **non côté plugin** (settings/lockfile
   uniquement ; entrée catalogue/source ajoutée côté `workspace-bom`, aucun
