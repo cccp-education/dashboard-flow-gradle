@@ -1,11 +1,30 @@
 {
   "name": "dashboard-flow-ui",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "private": true,
   "type": "module",
-  "description": "Brooklin Flow static knowledge-graph explorer (graph.json + dashboard-data.json, read-only)",
+  "description": "Brooklin Flow knowledge-graph explorer (React Flow + Vite + TypeScript, read-only graph.json + dashboard-data.json)",
   "scripts": {
-    "check": "node --check src/core/graph-model.js && node --check src/core/overlay-model.js && node --check src/core/filters.js && node --check src/core/summary.js && node --check src/core/graph-diff.js && node --check app.js && node --check diff.js",
-    "test": "node --test test/*.test.mjs"
+    "dev": "vite",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@xyflow/react": "13.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/react": "16.3.3",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "jsdom": "29.0.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
   }
 }

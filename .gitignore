@@ -8,3 +8,7 @@ dashboard-flow-plugin/build/
 .kotlin/
 local.properties
 *.bak
+node_modules/
+dashboard-flow-plugin/ui/node_modules/
+dashboard-flow-plugin/ui/dist/
+dashboard-flow-plugin/ui/coverage/

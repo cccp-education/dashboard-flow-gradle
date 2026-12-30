@@ -20,9 +20,9 @@ concurrency:
 
 jobs:
   ui:
-    name: UI checks (node --check + node --test)
+    name: UI checks (tsc + vitest + vite build)
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: dashboard-flow-plugin/ui
@@ -35,11 +35,17 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Syntax check
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
         run: npm run check
 
       - name: Unit tests
         run: npm test
+
+      - name: Production build
+        run: npm run build
 
   gradle:
     name: Gradle build & test (plugin + ktlint + ABI)

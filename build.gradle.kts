@@ -6,6 +6,6 @@ plugins {
 }
 
 dashboardFlow {
-    uiSourceDir.set(layout.projectDirectory.dir("dashboard-flow-plugin/ui"))
+    uiSourceDir.set(layout.projectDirectory.dir("dashboard-flow-plugin/ui/dist"))
     outputDir.set(layout.buildDirectory.dir("dashboard-flow"))
 }

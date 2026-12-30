@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 /**
- * Zero-dependency static server for local visual inspection of the UI shell.
+ * Zero-dependency static server for local visual inspection of the built UI.
+ * Serves `dist/` when present (else the current directory).
  * Usage: node serve.js [port]
  */
+import { existsSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize, resolve } from 'node:path';
 
-const root = resolve(new URL('.', import.meta.url).pathname);
+const base = resolve(new URL('.', import.meta.url).pathname);
+const root = existsSync(join(base, 'dist', 'index.html')) ? join(base, 'dist') : base;
 const port = Number(process.argv[2]) || 8830;
 
 const types = {
@@ -36,5 +39,5 @@ const server = createServer(async (request, response) => {
 });
 
 server.listen(port, '127.0.0.1', () => {
-    process.stdout.write(`Brooklin Flow UI: http://127.0.0.1:${port}/?graph=fixtures/graph.sample.json&overlay=fixtures/dashboard-data.sample.json\n`);
+    process.stdout.write(`Brooklin Flow UI (${root}): http://127.0.0.1:${port}/\n`);
 });
