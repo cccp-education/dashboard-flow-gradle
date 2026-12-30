@@ -37,3 +37,10 @@
 * Central bundle `1c99a209-46df-4814-9283-9efc9c884fdf` (AUTOMATIC) + Portal `publishPlugins`, propagation 200, tag `v0.0.1` (peeled `1bae421`).
 * Train MEMPHIS `0.0.279` : catalogue/BOM + lock 30 artefacts, gardes vertes. GO pilote.
 * Rapport `.agents/sessions/009-release-0.0.1.adoc`.
+
+== Session 010 (2026-12-30) — Pilote nmcp centralisé (CNV-25)
+
+* `settings.gradle.kts` : retrait du plugin local nmcp settings, du bloc `globalProps` et du bloc `nmcpSettings { ... }` — centralisation portée par `education.cccp.build.workspace` 0.0.61.
+* Gates locales : `compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi` VERT (1m 8s) ; `verifyCentralPortalCentralized` VERT (`CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`, 0 finding).
+* Pilote 1 consommateur ✅ ; reliquat = rollout des autres consommateurs. Aucun commit/push/tag/publication/bump.
+* Rapport `.agents/sessions/010-nmcp-centralized-pilot.adoc`.

@@ -1,6 +1,7 @@
 = Index des Sessions — Dashboard-Flow Gradle Plugin
 
-_Derniere mise a jour_ : 2026-12-30 — Session 009 — **Release `dashboard-flow-plugin 0.0.1` + train MEMPHIS `0.0.279` TERMINÉS (GO pilote)** : adoption conventions `0.0.61` + lock `workspace-bom 0.0.278` (`1bae421`), CI `52740380581` success, Central bundle `1c99a209-46df-4814-9283-9efc9c884fdf` (AUTOMATIC) + Portal `publishPlugins`, propagation 200 (POM/JAR/module/marker), tag `v0.0.1` (peeled `1bae421`) ; train `0.0.279` catalogue/BOM + lock 30 artefacts, gardes vertes. Surface consommateur modifiée ? **oui**. Rapport `.agents/sessions/009-release-0.0.1.adoc`._
+_Derniere mise a jour_ : 2026-12-30 — Session 010 — **Pilote nmcp centralisé (CNV-25) TERMINÉ** : `settings.gradle.kts` sans plugin local nmcp settings, sans `globalProps` et sans `nmcpSettings { ... }` (centralisation portée par `education.cccp.build.workspace` 0.0.61) ; gates `compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi` **BUILD SUCCESSFUL 1m 8s** + `verifyCentralPortalCentralized` **BUILD SUCCESSFUL 31s** (`CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`, 0 finding). Surface consommateur modifiée ? **non** (settings/build hygiene, API et version `0.0.1` inchangées). Rapport `.agents/sessions/010-nmcp-centralized-pilot.adoc`._
+_Derniere mise a jour (anterieure)_ : 2026-12-30 — Session 009 — **Release `dashboard-flow-plugin 0.0.1` + train MEMPHIS `0.0.279` TERMINÉS (GO pilote)** : adoption conventions `0.0.61` + lock `workspace-bom 0.0.278` (`1bae421`), CI `52740380581` success, Central bundle `1c99a209-46df-4814-9283-9efc9c884fdf` (AUTOMATIC) + Portal `publishPlugins`, propagation 200 (POM/JAR/module/marker), tag `v0.0.1` (peeled `1bae421`) ; train `0.0.279` catalogue/BOM + lock 30 artefacts, gardes vertes. Surface consommateur modifiée ? **oui**. Rapport `.agents/sessions/009-release-0.0.1.adoc`._
 _Derniere mise a jour (anterieure)_ : 2026-12-30 — Session 008 — **Intégration source local-first + Pages actif** : `workspace-bom/sources.yml` (`dashboard-flow-plugin`, N3, `mode: source`) + `sources.lock.yml` (ref `3a9ef71`), catalogue JitPack+Central (`dashboard-flow-plugin = "0.0.1"`, alias plugin `dashboard-flow`, module), settings `conventions 0.0.60` / catalogue `0.0.278` + `settings-gradle.lockfile` ; `verifySourceManifest`/`verifySourceRefsPinned`/`verifyCatalogueChannels`/`verifyVersionPinned` VERTS (30 artefacts) ; profil `ci` matérialisé (20 repos / 30 alias) → composite strict (16 builds / 5 plugins, `dashboard-flow-plugin` inclus) → `workspaceAssemble` **BUILD SUCCESSFUL 2m21s**, zéro publication ; Pages API `status=built` + **HTTP 200** `https://cccp.education/dashboard-flow-gradle/`. Surface consommateur modifiée ? **non** (settings/lockfile). Rapport `.agents/sessions/008-integration-source-profil-ci-pages.adoc`._
 _Derniere mise a jour (anterieure)_ : 2026-12-30 — Session 007 — **Publication branche `dashboard`** : site Brooklin Flow généré depuis le code local (mavenLocal + `generateDashboardFlow`), données réelles `data/graph.json` + `data/dashboard-data.json`, branche orphan `dashboard` (`bac055b`) poussée ; raw 200 ; serveur local 8830 OK ; PUB requalifié local/source (pas Sonatype) ; Pages en attente admin. Rapport `.agents/sessions/007-publication-branche-dashboard.adoc`._
 _Derniere mise a jour (anterieure)_ : 2026-12-30 — Session 006 (couverture TestKit de `generateDashboardFlow`, DSH-BOUNDARY-5c hardening)
@@ -123,6 +124,15 @@ _Toute modification du code source du plugin DOIT etre suivie de `./gradlew -q p
 * TODO : `TODO.adoc`
 * PROMPT_REPRISE : `PROMPT_REPRISE.adoc`
 
+
+== Session 010 — Pilote nmcp centralisé (2026-12-30)
+
+Rapport `.agents/sessions/010-nmcp-centralized-pilot.adoc`. `settings.gradle.kts`
+sans plugin local nmcp settings, `globalProps` ni `nmcpSettings { ... }` — la
+centralisation Central Portal est portée par `education.cccp.build.workspace`
+0.0.61. Gates locales VERTES (compile/ktlint/validatePlugins/ABI + garde
+`verifyCentralPortalCentralized` 0 finding). Aucun commit/push/tag/publication,
+aucun bump ; surface consommateur modifiée ? non.
 
 == Session 006 — TestKit `generateDashboardFlow` (2026-12-30)
 

@@ -1,39 +1,46 @@
 = PROMPT_REPRISE — dashboard-flow-gradle
-:session: 010
+:session: 011
 :date: 2026-12-30
-:etat: ✅ S-009 — release `dashboard-flow-plugin 0.0.1` (Central + Portal) + train MEMPHIS `0.0.279` TERMINÉS (GO pilote)
+:etat: ✅ S-010 — pilote nmcp centralisé (pilote 1 consommateur CNV-25) TERMINÉ
 
-== Session 009 accomplie — release 0.0.1 + train 0.0.279
+== Session 010 accomplie — pilote nmcp centralisé (CNV-25)
 
-* Adoption conventions `0.0.61` (`settings.gradle.kts`) + `gradle.lockfile`
-  réaligné (`workspace-bom 0.0.278`) — commit `1bae421`.
-* CI manuelle `ci.yml` run **`52740380581`** **success**.
-* Publication `dashboard-flow-plugin 0.0.1` : Central bundle nmcp
-  **`1c99a209-46df-4814-9283-9efc9c884fdf`** (AUTOMATIC) + Portal
-  `publishPlugins`, propagation 200 (POM/JAR/module/marker), tag annoté
-  **`v0.0.1`** (peeled `1bae421`).
-* Train MEMPHIS `0.0.279` (workspace-bom S-475) : `dashboard-flow-plugin 0.0.1`
-  dans catalogue/BOM `0.0.279` et train lock 30 artefacts ; gardes vertes.
-* Surface consommateur modifiée ? **oui** (publication 0.0.1 sur décision de
-  train). Rapport `.agents/sessions/009-release-0.0.1.adoc`.
+* `dashboard-flow-plugin/settings.gradle.kts` : retrait du plugin local
+  `com.gradleup.nmcp.settings` (1.5.0), du bloc `globalProps` et du bloc
+  `nmcpSettings { ... }` ; la centralisation Central Portal est portée par
+  `education.cccp.build.workspace` **0.0.61** (credentials lus depuis
+  `~/.gradle/gradle.properties`, `publishingType=AUTOMATIC`).
+* `workspaceConventions` conservé (catalogue `0.0.278`, JitPack
+  `0.0.136`/`0.0.19`, `projectName = "dashboard-flow-plugin"`).
+* Gates locales (Local = Build, Tests = CI) :
+  * `compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck
+    validatePlugins checkKotlinAbi` → **BUILD SUCCESSFUL in 1m 8s** ;
+  * `verifyCentralPortalCentralized -PverifyCentralPortalCentralized.enabled=true`
+    → **BUILD SUCCESSFUL in 31s** —
+    `CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`, 0 finding.
+* Surface consommateur modifiée ? **non** (settings/build hygiene, API et
+  version `0.0.1` inchangées) ; aucun bump, aucun commit/push/tag/publication.
+* Rapport `.agents/sessions/010-nmcp-centralized-pilot.adoc`.
 
 == Acquis antérieurs (ne pas refaire)
 
 * DFL-0 ✅ S000 ; DSH-BOUNDARY-5a ✅ S-003 ; DSH-BOUNDARY-6 ✅ S-004 ;
-  5c build/tâche ✅ S-005 ; 5c hardening TestKit ✅ S-006 ; branche `dashboard`
-  + Pages actives ✅ S-007/S-008 ; source `sources.yml` N3 + profil `ci` ✅ S-008.
+  CI minimale ✅ S-004 ; 5c build/tâche ✅ S-005 ; 5c hardening TestKit
+  ✅ S-006 ; branche `dashboard` + Pages actives ✅ S-007/S-008 ;
+  source `sources.yml` N3 + profil `ci` ✅ S-008 ; release `0.0.1`
+  (Central + Portal) + train MEMPHIS `0.0.279` ✅ S-009 ;
+  pilote nmcp centralisé ✅ S-010.
 * UI statique `ui/` (core + graphe + diff) 23 tests node, CI manuelle
   `ci.yml` (`workflow_dispatch`).
 
-== Prochaine session (010) — propositions priorisées
+== Prochaine session (011) — propositions priorisées
 
 1. **DSH-BOUNDARY-5b** : portage React Flow/Vite/TS/Vitest (réutilise
    `ui/src/core/`) — **UNIQUEMENT après validation pilote du prototype 0P** ;
    demander le GO. Perf 21k nœuds + palette à cadrer.
-2. **EPIC transverse rollout** : retirer le bloc local `nmcpSettings` +
-   `globalProps` de `settings.gradle.kts` (pilote 1 consommateur), vérifier la
-   centralisation via `education.cccp.build.workspace` 0.0.61, activer
-   `verifyCentralPortalCentralized` / `verifyWorkspaceBomPin` sur GO.
+2. **EPIC transverse rollout** : reporter le retrait local nmcp + la garde
+   `verifyCentralPortalCentralized` (opt-in) sur les autres consommateurs et
+   activer `verifyWorkspaceBomPin` sur GO (hors dépôt, décision pilote).
 3. **DSH-BOUNDARY-7 (suite)** : automatisation de republication de la branche
    `dashboard` (option pilote).
 4. Optionnel P2 : DFL-4 (guided tours), DFL-6 (persona/RAG/wiki).

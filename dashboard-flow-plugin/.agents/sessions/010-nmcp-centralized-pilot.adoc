@@ -1,0 +1,62 @@
+= Session 010 — Pilote nmcp centralisé (Central Portal via la convention settings)
+:session: 010
+:date: 2026-12-30
+:borough: BROOKLIN FLOW — dashboard-flow-gradle (N3)
+:type: build hygiene (pilote 1 consommateur CNV-25)
+
+== Contexte
+
+Décision pilote : `dashboard-flow-plugin` est le **pilote 1 consommateur** de la
+centralisation Central Portal / nmcp portée par le settings plugin
+`education.cccp.build.workspace` **0.0.61** (release publiée Central + Portal,
+tag `v0.0.61`, CI verte). La convention settings applique désormais
+`com.gradleup.nmcp.settings` et configure `nmcpSettings.centralPortal` depuis
+`~/.gradle/gradle.properties` (credentials, `publishingType=AUTOMATIC`) ; une
+garde opt-in `verifyCentralPortalCentralized` est disponible
+(`-PverifyCentralPortalCentralized.enabled=true`).
+
+Chaîne indépendante : aucun autre dépôt touché (notamment `conventions-gradle`
+et `workspace-bom`). Aucun commit, push, tag, ni publication.
+
+== Changements
+
+* `dashboard-flow-plugin/settings.gradle.kts` : suppression de la déclaration
+  locale du plugin nmcp settings (`version 1.5.0`), du bloc `globalProps`
+  (lecture de `~/.gradle/gradle.properties`) et du bloc `nmcpSettings { ... }`.
+* Conservation de `workspaceConventions { catalogVersion = "0.0.278" ;
+  jitpackCatalogVersion = "0.0.136" ; jitpackConventionsVersion = "0.0.19" ;
+  projectName = "dashboard-flow-plugin" }` et de
+  `id("education.cccp.build.workspace") version "0.0.61"`.
+* Commentaires mis à jour (CNV-25 : la Central Portal publication settings est
+  fournie par la convention).
+* Grep de vérification : zéro occurrence de `nmcpSettings`, `globalProps`,
+  `com.gradleup.nmcp.settings`, `ossrhUsername`, `ossrhPassword` dans
+  `settings.gradle.kts`.
+
+== Preuves des gates (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi --no-daemon --console=plain`
+  → **BUILD SUCCESSFUL in 1m 8s** (18 actionable tasks: 15 executed, 3 up-to-date).
+* `./gradlew verifyCentralPortalCentralized -PverifyCentralPortalCentralized.enabled=true --no-daemon --console=plain`
+  → **BUILD SUCCESSFUL in 31s** —
+  `CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`, **0 finding**.
+* Aucun `test` / `check` / `functionalTest` / `cucumberTest` / `build` /
+  `publish*` local exécuté.
+
+== Bilan
+
+* Surface consommateur modifiée ? **non** (settings/build hygiene, API et
+  version `0.0.1` inchangées) ; aucun bump.
+* Diff : 1 fichier (`dashboard-flow-plugin/settings.gradle.kts`), +3/-18.
+* Zéro secret, zéro Python, aucun fichier gitignoré lu.
+
+== Suite
+
+* Rollout des autres consommateurs sur la convention 0.0.61 (retrait des blocs
+  nmcp locaux + activation de `verifyCentralPortalCentralized`).
+* DSH-BOUNDARY-5b (React Flow/Vite/TS/Vitest) sous gate pilote 0P ;
+  DSH-BOUNDARY-7 automatisation de republication (option).
+
+== Rapport
+
+* `.agents/sessions/010-nmcp-centralized-pilot.adoc`.
