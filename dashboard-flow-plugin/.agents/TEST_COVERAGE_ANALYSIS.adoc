@@ -1,6 +1,6 @@
 = TEST_COVERAGE_ANALYSIS — dashboard-flow-gradle
 
-_Dernière mise à jour : 2026-12-29 — session 005 (DSH-BOUNDARY-5c build Gradle + tâche)._
+_Dernière mise à jour : 2026-12-30 — session 006 (couverture TestKit `generateDashboardFlow`)._
 
 == Périmètre testé
 
@@ -14,11 +14,20 @@ _Dernière mise à jour : 2026-12-29 — session 005 (DSH-BOUNDARY-5c build Grad
 | sélection pure des assets publiés : `src/core/graph-model.js`, `index.html`, `diff.html` inclus ; `fixtures/`, `test/`, `package.json`, `serve.js` exclus ; séparateurs Windows `\` normalisés
 |===
 
-La tâche `GenerateDashboardFlowTask` (copie récursive + arborescence
-`src/core/...` préservée + échec si source absente) est vérifiée en build
-local par le consommateur racine dogfood (`./gradlew generateDashboardFlow` :
-11 fichiers publiés, fixtures/tests/package.json/serve.js absents). Aucun
-TestKit dédié en 0.0.1 (candidat US ultérieure).
+=== Plugin Gradle — tests fonctionnels (`dashboard-flow-plugin/src/functionalTest/kotlin/dashboardflow/`)
+
+[cols="3,4", options="header"]
+|===
+| Classe | Couverture fonctionnelle
+
+| `GenerateDashboardFlowFunctionalTest` (TestKit, `src/functionalTest/`)
+| 3 tests — (1) copie récursive des assets publiés avec arborescence `src/core/...` préservée, exclusions `fixtures/`, `test/`, `package.json`, `serve.js` ; (2) échec explicite (`buildAndFail`, output « does not exist ») quand `uiSourceDir` est absent ; (3) deuxième exécution `TaskOutcome.UP_TO_DATE` avec fichiers de sortie byte-identiques
+|===
+
+La tâche `GenerateDashboardFlowTask` est désormais couverte par TestKit dans un
+projet temporaire (`@TempDir`, `withPluginClasspath()`, zéro réseau), en plus du
+consommateur racine dogfood. La convention `education.cccp.build.functional-test`
+câble `functionalTest` à `check` (CI run `52679326045` : 3/3 PASSED).
 
 === UI (Node, zéro dépendance)
 
@@ -71,8 +80,9 @@ automatiquement (prévu avec Vitest/React Flow en 5b).
   `gradle` (JDK 25 temurin, `bash ci/run.sh test` = `./gradlew check` du
   sous-build, timeout 20 min) en `workflow_dispatch` manuel uniquement.
   Preuve UI historique : run `52564032723` **success** (job « UI checks »
-  14 s), consigné au rapport S-004. Le job `gradle` de S-005 est vérifié par
-  les gates locales (aucun run CI déclenché en S-005).
+  14 s), consigné au rapport S-004. Preuve Gradle + functionalTest :
+  run **`52679326045`** **success** (S-006, `:functionalTest` 3/3 PASSED,
+  job Gradle 1m7s).
 
 == Risques / dette
 

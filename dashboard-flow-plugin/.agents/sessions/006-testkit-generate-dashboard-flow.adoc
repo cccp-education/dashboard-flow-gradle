@@ -1,0 +1,95 @@
+= Session 006 — couverture TestKit de `generateDashboardFlow` (DSH-BOUNDARY-5c hardening)
+:session: 006
+:date: 2026-12-30
+:borough: Brooklin Flow — dashboard-flow-gradle (N3)
+:epic: DSH-BOUNDARY-5c (hardening test)
+
+== Contexte
+
+La session 005 avait livré le build Gradle, le plugin et la tâche
+`generateDashboardFlow`, vérifiés par un test unitaire pur
+(`DashboardFlowAssetsTest`) et un consommateur racine manuel, mais sans test
+TestKit/GradleRunner dédié. Objectif S-006 : couvrir la tâche de bout en bout
+dans un projet Gradle temporaire (copie + exclusions + failure explicite +
+UP-TO-DATE), sans toucher à la publication ni au train MEMPHIS.
+
+== Ordonnancement (pas de collision)
+
+* Le batch 3 GBL-030 est en mouvement sur d'autres dépôts (`workspace-bom`,
+  `bakery-gradle`, `plantuml-gradle`, `slider-gradle`) : **aucun** de ces dépôts
+  n'a été touché.
+* Publication `dashboard-flow-plugin 0.0.1` (PUB) et `DSH-BOUNDARY-7`
+  volontairement différées (dépendent du train MEMPHIS) : **aucun** tag, aucune
+  publication, aucun bump.
+* `DSH-BOUNDARY-5b` (React Flow) reste sous gate pilote 0P (non implémenté).
+* Périmètre respecté : `dashboard-flow-plugin/` uniquement. `ui/**` non modifié.
+  `.github/workflows/ci.yml` inchangé (déjà suffisant : `ci/run.sh test` exécute
+  `./gradlew check`).
+
+== Ce qui a été livré
+
+[cols="2,3", options="header"]
+|===
+| Fichier | Modification
+| `dashboard-flow-plugin/build.gradle.kts` | ajout de la convention `education.cccp.build.functional-test` (crée le source set `functionalTest`, ajoute `gradleTestKit()`, junit-jupiter et le launcher, et câble `check.dependsOn(functionalTest)`)
+| `dashboard-flow-plugin/src/functionalTest/kotlin/dashboardflow/GenerateDashboardFlowFunctionalTest.kt` | nouveau test TestKit (kotlin.test/junit5, `@TempDir`, `GradleRunner.withPluginClasspath()`, `withArguments("generateDashboardFlow", "--stacktrace")`), 3 tests
+| `dashboard-flow-plugin/gradle.lockfile` | régénéré via `./gradlew dependencies --write-locks` (seuls les scopes `functionalTest*` ajoutés, aucune version ne change)
+|===
+
+Aucune dépendance ajoutée à `gradle/libs.versions.toml` : la convention
+`functional-test` fournit `gradleTestKit()`, junit-jupiter et le launcher, et
+hérite de `testImplementation` (kotlin-test-junit5, assertj-core).
+
+=== Tests ajoutés (`GenerateDashboardFlowFunctionalTest`, 3 tests)
+
+[cols="3,4", options="header"]
+|===
+| Test | Vérification
+| `generateDashboardFlow copies published assets and excludes fixtures tests and tooling` | fixture UI (`index.html`, `app.js`, `src/core/graph-model.js`, `fixtures/foo.json`, `test/foo.test.mjs`, `package.json`, `serve.js`) → tâche `SUCCESS` ; `outputDir` contient `index.html`, `app.js`, `src/core/graph-model.js` (arborescence préservée, contenu identique) ; ne contient ni `fixtures/`, ni `test/`, ni `package.json`, ni `serve.js`
+| `generateDashboardFlow fails when the ui source directory is missing` | `uiSourceDir` absent → `buildAndFail()` ; la sortie contient le message « does not exist » (validation d'input/diagnostic de source absente)
+| `generateDashboardFlow is up to date on a second run` | deuxième exécution du scénario nominal → `TaskOutcome.UP_TO_DATE` et fichiers de sortie byte-identiques (snapshot avant/après)
+|===
+
+Les projets TestKit tournent dans `@TempDir` (zéro écriture hors temp, zéro
+réseau, zéro flag configuration cache/isolated projects ajouté au projet test).
+
+== Gates locales (Local = Build, Tests = CI)
+
+[source,bash]
+----
+# dashboard-flow-plugin/
+./gradlew dependencies --write-locks                                                # OK — lockfile régénéré (scopes functionalTest*)
+./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi # BUILD SUCCESSFUL
+# UI (inchangée)
+cd ui && npm run check && npm test                                                  # 23/23 PASS
+----
+
+Note ktlint : deux signatures de helpers ont été mises en forme multi-lignes
+(`function-signature`) après le premier passage de `ktlintFunctionalTestSourceSetCheck`.
+
+Aucun `test`, `functionalTest`, `check` ou `build` exécuté en local.
+
+== CI
+
+Commande : `gh workflow run ci.yml --repo cccp-education/dashboard-flow-gradle -f note="TestKit generateDashboardFlow (session 006)"`
+
+* Run **`52679326045`** — **success** (commit `a972ea1`).
+* Job `UI checks` : 6 s (23/23). Job `Gradle build & test` : 1m7s.
+* Preuve d'exécution : `:functionalTest` PASSED avec les 3 tests
+  `GenerateDashboardFlowFunctionalTest` (`up to date`, `copies published assets`,
+  `fails when the ui source directory is missing`), `BUILD SUCCESSFUL in 51s`.
+
+== Auteur / version
+
+* **Surface consommateur modifiée ? non (test-only + build/test config)** —
+  aucune publication, aucun tag, aucun bump, aucun autre dépôt modifié.
+* Code commit : `a972ea1` (`test(dashboard-flow): add TestKit coverage for
+generateDashboardFlow (session 006)`).
+
+== Reste / suite
+
+* **PUB** : publication Central + Portal `dashboard-flow-plugin 0.0.1` +
+  entrée catalogue/BOM MEMPHIS (train MEMPHIS en cours à respecter avant).
+* **DSH-BOUNDARY-5b** : portage React Flow/Vite/TS/Vitest — gate prototype 0P.
+* **DSH-BOUNDARY-7** : déploiement gh-pages des 2 sites via runner-gradle.
+* Optionnel P2 : DFL-4 (guided tours), DFL-6 (persona/RAG/wiki).

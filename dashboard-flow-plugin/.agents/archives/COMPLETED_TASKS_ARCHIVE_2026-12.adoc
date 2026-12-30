@@ -7,12 +7,12 @@
 | 003 | 2026-12-29 | DSH-BOUNDARY-5a — socle de données + coquille graphe statique | `ui/src/core/` (4 modules purs), `ui/index.html`/`app.js`/`styles.css`/`serve.js`, fixtures sample, `ui/test/core.test.mjs` (17 tests), `ui/README.adoc`, cadrage `.agents/CADRAGE_DSH_BOUNDARY_5A_SOCLE_GRAPHE.adoc`
 | 004 | 2026-12-29 | CI minimale + DSH-BOUNDARY-6 — diff structurel `graph.json` | `.github/workflows/ci.yml`, `ui/src/core/graph-diff.js`, `ui/diff.html`/`diff.js`, fixtures before/after, `ui/test/graph-diff.test.mjs` (6 tests), `ui/README.adoc`, cadrage `.agents/CADRAGE_DSH_BOUNDARY_6_DIFF_STRUCTUREL.adoc`
 | 005 | 2026-12-29 | DSH-BOUNDARY-5c (build + tâche) — renommage `dashboard-flow-plugin/`, racine 0124, conventions 0.0.59, tâche `generateDashboardFlow` | racine (`gradlew`, `settings.gradle.kts`, `build.gradle.kts`, `ci/run.sh`, `.gitignore`, `.editorconfig`), `dashboard-flow-plugin/{settings.gradle.kts,build.gradle.kts,api/dashboard-flow-plugin.api,gradle.lockfile,settings-gradle.lockfile}`, `src/main/kotlin/dashboardflow/*.kt`, `src/test/kotlin/dashboardflow/DashboardFlowAssetsTest.kt` (3 tests), `.github/workflows/ci.yml` (job `gradle`), rapport `.agents/sessions/005-dsh-boundary-5c-build-gradle.adoc`
+| 006 | 2026-12-30 | DSH-BOUNDARY-5c hardening TestKit `generateDashboardFlow` | convention `education.cccp.build.functional-test`, `src/functionalTest/kotlin/dashboardflow/GenerateDashboardFlowFunctionalTest.kt` (3 tests TestKit), `gradle.lockfile` régénéré, CI run `52679326045` success, rapport `.agents/sessions/006-testkit-generate-dashboard-flow.adoc`
 |===
 
 == Points ouverts à reporter
 
-- PUB : publication Central + Portal `dashboard-flow-plugin 0.0.1` + entrée catalogue MEMPHIS (train)
-- DSH-BOUNDARY-5b (React Flow/Vite/TS) — gate prototype 0P
+- PUB : publication Central + Portal `dashboard-flow-plugin 0.0.1` + entrée catalogue MEMPHIS (train, après le train en cours)
+- DSH-BOUNDARY-5b (React Flow/Vite/TS) — sous gate pilote 0P
 - DSH-BOUNDARY-7 (publication gh-pages via runner)
 - DFL-4 / DFL-6 (P2)
-- TestKit dédié `generateDashboardFlow` (optionnel)

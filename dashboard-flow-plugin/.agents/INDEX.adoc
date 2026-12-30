@@ -1,8 +1,8 @@
 = Index des Sessions — Dashboard-Flow Gradle Plugin
 
-_Derniere mise a jour_ : 2026-12-29 — Session 005 (DSH-BOUNDARY-5c build Gradle + tâche `generateDashboardFlow`, renommage `dashboard-flow-plugin/`)
-_Session terminee_ : 005 ✅ — **DSH-BOUNDARY-5c (build + tâche)** : renommage `dashboard-plugin/` → `dashboard-flow-plugin/`, racine conteneur 0124 (wrapper Gradle 9.9.4, `settings.gradle.kts` canal `-Pchannel`, `build.gradle.kts` consommateur dogfood, `ci/run.sh`), sous-build conventions **0.0.59** (catalogue 0.0.272, fallback JitPack 0.0.136/0.0.19), conventions `gradle-plugin`/`publishing`/`lint`/`quality`, publication Central + Portal préparée, Kotlin `dashboardflow.*` (`DashboardFlowConstants`, `DashboardFlowExtension`, `DashboardFlowAssets`, `GenerateDashboardFlowTask`, `DashboardFlowPlugin`), test `DashboardFlowAssetsTest` (3 tests, 9 assertions), locks + ABI, CI job `gradle` (JDK 25, `ci/run.sh test`) + job UI chemin corrigé `dashboard-flow-plugin/ui`. Rapport `.agents/sessions/005-dsh-boundary-5c-build-gradle.adoc`.
-_Prochaine session_ : 006 — proposition priorisée : publication Central + Portal `dashboard-flow-plugin 0.0.1` + entrée catalogue/BOM MEMPHIS (train), DSH-BOUNDARY-7 (déploiement gh-pages via runner), DSH-BOUNDARY-5b (React Flow/Vite/TS, gate prototype 0P).
+_Derniere mise a jour_ : 2026-12-30 — Session 006 (couverture TestKit de `generateDashboardFlow`, DSH-BOUNDARY-5c hardening)
+_Session terminee_ : 006 ✅ — **DSH-BOUNDARY-5c hardening TestKit** : convention `education.cccp.build.functional-test` ajoutée (`build.gradle.kts`), `GenerateDashboardFlowFunctionalTest` (3 tests Gradle TestKit : copie/exclusions, échec source absente, UP-TO-DATE), lockfile régénéré (scopes `functionalTest*` uniquement), gates locales compile/ktlint/validatePlugins/ABI + Node 23/23, CI manuelle run `52679326045` **success** (`:functionalTest` 3/3 PASSED). Test-only + build/test config, aucune publication/tag/bump. Rapport `.agents/sessions/006-testkit-generate-dashboard-flow.adoc`.
+_Prochaine session_ : 007 — proposition priorisée : **PUB 0.0.1** (publication Central + Portal + entrée catalogue/BOM MEMPHIS, **après le train MEMPHIS en cours**), DSH-BOUNDARY-7 (déploiement gh-pages via runner), DSH-BOUNDARY-5b (React Flow/Vite/TS, **sous gate 0P**).
 
 '''
 
@@ -46,6 +46,7 @@ _Toute modification du code source du plugin DOIT etre suivie de `./gradlew -q p
 | 003 | 2026-12-29 | feature | **DSH-BOUNDARY-5a ✅** — socle de données + coquille graphe statique zéro dépendance (`ui/src/core/` 4 modules purs, `ui/index.html`/`app.js`/`styles.css`/`serve.js`, fixtures, 17 tests `node:test` 17/17, données réelles 21 174 nœuds / 42 boroughs / 3 729 nœuds rattachés). Cadrage `CADRAGE_DSH_BOUNDARY_5A_SOCLE_GRAPHE.adoc`. Aucune CI (workflow absent). | 10/10
 | 004 | 2026-12-29 | feature | **CI minimale + DSH-BOUNDARY-6 ✅** — `.github/workflows/ci.yml` manuel (`workflow_dispatch`, Node 22, `npm run check` + `npm test`) + diff structurel pur `ui/src/core/graph-diff.js` (nœuds/arêtes/communautés ajoutés/supprimés/modifiés, multiplicités, déterministe, tolérant) + vue statique `ui/diff.html`/`diff.js` (before/after, file picker, fixtures, états vide/erreur, cap `maxItems`) + fixtures + 6 tests `node:test` (23/23) + lecture seule `office/graph.json` identique ⇒ diff vide. Cadrage `CADRAGE_DSH_BOUNDARY_6_DIFF_STRUCTUREL.adoc` ; CI manuelle run `52564032723` success (job UI checks 14 s). | 10/10
 | 005 | 2026-12-29 | build | **DSH-BOUNDARY-5c (build + tâche) ✅** — renommage `dashboard-plugin/` → `dashboard-flow-plugin/`, racine conteneur 0124 (wrapper 9.9.4, canal `-Pchannel`, consommateur dogfood, `ci/run.sh`), sous-build conventions 0.0.59 catalogue 0.0.272 (fallback JitPack 0.0.136/0.0.19), conventions `gradle-plugin`/`publishing`/`lint`/`quality` (Central + Portal préparé, aucune publication), `dashboardflow.*` (extension, assets purs, tâche `generateDashboardFlow`, plugin), `DashboardFlowAssetsTest` (3 tests), gates compile/ktlint/validatePlugins/ABI/consommateur racine/Node 23/23, CI job `gradle` JDK 25. Surface consommateur modifiée : oui (nouveau plugin 0.0.1) → candidat release/train MEMPHIS. | 10/10
+| 006 | 2026-12-30 | test | **DSH-BOUNDARY-5c hardening TestKit ✅** — convention `functional-test` (source set + `gradleTestKit()` + `check` câblé), `GenerateDashboardFlowFunctionalTest` (3 tests TestKit : copie/exclusions, échec source absente, UP-TO-DATE), lockfile régénéré, gates compile/ktlint/validatePlugins/ABI + Node 23/23, CI manuelle run `52679326045` **success** (`:functionalTest` 3/3 PASSED). Surface consommateur modifiée : non (test-only + build/test config). | 10/10
 |===
 
 '''
@@ -65,7 +66,7 @@ _Toute modification du code source du plugin DOIT etre suivie de `./gradlew -q p
 | DSH-BOUNDARY | Frontière Dashboard (territoire navigation) | 11 | P1 | ✅ Cadré S-001 (US-5/6/7) | Brooklin Flow
 | DSH-BOUNDARY-5a | Socle de données pur + coquille graphe statique zéro dépendance (adaptateurs, filtres, overlay, panneau, tests) | 3 | P1 | ✅ TERMINÉ (S-003) | Brooklin Flow |
 | DSH-BOUNDARY-5b | Portage React Flow / Vite / TypeScript / Vitest (réutilise `ui/src/core/`) | 2 | P1 | 🔲 À FAIRE (gate prototype 0P) | Brooklin Flow |
-| DSH-BOUNDARY-5c | Plugin Gradle Kotlin + tâche `generateDashboardFlow` + packaging (build/tâche, S-005) ; publication 0.0.1 en attente train MEMPHIS (PUB) | 2 | P1 | ✅ TERMINÉ (S-005 — build+tâche ; publication 🟡) | Brooklin Flow |
+| DSH-BOUNDARY-5c | Plugin Gradle Kotlin + tâche `generateDashboardFlow` + packaging + couverture TestKit (build/tâche S-005, hardening S-006) ; publication 0.0.1 en attente train MEMPHIS (PUB) | 2 | P1 | ✅ TERMINÉ (S-005 build+tâche, S-006 TestKit ; publication 🟡) | Brooklin Flow |
 | DSH-BOUNDARY-6 | Diff structurel entre deux `graph.json` (noyau pur + vue statique + fixtures + tests) | 3 | P1 | ✅ TERMINÉ (S-004) | Brooklin Flow |
 | CI | CI minimale manuelle `workflow_dispatch` (Node 22, `npm run check` + `npm test`) | 1 | P1 | ✅ TERMINÉ (S-004) | Brooklin Flow |
 | DSH-BOUNDARY-0P | Phase 0 — prototype navigation HTML/CSS/JS/mock (coquille graphe) | 3 | P1 | Gate bloquant (côté ALGER) | Brooklin Flow + dashboard-gradle
@@ -119,6 +120,13 @@ _Toute modification du code source du plugin DOIT etre suivie de `./gradlew -q p
 * TODO : `TODO.adoc`
 * PROMPT_REPRISE : `PROMPT_REPRISE.adoc`
 
+
+== Session 006 — TestKit `generateDashboardFlow` (2026-12-30)
+
+Rapport `.agents/sessions/006-testkit-generate-dashboard-flow.adoc`.
+Convention `education.cccp.build.functional-test` + 3 tests TestKit
+(`GenerateDashboardFlowFunctionalTest`), CI manuelle run `52679326045`
+success. Test-only + build/test config ; aucune publication/tag/bump.
 
 == Session 005 — DSH-BOUNDARY-5c build Gradle + tâche (2026-12-29)
 
