@@ -11,7 +11,11 @@ plugins {
 }
 
 group = "education.cccp"
-version = providers.gradleProperty("version").orElse("0.0.1").get()
+version =
+    providers
+        .gradleProperty("version")
+        .orElse(ws.versions.dashboard.flow.plugin)
+        .get()
 
 // PINS-BOM-5 — channel-aware workspace-bom platform derived from the `ws` catalogue.
 val workspaceBomVersion: String =
