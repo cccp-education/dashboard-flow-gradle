@@ -62,3 +62,9 @@
 
 * Cycle release/train local uniquement : alignement local catalogues/locks `0.0.280` + `dashboard-flow = "0.0.2"`, version dérivée de `ws.versions.dashboard.flow.plugin` (anti-pattern version en dur refusé), gates VERTS (`verifyWorkspaceBomPin` `expected '0.0.280'`), `publishToMavenLocal` `CI=true` OK (POM/JAR/module + marker, 0 `.asc`), train local `WORKSPACE TRAIN OK (target=local): 0 published, 3 already local` (idempotent).
 * Édits version/lock revertis après preuve, correctif `ws` conservé local non poussé ; aucune publication distante, aucun tag, aucun test local ; surface **oui (défaut ui/dist)** → candidat `0.0.2` prêt localement. Rapport `.agents/sessions/013-release-train-local-0.0.2.adoc`.
+
+== Session 014 (2026-12-31) — Rollout catalogue workspace 0.0.281 + settings plugin 0.0.62
+
+* `settings.gradle.kts` : catalogue `0.0.281` + settings plugin `0.0.62` ; locks `workspace-bom` `0.279 → 0.281` ; `CHANGELOG.md` absent.
+* Gardes `verifyWorkspaceBomPin` (`expected '0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` VERTES ; `compileKotlin compileTestKotlin` VERTS ; CI **verte** (`ab537d0`) ; rappel `dashboard-flow-plugin 0.0.2` publié Central + Portal (tag `v0.0.2`, `0698e98`) ; aucun bump/publication/tag/train sur le rollout ; surface consommateur **non**.
+* Rapport `.agents/sessions/014-rollout-bom-0.0.281.adoc`.

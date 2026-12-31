@@ -1,9 +1,17 @@
-= PROMPT_REPRISE — dashboard-flow-gradle (Brooklin Flow) — session 013 terminée → 014
-:session: 014
-:date: 2026-12-30
+= PROMPT_REPRISE — dashboard-flow-gradle (Brooklin Flow) — session 014 terminée → 015
+:session: 015
+:date: 2026-12-31
 :borough: Brooklin Flow
-:etat: ✅ S-013 — Release/train LOCAL `dashboard-flow-plugin 0.0.2` (mavenLocal + train MEMPHIS local `0.0.280`) ; version dérivée du catalogue `ws` ; aucune publication distante, aucun tag.
-:epic_suivant: GO release/train distant `0.0.2` (tag `v0.0.2` + `workspace-bom 0.0.280` Central + Portal) ; P2 DFL-4/DFL-6.
+:etat: ✅ S-014 — Rollout catalogue workspace `0.0.281` + settings plugin `0.0.62` (locks `workspace-bom` `0.279 → 0.281`, gardes statiques vertes, compiles VERTS) ; rappel : `dashboard-flow-plugin 0.0.2` publié Central + Portal (tag `v0.0.2`, `0698e98`). Aucun bump/publication/tag/train sur ce rollout.
+:epic_suivant: P2 DFL-4/DFL-6 ; `graph.json` refresh (hors CI). `dashboard-flow-plugin 0.0.2` déjà publié (tag `v0.0.2`).
+
+== Session 014 (TERMINÉE) — 2026-12-31 — Rollout catalogue workspace 0.0.281 + settings plugin 0.0.62
+
+* `dashboard-flow-plugin/settings.gradle.kts` : catalogue `0.0.281` + settings plugin `0.0.62` ; locks rafraîchis (`workspace-bom` `0.279 → 0.281`) ; `CHANGELOG.md` absent (aucun ajout).
+* Gardes statiques vertes : `verifyWorkspaceBomPin` (`expected '0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` ; `compileKotlin compileTestKotlin` VERTS. Aucun test local.
+* CI **verte** (commit `ab537d0`). Aucun bump/publication/tag/train ; surface consommateur **non**.
+* Rappel publication antérieure : `dashboard-flow-plugin 0.0.2` publié Central + Portal, tag `v0.0.2` (`0698e98`, code identique au commit taggé, CI verte) ; aucun changement de surface plugin depuis.
+* Rapport `.agents/sessions/014-rollout-bom-0.0.281.adoc`.
 
 == Session 013 (TERMINÉE) — 2026-12-30 — Release/train LOCAL `dashboard-flow-plugin 0.0.2`
 
@@ -44,13 +52,11 @@
 * UI : 31 tests Vitest (core 17, graph-diff 6, layout/perf 4, App 2, DiffApp 2),
   CI manuelle `ci.yml` (`workflow_dispatch`).
 
-== Prochaine session (014) — propositions
+== Prochaine session (015) — propositions
 
-1. Sur GO pilote : release/train **distant** `dashboard-flow-plugin 0.0.2`
-   (tag `v0.0.2` + `workspace-bom 0.0.280`, Central + Portal) ; promouvoir le
-   correctif `ws.versions.dashboard.flow.plugin` avec CI verte.
-2. P2 : DFL-4 (guided tours), DFL-6 (persona/RAG/wiki).
-3. `graph.json` refresh : ingestion périodique du graphe réel (hors CI).
+1. P2 : DFL-4 (guided tours), DFL-6 (persona/RAG/wiki).
+2. `graph.json` refresh : ingestion périodique du graphe réel (hors CI).
+3. Maintenance sur ordre pilote.
 
 == Vérifications ouverture
 
